@@ -9,9 +9,14 @@ interface Props {
   refundHref: string;
 }
 const { wrapper = 'buy', id, priceLabel = 'Perpetual licence', href, refundHref } = Astro.props;
+import { pricing, currentPrice } from '../lib/pricing';
+const label = pricing.launchActive ? `Launch price · ${priceLabel}` : priceLabel;
+const now = `${pricing.currency}${currentPrice()}`;
+const was = `${pricing.currency}${pricing.list}`;
+const aria = pricing.launchActive ? `Launch price ${now}, normally ${was}` : `Price ${now}`;
 ---
 <div class={wrapper} id={id}>
-  <div class="price"><span class="label">{priceLabel}</span><span class="readout" aria-label="Price to be announced">$[price]</span></div>
+  <div class="price"><span class="label">{label}</span><span class="amount" aria-label={aria}><span class="readout" aria-hidden="true">{now}</span>{pricing.launchActive && <s class="was" aria-hidden="true">{was}</s>}</span></div>
   <a class="key" href={href}>Buy Vekt <span class="lamp" aria-hidden="true"></span></a>
   <p class="buy-note">30-day money-back guarantee. <a href={refundHref}>Refund policy</a></p>
 </div>

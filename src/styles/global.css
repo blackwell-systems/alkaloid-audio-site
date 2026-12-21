@@ -287,6 +287,8 @@ figcaption .cap { color: var(--value); font-size: var(--t-sm); text-align: right
 .buy { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
 .price { display: flex; flex-direction: column; gap: 6px; }
 .price .readout { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); line-height: 1; }
+.price .amount { display: flex; align-items: baseline; gap: 12px; }
+.price .was { font-family: var(--mono, 'Geist Mono', monospace); font-size: 1rem; color: var(--muted); text-decoration-thickness: 1px; }
 .buy-note { font-size: var(--t-sm); color: var(--value); line-height: 1.45; max-width: 17rem; }
 
 /* dictionary entry */
