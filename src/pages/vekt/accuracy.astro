@@ -1,0 +1,306 @@
+---
+/* The full Vekt accuracy certificate. Every number on this page is read at build time from
+   data/accuracy-certificate.md (the public certificate the product's automated test generates), so a
+   regenerated certificate updates the page with no hand edits. The build fails if the parsed rows
+   disagree with the certificate's own stamp. */
+import fs from 'node:fs';
+import path from 'node:path';
+import Base from '../../layouts/Base.astro';
+import Section from '../../components/Section.astro';
+import CertificateLadder from '../../components/CertificateLadder.astro';
+
+const SRC = path.resolve(process.cwd(), 'data/accuracy-certificate.md');
+const md = fs.readFileSync(SRC, 'utf8');
+const lines = md.split(/\r?\n/);
+
+// ---------- text helpers ----------
+const EM = '—';
+const EN = '–';
+/** Strip markdown emphasis/code marks and the verdict glyphs; never touches U+2212, x, middot. */
+const plain = (s: string) =>
+  s.replace(/\*\*/g, '').replace(/`/g, '').replace(/[✅⏸️]/g, '').replace(/\s+/g, ' ').trim();
+/** Prose dash rule: a dash after a bold lead-in becomes a colon, every other em/en dash a semicolon. */
+const undash = (s: string) =>
+  s
+    .replace(new RegExp(`\\*\\*\\s*[${EM}${EN}]\\s*`, 'g'), '**: ')
+    .replace(new RegExp(`\\s*[${EM}${EN}]\\s*`, 'g'), '; ');
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+/** Minimal inline markdown: escape first, then **bold** and *italic* only (f_s stays literal). */
+const inline = (s: string) =>
+  esc(undash(s).replace(/`/g, '').replace(/[✅⏸️]\s*/g, ''))
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[^*])\*([^*\s][^*]*?)\*/g, '$1<em>$2</em>');
+const cells = (row: string) => row.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+const isSep = (row: string) => /^\|\s*:?-{3,}/.test(row.trim());
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+/** Read the markdown table starting at or after line i. */
+function tableAt(i: number) {
+  while (i < lines.length && !lines[i].trim().startsWith('|')) i++;
+  const head = cells(lines[i]);
+  const rows: string[][] = [];
+  let j = i + 1;
+  if (j < lines.length && isSep(lines[j])) j++;
+  for (; j < lines.length && lines[j].trim().startsWith('|'); j++) rows.push(cells(lines[j]));
+  return { head, rows };
+}
+
+// ---------- stamp ----------
+const stampTable = tableAt(lines.findIndex((l) => l.startsWith('# ')));
+const stamp = Object.fromEntries(stampTable.rows.map(([k, v]) => [plain(k), plain(v)]));
+const need = (k: string) => {
+  if (!stamp[k]) throw new Error(`accuracy.astro: certificate stamp is missing "${k}" (${SRC})`);
+  return stamp[k];
+};
+const product = need('Product');
+const version = need('Build version');
+const generated = need('Generated (UTC)');
+const overall = need('Overall');
+const rowsField = need('Certificate rows');
+const m = rowsField.match(/(\d+)\s*\((\d+)\s*pass\s*\/\s*(\d+)\s*fail\s*\/\s*(\d+)\s*deferred\)/i);
+if (!m) throw new Error(`accuracy.astro: cannot read the certificate row tally "${rowsField}"`);
+const stampCount = { total: +m[1], pass: +m[2], fail: +m[3], deferred: +m[4] };
+
+const verifiedLine = lines.find((l) => /^\*\*Verified against/.test(l.trim()));
+const verifiedAgainst = verifiedLine ? undash(plain(verifiedLine)) : '';
+
+// ---------- standards ----------
+const stdStart = lines.findIndex((l) => l.startsWith('Standards references:'));
+let stdText = '';
+for (let i = stdStart; i >= 0 && i < lines.length && lines[i].trim() !== ''; i++) stdText += ' ' + lines[i].trim();
+const standards = stdText
+  .replace(/^\s*Standards references:\s*/, '')
+  .split('·')
+  .map((s) => undash(plain(s)).replace(/\.$/, ''))
+  .filter(Boolean);
+
+// ---------- receipts intro (the prose under "## Receipts") ----------
+const receiptsAt = lines.findIndex((l) => l.startsWith('## Receipts'));
+const introLines: string[] = [];
+for (let i = receiptsAt + 1; i < lines.length && !lines[i].startsWith('#'); i++) introLines.push(lines[i].trim());
+const receiptsIntro = joinWrapped(introLines.filter(Boolean));
+
+function joinWrapped(parts: string[]) {
+  return parts.reduce((acc, p) => (acc === '' ? p : /[A-Za-z]-$/.test(acc) ? acc + p : acc + ' ' + p), '');
+}
+
+// ---------- groups: every ### heading and the table under it ----------
+type Verdict = 'pass' | 'fail' | 'deferred';
+interface Row { case: string; signal: string; expected: string; measured: string; tolerance: string; verdict: Verdict; }
+interface Group { title: string; ref: string; id: string; rows: Row[]; }
+const COLS = ['Case', 'Signal', 'Expected', 'Measured', 'Tolerance', 'Verdict'];
+
+const groups: Group[] = [];
+lines.forEach((l, i) => {
+  if (!l.startsWith('### ')) return;
+  const heading = plain(l.slice(4));
+  const parts = heading.split(new RegExp(`\\s*[${EM}${EN}]\\s*`));
+  const title = parts[0];
+  const ref = parts.slice(1).join(', ');
+  const t = tableAt(i + 1);
+  if (t.head.join('|') !== COLS.join('|'))
+    throw new Error(`accuracy.astro: unexpected columns under "${heading}": ${t.head.join(', ')}`);
+  const rows = t.rows.map((r) => {
+    const v = plain(r[5]).toUpperCase();
+    const verdict: Verdict | null = /^PASS$/.test(v) ? 'pass' : /^FAIL$/.test(v) ? 'fail' : /^DEFERRED$/.test(v) ? 'deferred' : null;
+    if (!verdict) throw new Error(`accuracy.astro: unrecognised verdict "${r[5]}" in "${heading}"`);
+    const [c, s, e, me, to] = r.slice(0, 5).map((x) => undash(plain(x)));
+    return { case: c, signal: s, expected: e, measured: me, tolerance: to, verdict };
+  });
+  groups.push({ title, ref, id: slug(title), rows });
+});
+
+// ---------- notes (bullets under the last ## heading) ----------
+const notesAt = lines.findIndex((l) => /^## Notes/.test(l));
+const notesTitle = notesAt >= 0 ? undash(plain(lines[notesAt].slice(3))).replace(/\s*&\s*/, ' and ') : 'Notes';
+const notes: string[] = [];
+let cur: string[] | null = null;
+for (let i = notesAt + 1; notesAt >= 0 && i < lines.length; i++) {
+  const l = lines[i];
+  if (/^\s*-\s+/.test(l)) { if (cur) notes.push(joinWrapped(cur)); cur = [l.replace(/^\s*-\s+/, '').trim()]; }
+  else if (cur && l.trim()) cur.push(l.trim());
+  else if (cur && !l.trim()) { notes.push(joinWrapped(cur)); cur = null; }
+}
+if (cur) notes.push(joinWrapped(cur));
+
+// ---------- integrity: the page never disagrees with its own certificate ----------
+const all = groups.flatMap((g) => g.rows);
+const count = {
+  total: all.length,
+  pass: all.filter((r) => r.verdict === 'pass').length,
+  fail: all.filter((r) => r.verdict === 'fail').length,
+  deferred: all.filter((r) => r.verdict === 'deferred').length,
+};
+for (const k of ['total', 'pass', 'fail', 'deferred'] as const) {
+  if (count[k] !== stampCount[k])
+    throw new Error(`accuracy.astro: parsed ${count[k]} ${k} rows but the certificate stamp says ${stampCount[k]} (${rowsField})`);
+}
+// CertificateLadder reads the same stamp tally (src/lib/certificate.ts), so it always matches these rows.
+
+const pad = (n: number) => String(n).padStart(2, '0');
+const tallyOf = (g: Group) => {
+  const p = g.rows.filter((r) => r.verdict === 'pass').length;
+  const d = g.rows.filter((r) => r.verdict === 'deferred').length;
+  const f = g.rows.filter((r) => r.verdict === 'fail').length;
+  return [`${g.rows.length} ${g.rows.length === 1 ? 'row' : 'rows'}`, `${p} pass`, f ? `${f} fail` : '', d ? `${d} deferred` : '']
+    .filter(Boolean).join(', ');
+};
+const verdictText: Record<Verdict, string> = { pass: 'Pass', fail: 'Fail', deferred: 'Deferred' };
+const notesIdx = pad(groups.length + 2);
+---
+<Base
+  title="Vekt accuracy certificate. Alkaloid Audio"
+  description={`The full Vekt compliance certificate: ${count.total} published test cases from EBU Tech 3341, EBU Tech 3342, ITU-R BS.1770-4 / BS.2217, AES-17 and TT/Pleasurize DR, each with its expected value, measured value, tolerance and verdict. ${count.pass} pass, ${count.fail} fail, ${count.deferred} deferred.`}
+  current="vekt"
+>
+
+  <section class="acc-intro" aria-labelledby="acc-title">
+    <div class="wrap grid">
+      <div class="acc-intro-body">
+        <p class="label acc-eyebrow"><a href="/vekt/">Vekt</a><span aria-hidden="true"> / </span>Accuracy certificate</p>
+        <h1 id="acc-title" class="lede">Every reading verified. <span class="dim">This is the full certificate, row by row, written by the automated test that runs on every build.</span></h1>
+      </div>
+    </div>
+  </section>
+
+  <Section idx="01" title="Certificate" headingId="h-cert" id="certificate">
+    <dl class="facts acc-stamp" aria-label="Certificate stamp">
+      <div><dt class="label">Product</dt><dd>{product}</dd></div>
+      <div><dt class="label">Version</dt><dd class="readout">{version}</dd></div>
+      <div><dt class="label">Generated</dt><dd><span class="readout">{generated}</span> UTC</dd></div>
+      <div><dt class="label">Rows</dt><dd><span class="readout">{count.total}</span>: <span class="readout">{count.pass}</span> pass, <span class="readout">{count.fail}</span> fail, <span class="readout">{count.deferred}</span> deferred</dd></div>
+      <div><dt class="label">Overall</dt><dd class="acc-overall"><span class={overall.toUpperCase() === 'PASS' ? 'lamp' : 'lamp off'} aria-hidden="true"></span><span class={overall.toUpperCase() === 'PASS' ? 'readout lit' : 'readout'}>{overall}</span></dd></div>
+    </dl>
+
+    <CertificateLadder scale>Deferred means not measured, and is never counted as a pass. One deferred row is out of scope for a stereo product; four are EBU authentic-programme files whose licence forbids commercial use.</CertificateLadder>
+
+    <div class="acc-standards">
+      <p class="label">Standards</p>
+      <ul class="chips">{standards.map((s) => <li>{s}</li>)}</ul>
+      {verifiedAgainst && <p class="body">{verifiedAgainst}</p>}
+    </div>
+
+    <p class="body acc-how" set:html={inline(receiptsIntro)} />
+
+    <nav class="acc-toc" aria-label="Certificate groups">
+      <ol>
+        {groups.map((g, i) => (
+          <li><a href={`#${g.id}`}><span class="n">{pad(i + 2)}</span><span>{g.title}</span><span class="c readout">{g.rows.length}</span></a></li>
+        ))}
+        <li><a href="#notes"><span class="n">{notesIdx}</span><span>{notesTitle}</span><span class="c"></span></a></li>
+      </ol>
+    </nav>
+  </Section>
+
+  {groups.map((g, i) => (
+    <Section idx={pad(i + 2)} title={g.title} headingId={`h-${g.id}`} id={g.id}>
+      <div class="acc-scroll">
+        <table class="cat acc-table">
+          <caption class="label">{g.ref ? `${g.ref}. ` : ''}{tallyOf(g)}</caption>
+          <thead><tr>{COLS.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+          <tbody>
+            {g.rows.map((r) => (
+              <tr class={`v-${r.verdict}`}>
+                <th scope="row">{r.case}</th>
+                <td data-label="Signal">{r.signal}</td>
+                <td data-label="Expected" class="m">{r.expected}</td>
+                <td data-label="Measured" class="r">{r.measured}</td>
+                <td data-label="Tolerance" class="m">{r.tolerance}</td>
+                <td data-label="Verdict" class="v">
+                  <span class="verdict">
+                    {r.verdict === 'pass' && <span class="lamp" aria-hidden="true"></span>}
+                    {r.verdict === 'fail' && <span class="lamp off" aria-hidden="true"></span>}
+                    {r.verdict === 'deferred' && <span class="hatch" aria-hidden="true"></span>}
+                    <span class="label">{verdictText[r.verdict]}</span>
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </Section>
+  ))}
+
+  <Section idx={notesIdx} title={notesTitle} headingId="h-notes" id="notes">
+    <div class="acc-notes">
+      {notes.map((n) => <p class="body" set:html={inline(n)} />)}
+    </div>
+    <p class="acc-more"><a href="/vekt/">Back to Vekt</a></p>
+  </Section>
+
+</Base>
+
+<style>
+  /* Composed from the site primitives; only layout and the per-row verdict are local. */
+  .acc-intro { padding-top: clamp(56px, 3rem + 5vw, 136px); }
+  .acc-intro-body { grid-column: 4 / span 9; }
+  .acc-eyebrow { margin-bottom: clamp(20px, 2.4vw, 32px); }
+  .acc-eyebrow a { color: var(--muted); }
+  .acc-eyebrow a:hover { color: var(--ice); }
+  .acc-intro .lede { max-width: 24ch; }
+  .acc-intro + :global(.sec) { padding-top: clamp(56px, 3rem + 3vw, 104px); }
+
+  .acc-stamp { max-width: 640px; margin-bottom: 0; }
+  .acc-overall { display: flex; align-items: center; gap: 10px; }
+
+  .acc-standards { margin-top: clamp(44px, 5vw, 72px); display: grid; gap: 14px; }
+  .acc-standards .body { font-size: var(--t-sm); }
+  .acc-how { margin-top: 28px; font-size: var(--t-sm); }
+  .acc-how :global(strong) { color: var(--ice); font-weight: 500; }
+
+  .acc-toc { margin-top: clamp(44px, 5vw, 72px); max-width: 640px; border-top: 1px solid var(--border); }
+  .acc-toc a {
+    display: grid; grid-template-columns: 3ch minmax(0, 1fr) auto; align-items: center; gap: 14px;
+    min-height: 44px; padding: 10px 4px; border-bottom: 1px solid var(--divider);
+    color: var(--value); text-decoration: none; font-size: var(--t-sm);
+  }
+  .acc-toc a:hover { color: var(--ice); }
+  .acc-toc .n { font: 500 var(--t-xs)/1 var(--mono); color: var(--gem); }
+  .acc-toc .c { font-size: var(--t-xs); color: var(--muted); }
+
+  /* tables: the one .cat style; a safety scroll between the phone restack and full width */
+  .acc-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .acc-table th:first-child { width: 17%; }
+  .acc-table tbody th { font-size: var(--t-sm); }
+  .acc-table td.m { font-family: var(--mono); font-size: 0.8125rem; color: var(--value); }
+  .acc-table td.r { font-size: 0.8125rem; }
+  .acc-table td.v { white-space: nowrap; padding-right: 0; }
+  .acc-table tr.v-deferred td.r { color: var(--muted); font-family: var(--sans); font-size: var(--t-sm); }
+  .acc-table tr.v-deferred th { color: var(--value); }
+
+  .verdict { display: inline-flex; align-items: center; gap: 9px; }
+  .v-pass .verdict .label { color: var(--gem); }
+  .v-fail .verdict .label { color: var(--ink); }
+  .v-deferred .verdict .label { color: var(--muted); }
+  /* the deferred cell from the ladder, at lamp size */
+  .hatch {
+    display: inline-block; flex: none; width: 9px; height: 9px; border-radius: 1px;
+    background: repeating-linear-gradient(135deg, #1a3440 0 2px, #0a161c 2px 5px);
+    box-shadow: inset 0 0 0 1px #1c3742;
+  }
+
+  .acc-notes { display: grid; gap: 1.1em; }
+  .acc-notes .body :global(strong) { color: var(--ice); font-weight: 500; }
+  .acc-notes .body :global(em) { color: var(--ice); font-style: italic; }
+  .acc-more { margin-top: clamp(36px, 4vw, 52px); }
+
+  @media (max-width: 860px) {
+    .acc-intro-body { grid-column: 1 / -1; }
+  }
+
+  /* phone: global.css restacks .cat into blocks and hides thead; give each value its label back */
+  @media (max-width: 640px) {
+    .acc-scroll { overflow: visible; }
+    .acc-table tbody th { font-size: var(--t-md); margin-bottom: 6px; }
+    .acc-table td {
+      display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 12px; align-items: baseline;
+      white-space: normal;
+    }
+    .acc-table td::before {
+      content: attr(data-label);
+      font: 500 0.6875rem/1.45 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+    }
+    .acc-table td.v { margin-top: 8px; }
+  }
+</style>

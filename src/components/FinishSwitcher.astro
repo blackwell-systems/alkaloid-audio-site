@@ -1,0 +1,54 @@
+---
+/* The finish switcher: one display image, six finishes. Without JS each finish is a plain link
+   to its image; with JS the tiny inline script swaps the one image instead of loading all six.
+   Default = midnight leather (03). */
+const finishes = [
+  { src: '/img/vekt-steel-industrial.jpg', name: 'Brushed gunmetal' },
+  { src: '/img/vekt-ultraviolet.jpg', name: 'Brushed onyx' },
+  { src: '/img/vekt-deep-ocean.jpg', name: 'Midnight leather' },
+  { src: '/img/vekt-art-deco.jpg', name: 'Forest-green wood and champagne' },
+  { src: '/img/vekt-cyber-jade-circuit.jpg', name: 'Veined quartz' },
+  { src: '/img/vekt-black-white.jpg', name: 'Graphite leather' },
+];
+const current = 2;
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<div class="switcher">
+  <figure class="finish-view surface">
+    <img id="finish-img" src={finishes[current].src} width="938" height="1646" loading="lazy" decoding="async"
+         alt={`The Vekt plugin window in the ${finishes[current].name.toLowerCase()} finish.`}>
+    <figcaption aria-live="polite"><span class="label" id="finish-name">{finishes[current].name}</span><span class="readout" id="finish-pos">{current + 1} / {finishes.length}</span></figcaption>
+  </figure>
+
+  <div class="selector-wrap">
+    <h3>Six finishes.</h3>
+    <p>Six curated themes, each with its own chassis finish, gem accent and fader material.</p>
+    <ul class="selector" aria-label="Choose a finish">
+      {finishes.map((f, i) => (
+        <li><a href={f.src} aria-current={i === current ? 'true' : undefined} data-name={f.name}><span class="n">{pad(i + 1)}</span><span class="lamp" aria-hidden="true"></span><span>{f.name}</span></a></li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<script is:inline>
+/* Finish switcher: swap the one display image rather than loading all six.
+   Without JS, each finish is a plain link to its image. */
+(function () {
+  var img = document.getElementById('finish-img');
+  var name = document.getElementById('finish-name');
+  var pos = document.getElementById('finish-pos');
+  var links = document.querySelectorAll('.selector a');
+  links.forEach(function (a, i) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      links.forEach(function (b) { b.removeAttribute('aria-current'); });
+      a.setAttribute('aria-current', 'true');
+      img.src = a.getAttribute('href');
+      img.alt = 'The Vekt plugin window in the ' + a.dataset.name.toLowerCase() + ' finish.';
+      name.textContent = a.dataset.name;
+      pos.textContent = (i + 1) + ' / ' + links.length;
+    });
+  });
+})();
+</script>

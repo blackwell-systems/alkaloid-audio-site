@@ -1,0 +1,106 @@
+---
+/* The page shell: head (title, description, OG), font preloads, the scroll rail, masthead, footer.
+   masthead="emblem" is the home masthead (the molecule links home, the signature lives in the intro);
+   masthead="signature" is every other page. */
+import '../styles/global.css';
+import Emblem from '../components/Emblem.astro';
+import Signature from '../components/Signature.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  masthead?: 'emblem' | 'signature';
+  current?: 'home' | 'vekt' | 'support';
+  ogImage?: string;
+  ogImageAlt?: string;
+}
+const {
+  title,
+  description,
+  masthead = 'signature',
+  current,
+  ogImage = '/og-vekt.jpg',
+  ogImageAlt = 'The Vekt plugin window in its midnight leather finish.',
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImageUrl = new URL(ogImage, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050b10">
+<!-- PRE-LAUNCH: keep search engines from indexing placeholder content (price, Buy link, legal pages). Remove at launch. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href={canonical}>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Alkaloid Audio">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={ogImageUrl}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={ogImageAlt}>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/Geist-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/fonts/GeistMono-Medium.ttf" as="font" type="font/ttf" crossorigin>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="rail" aria-hidden="true"></div>
+
+<header class="masthead">
+  <div class="wrap">
+    {masthead === 'emblem' ? (
+      <a class="house" href="/" aria-label="Alkaloid Audio, home" aria-current={current === 'home' ? 'page' : undefined}>
+        <Emblem />
+      </a>
+    ) : (
+      <Signature />
+    )}
+    <nav aria-label="Primary">
+      <ul class="nav">
+        <li><a href="/vekt/" aria-current={current === 'vekt' ? 'page' : undefined}>Vekt</a></li>
+        <li class="opt"><a href="/vekt/#accuracy">Accuracy</a></li>
+        <li><a href="/support/" aria-current={current === 'support' ? 'page' : undefined}>Support</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="masthead-rule"><hr class="hair"></div>
+</header>
+
+<main id="main">
+<slot />
+</main>
+
+<footer class="colophon">
+  <div class="wrap">
+    <div class="ticks" aria-hidden="true"></div>
+    <div class="grid">
+      <div class="mark">
+        <Emblem />
+        <Signature lazy />
+      </div>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="/support/">Support</a></li>
+          <li><a href="/refunds/">Refunds</a></li>
+          <li><a href="/terms/">Terms</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+        </ul>
+      </nav>
+      <small>© Alkaloid Audio</small>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

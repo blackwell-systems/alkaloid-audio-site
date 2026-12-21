@@ -1,0 +1,21 @@
+---
+/* A numbered section: the precision tick rule across the grid, the sticky margin index
+   (sapphire numeral + mono legend), then the body columns (slot). */
+interface Props {
+  idx: string;
+  title: string;
+  headingId: string;
+  id?: string;
+  class?: string;
+}
+const { idx, title, headingId, id, class: extra } = Astro.props;
+---
+<section class:list={['sec', extra]} id={id} aria-labelledby={headingId}>
+  <div class="wrap grid sec-frame">
+    <div class="ticks" aria-hidden="true"></div>
+    <header class="sec-head"><span class="idx">{idx}</span><h2 id={headingId}>{title}</h2></header>
+    <div class="sec-body">
+      <slot />
+    </div>
+  </div>
+</section>

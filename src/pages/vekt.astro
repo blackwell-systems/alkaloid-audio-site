@@ -1,0 +1,186 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import VektLogo from '../components/VektLogo.astro';
+import BuyKey from '../components/BuyKey.astro';
+import Fig from '../components/Fig.astro';
+import FinishSwitcher from '../components/FinishSwitcher.astro';
+import CertificateLadder from '../components/CertificateLadder.astro';
+---
+<Base
+  title="Vekt, a precision level and dynamics meter. Alkaloid Audio"
+  description="Vekt is a precision level and dynamics meter for mixing and mastering that you also enjoy looking at: six finishes, a real TRIM gain stage, and every reading verified against the published standards on every build. VST3, AU and Standalone."
+  current="vekt"
+>
+
+  <section class="hero" aria-labelledby="vekt-title">
+    <div class="wrap grid">
+      <div class="hero-text">
+        <h1 id="vekt-title"><VektLogo /></h1>
+        <p class="lede">A great meter that you also enjoy looking at.</p>
+        <p class="body">A meter is the one plugin you look at constantly: every session, all session. Vekt is a precision level and dynamics meter for mixing and mastering, built as a meter bridge with a real TRIM gain stage, in six finishes. Pick the one that is your style. Underneath, every reading is verified against the published standards on every build.</p>
+
+        <BuyKey id="buy" href="#buy" refundHref="/refunds/" />
+
+        <p class="entry"><span class="hw">vekt</span> (Norwegian) <em>noun</em>: weight; also, a calibration weight.</p>
+      </div>
+
+      <figure class="hero-fig">
+        <div class="well">
+          <img src="/img/vekt-deep-ocean.jpg" width="938" height="1646" fetchpriority="high"
+               alt="The Vekt plugin window in its midnight leather finish. A TRIM fader on the left; left and right sample peak readouts either side of a large dynamic range reading; tall left and right level ladders with CLIP latches around a central DR meter; RMS, true peak, PLR and PSR readouts beneath; a stereo correlation bar along the bottom.">
+        </div>
+        <figcaption><span class="label">Fig. 01</span><span class="cap">Midnight leather. Actual plugin window.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <Section idx="01" title="Your style" headingId="h-style" id="style">
+    <p class="lede style-lede">A meter is the one plugin you look at every session, all session. <span class="dim">It should be one you enjoy looking at, in a style that is yours.</span></p>
+
+    <FinishSwitcher />
+
+    <div class="notes">
+      <div>
+        <span class="label">Rendered</span>
+        <p>The chassis finishes, the TRIM fader and the VEKT wordmark are rendered in 3D with physically based (PBR) materials, for real texture and light.</p>
+      </div>
+      <div>
+        <span class="label">Live</span>
+        <p>The meters, readouts, wells, gems and buttons are drawn live, with the shared material lighting, so they can move.</p>
+      </div>
+      <div>
+        <span class="label">On camera</span>
+        <p>The meter is on screen in every studio photo, tutorial, stream and post you make. <strong>Vekt makes your content look good too.</strong></p>
+      </div>
+    </div>
+  </Section>
+
+  <Section idx="02" title="Product video" headingId="h-film">
+    <div class="film surface" role="img" aria-label="Product video, placeholder">
+      <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+      <span class="meta l">16 : 9</span>
+      <span class="meta r">[placeholder]</span>
+      <div class="film-mark"><span class="ring"></span><span class="label">Product video</span></div>
+    </div>
+  </Section>
+
+  <Section idx="03" title="What it measures" headingId="h-measure">
+    <p class="lede">Level and dynamics on one face, laid out as a meter bridge.</p>
+
+    <div class="details">
+      <Fig x={310} y={118} cw={500} ch={110} fig="02" cap="Sample peak per channel, dynamic range between."
+           alt="Detail: L PEAK reading −1.4, DYNAMIC RANGE reading 10.4, R PEAK reading −1.4." />
+      <Fig x={280} y={1272} cw={568} ch={90} fig="03" cap="RMS, true peak, PLR, PSR."
+           alt="Detail: RMS −16.2 and TP −0.4 on the left, PLR 13.5 and PSR 13.1 in the centre, RMS −16.2 and TP −0.5 on the right." />
+      <Fig x={268} y={1383} cw={584} ch={112} fig="04" cap="Stereo correlation."
+           alt="Detail: the stereo correlation bar, from −1 to +1, reading +0.95." />
+    </div>
+
+    <table class="cat measure-table">
+      <caption class="label">The face, reading by reading</caption>
+      <thead><tr><th scope="col" class="k">#</th><th scope="col">Reading</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><td class="k">a</td><th scope="row">Sample peak <span class="sub">L / R</span></th><td>Latched maximum per channel, with a per-channel CLIP latch. The clip threshold is configurable; the latch holds or clears itself.</td></tr>
+        <tr><td class="k">b</td><th scope="row">Level ladders <span class="sub">L / R</span></th><td>Peak-follower ballistics in three speeds, <span class="u">Fast</span>, <span class="u">Standard</span> and <span class="u">Slow</span>, with peak-hold markers.</td></tr>
+        <tr><td class="k">c</td><th scope="row">Dynamic range <span class="sub">DR</span></th><td>The TT / Pleasurize DR14-style crest meter, per channel, with a preferred-DR region you set.</td></tr>
+        <tr><td class="k">d</td><th scope="row">RMS <span class="sub">Per channel</span></th><td>AES-17 calibrated, with a selectable integration window.</td></tr>
+        <tr><td class="k">e</td><th scope="row">True peak <span class="sub">dBTP, per channel</span></th><td>At <span class="u">4x</span> (Standard) or <span class="u">8x</span> (High) oversampling. Never below the BS.1770-4 minimum.</td></tr>
+        <tr><td class="k">f</td><th scope="row">PLR and PSR</th><td>Peak-to-loudness ratio and peak-to-short-term-loudness ratio.</td></tr>
+        <tr><td class="k">g</td><th scope="row">Stereo correlation</th><td>With an optional marker for the session minimum.</td></tr>
+      </tbody>
+    </table>
+
+    <dl class="after">
+      <div>
+        <dt class="label">Meter scales</dt>
+        <dd><ul class="chips"><li>Standard</li><li>Focus</li><li>Low</li><li>K-20</li><li>K-14</li><li>K-12</li></ul></dd>
+      </div>
+      <div>
+        <dt class="label">Window</dt>
+        <dd>Resizable, fixed aspect.</dd>
+      </div>
+    </dl>
+
+    <p class="aside"><span class="lamp off" aria-hidden="true"></span><span>There is no LUFS readout. Loudness is computed internally to derive PLR and PSR, and that engine is verified against the standards (see <a href="#accuracy">Accuracy</a>), but no LUFS number is displayed.</span></p>
+  </Section>
+
+  <Section idx="04" title="The gain stage" headingId="h-trim">
+    <div class="trim">
+      <div>
+        <p class="trim-range" aria-label="TRIM range: −60 to +12 dB"><span>−60</span><span class="to">to</span><span>+12</span><span class="db">dB</span></p>
+        <div class="trim-scale" aria-hidden="true">
+          <span class="unity"></span>
+          <span class="t a">−60</span><span class="t z">0</span><span class="t b">+12</span>
+        </div>
+        <p class="lede">TRIM changes the audio output. Vekt is a gain-staging channel strip, not only analysis.</p>
+        <dl class="spec-rows">
+          <div><dt class="label">Range</dt><dd><span class="readout">−60</span> to <span class="readout">+12</span> dB</dd></div>
+          <div><dt class="label">Automation</dt><dd>Automatable from the host.</dd></div>
+          <div><dt class="label">Metering tap</dt><dd>Pre-TRIM or post-TRIM: meter what arrives, or what leaves.</dd></div>
+        </dl>
+      </div>
+      <Fig class="trim-fig" x={60} y={120} cw={172} ch={1225} fig="05"
+           alt="Detail: the TRIM fader, scaled from +12 down to −60 dB, set at 0.0." />
+    </div>
+  </Section>
+
+  <Section idx="05" title="Accuracy" headingId="h-acc" id="accuracy">
+    <p class="lede">Don't take our word for it. <span class="dim">Every reading is verified against the published standard test vectors, by an automated test that runs on every build.</span></p>
+
+    <CertificateLadder scale>Deferred means not measured, and is never counted as a pass. One deferred row is out of scope for a stereo product; four are EBU authentic-programme files whose licence forbids commercial use.</CertificateLadder>
+
+    <div class="tables">
+      <table class="cat">
+        <caption class="label">Standards verified</caption>
+        <thead><tr><th scope="col">Standard</th><th scope="col">Covers</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" class="u">ITU-R BS.1770-4</th><td>K-weighting, loudness</td></tr>
+          <tr><th scope="row" class="u">EBU R128 / Tech 3341</th><td>Loudness test cases</td></tr>
+          <tr><th scope="row" class="u">EBU Tech 3342</th><td>Loudness range</td></tr>
+          <tr><th scope="row" class="u">BS.1770-4 Annex 2 / BS.2217</th><td>True peak</td></tr>
+          <tr><th scope="row" class="u">AES-17</th><td>RMS calibration</td></tr>
+          <tr><th scope="row" class="u">TT / Pleasurize DR</th><td>Dynamic range</td></tr>
+        </tbody>
+      </table>
+
+      <table class="cat">
+        <caption class="label">Selected receipts</caption>
+        <thead><tr><th scope="col">Test</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">EBU Tech 3341, case 1<span class="sub"><span class="num">−23 dBFS</span>, <span class="num">1 kHz</span> stereo sine</span></th><td class="r">Reads −23.0 LUFS (measured −22.99, tolerance ±0.1 LU)</td></tr>
+          <tr><th scope="row">True-peak frequency x phase sweep</th><td class="r">384 points, all inside the +0.2 / −0.4 dBTP EBU tolerance</td></tr>
+          <tr><th scope="row">AES-17<span class="sub">Full-scale sine</span></th><td class="r">Reads −3.01 dBFS RMS</td></tr>
+          <tr><th scope="row">Cross-check: libebur128<span class="sub">The reference open-source implementation, on program-like material</span></th><td class="r">Integrated loudness and loudness range agree to 0.000 LU; true peak within 0.11 dB</td></tr>
+          <tr><th scope="row">Commercial reference meter</th><td><span class="ph">[Comparison against a commercial reference meter: not yet measured]</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="acc-note">Loudness is computed internally to derive PLR and PSR, and that engine is the one verified above. Vekt does not display a LUFS reading.</p>
+    <p class="acc-more"><a class="more" href="/vekt/accuracy/">Read the full certificate</a></p>
+  </Section>
+
+  <Section idx="06" title="How buying works" headingId="h-buy">
+    <p class="lede">One purchase. Yours to keep. <span class="dim">No account, and no internet connection needed in the plugin.</span></p>
+
+    <div class="plate" style="margin-top:clamp(44px,5vw,72px)">
+      <div class="plate-grid">
+        <dl class="terms">
+          <div><dt class="label">Licence</dt><dd><h3>Perpetual</h3><p>One purchase, yours to keep.</p></dd></div>
+          <div><dt class="label">Activation</dt><dd><h3>Offline, by key file</h3><p>Vekt activates with a licence key file. No account, and no internet connection needed in the plugin.</p></dd></div>
+          <div id="refunds"><dt class="label">Guarantee</dt><dd><h3>No trial. 30 days, money back.</h3><p>There is no time-limited demo. Every purchase is covered by a 30-day money-back guarantee instead.</p><p><span class="ph">[Refund policy: to be written]</span></p></dd></div>
+          <div><dt class="label">Checkout</dt><dd><h3>Third-party store</h3><p>Checkout is handled by a third-party store.</p></dd></div>
+        </dl>
+
+        <BuyKey wrapper="purchase" priceLabel="Vekt, perpetual licence" href="#buy" refundHref="/refunds/" />
+      </div>
+    </div>
+  </Section>
+
+  <Section idx="07" title="Formats" headingId="h-formats">
+    <ul class="formats"><li>VST3</li><li>AU</li><li>Standalone</li></ul>
+    <p class="compat"><span class="ph">[OS / DAW compatibility: to be confirmed]</span></p>
+  </Section>
+
+</Base>

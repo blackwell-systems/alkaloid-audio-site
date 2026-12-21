@@ -1,0 +1,17 @@
+---
+/* The buy line: price readout, the machined-silver Buy key, and the guarantee note beside it.
+   wrapper="buy" is the inline line (hero, home feature); wrapper="purchase" is the stacked plate column. */
+interface Props {
+  wrapper?: 'buy' | 'purchase';
+  id?: string;
+  priceLabel?: string;
+  href: string;
+  refundHref: string;
+}
+const { wrapper = 'buy', id, priceLabel = 'Perpetual licence', href, refundHref } = Astro.props;
+---
+<div class={wrapper} id={id}>
+  <div class="price"><span class="label">{priceLabel}</span><span class="readout" aria-label="Price to be announced">$[price]</span></div>
+  <a class="key" href={href}>Buy Vekt <span class="lamp" aria-hidden="true"></span></a>
+  <p class="buy-note">30-day money-back guarantee. <a href={refundHref}>Refund policy</a></p>
+</div>

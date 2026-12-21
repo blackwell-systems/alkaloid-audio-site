@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+
+const sections = [
+  'Licence',
+  'Purchases and payment',
+  'Refunds',
+  'Acceptable use',
+  'Warranty disclaimer',
+  'Limitation of liability',
+  'Changes to these terms',
+  'Contact',
+];
+---
+<Base
+  title="Terms of Service. Alkaloid Audio"
+  description="The Terms of Service for Alkaloid Audio software and this website."
+>
+
+  <section class="intro" aria-labelledby="page-title">
+    <div class="wrap grid">
+      <h1 class="statement" id="page-title">Terms of Service. <span class="dim">The terms that apply to buying and using Alkaloid Audio software.</span></h1>
+    </div>
+  </section>
+
+  <Section idx="01" title="Terms of Service" headingId="h-terms">
+    <p class="body"><span class="ph">[Terms of Service: to be written]</span></p>
+    <p class="body"><span class="label">Last updated</span> <span class="ph">[date: to be set]</span></p>
+    <dl class="terms" style="margin-top:clamp(32px,4vw,52px)">
+      {sections.map((s, i) => (
+        <div>
+          <dt class="label">{String(i + 1).padStart(2, '0')}</dt>
+          <dd><h3>{s}</h3><p><span class="ph">[{s}: to be written]</span></p></dd>
+        </div>
+      ))}
+    </dl>
+  </Section>
+
+</Base>

@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import { certificateTally } from '../lib/certificate';
+const t = certificateTally();
+---
+<Base
+  current="support"
+  title="Support. Alkaloid Audio"
+  description="Support for Vekt: contact, installation, offline activation by licence key file, and answers to common questions."
+>
+
+  <section class="intro" aria-labelledby="page-title">
+    <div class="wrap grid">
+      <h1 class="statement" id="page-title">Support. <span class="dim">Contact, installation, activation, and answers to common questions about Vekt.</span></h1>
+    </div>
+  </section>
+
+  <Section idx="01" title="Contact" headingId="h-contact" id="contact">
+    <dl class="spec-rows">
+      <div><dt class="label">Email</dt><dd><span class="ph">[Support email: to be set up]</span></dd></div>
+    </dl>
+  </Section>
+
+  <Section idx="02" title="Installation" headingId="h-install" id="installation">
+    <dl class="spec-rows">
+      <div><dt class="label">Formats</dt><dd class="readout">VST3 / AU / Standalone</dd></div>
+      <div><dt class="label">Compatibility</dt><dd><span class="ph">[OS / DAW compatibility: to be confirmed]</span></dd></div>
+      <div><dt class="label">Guide</dt><dd><span class="ph">[Installation guide: to be written]</span></dd></div>
+    </dl>
+  </Section>
+
+  <Section idx="03" title="Activation" headingId="h-activation" id="activation">
+    <p class="lede">Offline, by key file. <span class="dim">No account, and no internet connection needed in the plugin.</span></p>
+    <dl class="spec-rows">
+      <div><dt class="label">Licence</dt><dd>Perpetual. One purchase, yours to keep.</dd></div>
+      <div><dt class="label">Activation</dt><dd>Vekt activates with a licence key file.</dd></div>
+      <div><dt class="label">Steps</dt><dd><span class="ph">[Activation steps: to be written]</span></dd></div>
+    </dl>
+  </Section>
+
+  <Section idx="04" title="Questions" headingId="h-faq" id="faq">
+    <table class="cat">
+      <caption class="label">Common questions</caption>
+      <thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Is there a trial?</th><td>No. There is no time-limited demo. Every purchase is covered by a 30-day money-back guarantee instead. See <a href="/refunds/">Refunds</a>.</td></tr>
+        <tr><th scope="row">Does Vekt show LUFS?</th><td>No. Vekt does not display a LUFS reading. Loudness is computed internally to derive PLR and PSR, and that engine is verified against the published standards.</td></tr>
+        <tr><th scope="row">Which formats?</th><td>VST3, AU and Standalone. <span class="ph">[OS / DAW compatibility: to be confirmed]</span></td></tr>
+        <tr><th scope="row">Is the licence perpetual?</th><td>Yes. One purchase, yours to keep.</td></tr>
+        <tr><th scope="row">Do I need an account?</th><td>No. Vekt activates offline with a licence key file. No account, and no internet connection needed in the plugin.</td></tr>
+        <tr><th scope="row">How accurate is it?</th><td>Every reading is verified against the published standard test vectors, by an automated test that runs on every build: {t.total} published rows, {t.pass} pass, {t.fail} fail, {t.deferred} deferred. <a href="/vekt/accuracy/">Read the full certificate</a>.</td></tr>
+      </tbody>
+    </table>
+  </Section>
+
+</Base>

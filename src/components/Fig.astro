@@ -1,0 +1,21 @@
+---
+/* A crop: a window onto the real 938 x 1646 face, in source pixels, with a "Fig." caption. */
+interface Props {
+  x: number;
+  y: number;
+  cw: number;
+  ch: number;
+  alt: string;
+  fig: string;
+  cap?: string;
+  class?: string;
+  src?: string;
+}
+const { x, y, cw, ch, alt, fig, cap, class: cls, src = '/img/vekt-deep-ocean.jpg' } = Astro.props;
+---
+<figure class={cls}>
+  <div class="crop" style={`--x:${x};--y:${y};--cw:${cw};--ch:${ch}`}>
+    <img src={src} width="938" height="1646" loading="lazy" decoding="async" alt={alt}>
+  </div>
+  <figcaption><span class="label">Fig. {fig}</span>{cap && <span class="cap">{cap}</span>}</figcaption>
+</figure>

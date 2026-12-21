@@ -1,0 +1,21 @@
+---
+/* The company signature: engraved shadow + locked silver wordmark.
+   as="a" links home (masthead, footer); as="p" is the static intro signature. */
+interface Props {
+  as?: 'a' | 'p';
+  lazy?: boolean;
+}
+const { as = 'a', lazy = false } = Astro.props;
+const loading = lazy ? 'lazy' : undefined;
+---
+{as === 'a' ? (
+  <a class="signature" href="/" aria-label="Alkaloid Audio, home">
+    <img class="engrave" src="/brand/wordmark_alkaloid_audio_black.svg" width="1085" height="206" alt="" aria-hidden="true" loading={loading}>
+    <img class="silver" src="/brand/wordmark_alkaloid_audio.svg" width="1085" height="206" alt="Alkaloid Audio" loading={loading}>
+  </a>
+) : (
+  <p class="signature">
+    <img class="engrave" src="/brand/wordmark_alkaloid_audio_black.svg" width="1085" height="206" alt="" aria-hidden="true" loading={loading}>
+    <img class="silver" src="/brand/wordmark_alkaloid_audio.svg" width="1085" height="206" alt="Alkaloid Audio" loading={loading}>
+  </p>
+)}

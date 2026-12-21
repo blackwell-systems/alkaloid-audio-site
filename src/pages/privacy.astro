@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+
+const sections = [
+  'Information collected',
+  'How information is used',
+  'Payment processing',
+  'Cookies',
+  'Data retention',
+  'Your rights',
+  'Changes to this policy',
+  'Contact',
+];
+---
+<Base
+  title="Privacy Policy. Alkaloid Audio"
+  description="The Privacy Policy for Alkaloid Audio software and this website."
+>
+
+  <section class="intro" aria-labelledby="page-title">
+    <div class="wrap grid">
+      <h1 class="statement" id="page-title">Privacy Policy. <span class="dim">How Alkaloid Audio handles personal information.</span></h1>
+    </div>
+  </section>
+
+  <Section idx="01" title="Privacy Policy" headingId="h-privacy">
+    <p class="body"><span class="ph">[Privacy Policy: to be written]</span></p>
+    <p class="body"><span class="label">Last updated</span> <span class="ph">[date: to be set]</span></p>
+    <dl class="terms" style="margin-top:clamp(32px,4vw,52px)">
+      {sections.map((s, i) => (
+        <div>
+          <dt class="label">{String(i + 1).padStart(2, '0')}</dt>
+          <dd><h3>{s}</h3><p><span class="ph">[{s}: to be written]</span></p></dd>
+        </div>
+      ))}
+    </dl>
+  </Section>
+
+</Base>

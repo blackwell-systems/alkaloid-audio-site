@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import Signature from '../components/Signature.astro';
+import VektLogo from '../components/VektLogo.astro';
+import BuyKey from '../components/BuyKey.astro';
+import CertificateLadder from '../components/CertificateLadder.astro';
+---
+<Base
+  title="Alkaloid Audio"
+  description="Alkaloid Audio is an independent audio software company. Vekt is a precision level and dynamics meter for mixing and mastering that you also enjoy looking at."
+  masthead="emblem"
+  current="home"
+>
+
+  <section class="intro" aria-label="About Alkaloid Audio">
+    <div class="wrap grid">
+      <Signature as="p" />
+      <h1 class="statement">Alkaloid Audio is a boutique audio software house <span class="dim">building deeply-modelled instruments, and the engines and effects behind them.</span></h1>
+    </div>
+  </section>
+
+  <Section idx="01" title="Vekt" headingId="h-vekt">
+    <div class="feature">
+      <figure class="feature-fig">
+        <div class="well">
+          <img src="/img/vekt-deep-ocean.jpg" width="938" height="1646" fetchpriority="high"
+               alt="The Vekt plugin window in its midnight leather finish. A TRIM fader on the left; left and right sample peak readouts either side of a large dynamic range reading; tall left and right level ladders around a central DR meter; RMS, true peak, PLR and PSR readouts beneath; a stereo correlation bar along the bottom.">
+        </div>
+        <figcaption><span class="label">Fig. 01</span><span class="cap">Midnight leather. Actual plugin window.</span></figcaption>
+      </figure>
+
+      <div class="feature-text">
+        <p><VektLogo /></p>
+        <p class="lede">A great meter that you also enjoy looking at.</p>
+        <p class="body">A meter is the one plugin you look at constantly: every session, all session. Vekt is a precision level and dynamics meter for mixing and mastering, in six finishes, so it is your style. It looks good in every screenshot and video you make, too. Accuracy is the trust underneath: every reading is verified against the published standards on every build.</p>
+
+        <dl class="facts">
+          <div><dt class="label">Finishes</dt><dd>Six, each with its own chassis finish, gem accent and fader material</dd></div>
+          <div><dt class="label">Reads</dt><dd>Sample peak, level, dynamic range, RMS, true peak, PLR, PSR, stereo correlation</dd></div>
+          <div><dt class="label">Trim</dt><dd class="readout">−60 to +12 dB, automatable</dd></div>
+          <div><dt class="label">Formats</dt><dd class="readout">VST3 / AU / Standalone</dd></div>
+          <div><dt class="label">Licence</dt><dd>Perpetual, offline key file</dd></div>
+        </dl>
+
+        <BuyKey href="/vekt/#buy" refundHref="/refunds/" />
+        <a class="more" href="/vekt/">Everything Vekt measures</a>
+      </div>
+    </div>
+  </Section>
+
+  <Section idx="02" title="Accuracy" headingId="h-proof" class="home-cert">
+    <p class="lede">Verified on every build. <span class="dim">Every reading is checked against the published standard test vectors by an automated test.</span></p>
+    <CertificateLadder>Deferred rows are not measured and never counted as passes. ITU-R BS.1770-4, EBU R128 / Tech 3341, EBU Tech 3342, BS.1770-4 Annex 2 / BS.2217, AES-17, TT / Pleasurize DR.</CertificateLadder>
+    <a class="more" href="/vekt/#accuracy">Read the receipts</a>
+  </Section>
+
+</Base>

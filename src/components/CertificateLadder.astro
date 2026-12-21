@@ -1,0 +1,31 @@
+---
+/* The accuracy certificate: one coloured-glass cell per published row (pass lit, fail dark, deferred hatched),
+   an optional row scale, the tally, and a footnote (slot). Counts come from the generated certificate
+   (src/lib/certificate.ts), never typed in. */
+interface Props {
+  scale?: boolean;
+}
+const { scale = false } = Astro.props;
+import { certificateTally } from '../lib/certificate';
+const t = certificateTally();
+const rows = [...Array(t.pass).fill('p'), ...Array(t.fail).fill('f'), ...Array(t.deferred).fill('d')];
+---
+<div class="cert surface">
+  <div class="cert-head">
+    <span class="label">Certificate</span>
+    <span class="label">{t.total} published rows, one cell each</span>
+  </div>
+  <ol class="ladder" aria-hidden="true">
+    {rows.map((c) => <li class={c}></li>)}
+  </ol>
+  {scale && (
+    <div class="ladder-scale" aria-hidden="true"><span style="--i:1">1</span><span class="mid" style="--i:20">20</span><span class="mid" style="--i:40">40</span><span style={`--i:${t.pass}`}>{t.pass}</span><span style={`--i:${t.total}`}>{t.total}</span></div>
+  )}
+  <dl class="tally" aria-label="Certificate tally">
+    <div><dt class="label">Published rows</dt><dd class="readout">{t.total}</dd></div>
+    <div><dt class="label">Pass</dt><dd class="readout lit">{t.pass}</dd></div>
+    <div><dt class="label">Fail</dt><dd class="readout">{t.fail}</dd></div>
+    <div><dt class="label">Deferred</dt><dd class="readout dim">{t.deferred}</dd></div>
+  </dl>
+  <p class="cert-foot"><slot /></p>
+</div>
