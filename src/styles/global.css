@@ -481,7 +481,15 @@ figcaption .cap { color: var(--value); font-size: var(--t-sm); text-align: right
 .notes strong { color: var(--ice); font-weight: 500; }
 
 /* ==================================================================
-   02 Product video slot
+   02 Make it yours: the appearance menu, grouped as in the product
+   ================================================================== */
+.yours-body { margin-top: 26px; }
+.opt-list li { padding: 10px 0; border-bottom: 1px solid var(--divider); color: var(--ice); font-size: var(--t-sm); }
+.opt-list li:first-child { padding-top: 0; }
+.opt-list .sub { display: block; margin-top: 2px; font: 500 0.6875rem/1.3 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+/* ==================================================================
+   03 Product video slot
    ================================================================== */
 .film {
   position: relative; aspect-ratio: 16 / 9; width: 100%;
@@ -614,6 +622,7 @@ figcaption .cap { color: var(--value); font-size: var(--t-sm); text-align: right
 .formats { display: flex; flex-wrap: wrap; gap: 0 clamp(18px, 3.4vw, 52px); font-size: var(--t-2xl); letter-spacing: -0.035em; line-height: 1.12; color: var(--ice); }
 .formats li + li::before { content: "/"; color: var(--faint); margin-right: clamp(18px, 3.4vw, 52px); }
 .compat { margin-top: 26px; }
+.spec-rows + .doc-links { margin-top: 12px; padding-top: 0; border-top: 0; }
 
 /* ==================================================================
    Footer

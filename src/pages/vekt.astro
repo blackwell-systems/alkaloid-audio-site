@@ -57,7 +57,46 @@ import CertificateLadder from '../components/CertificateLadder.astro';
     </div>
   </Section>
 
-  <Section idx="02" title="Product video" headingId="h-film">
+  <Section idx="02" title="Make it yours" headingId="h-yours" id="appearance">
+    <p class="lede">Six starting points. <span class="dim">Every appearance choice is yours to change.</span></p>
+    <p class="body yours-body">Each theme is a curated starting point. Change any appearance choice from the settings menu, opened from the Alkaloid emblem. Changes are remembered per theme, and <strong>Reset appearance to theme</strong> returns it to the theme's own look.</p>
+
+    <div class="notes opt-groups">
+      <div>
+        <span class="label">Meters</span>
+        <ul class="opt-list">
+          <li>Peak display material<span class="sub">Tinted mineral glass</span></li>
+          <li>Clip lamp<span class="sub">Ruby, Incandescent and more</span></li>
+          <li>Peak marker</li>
+          <li>Meter emitter<span class="sub">Precision LED or Phosphor afterglow</span></li>
+          <li>Meter palette</li>
+          <li>Meter bezel</li>
+          <li>Scale ticks</li>
+          <li>Segment density</li>
+          <li>Segment fill</li>
+        </ul>
+      </div>
+      <div>
+        <span class="label">Trim fader</span>
+        <ul class="opt-list">
+          <li>Fader handle<span class="sub">Monolith or Classic</span></li>
+          <li>Fader material</li>
+          <li>Fader bay shade</li>
+          <li>Group elevation</li>
+        </ul>
+      </div>
+      <div>
+        <span class="label">Chassis</span>
+        <ul class="opt-list">
+          <li>Chassis finish<span class="sub">Eight finishes</span></li>
+          <li>Enclosure shade</li>
+          <li>Button tone</li>
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section idx="03" title="Product video" headingId="h-film">
     <div class="film surface" role="img" aria-label="Product video, placeholder">
       <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
       <span class="meta l">16 : 9</span>
@@ -66,7 +105,7 @@ import CertificateLadder from '../components/CertificateLadder.astro';
     </div>
   </Section>
 
-  <Section idx="03" title="What it measures" headingId="h-measure">
+  <Section idx="04" title="What it measures" headingId="h-measure">
     <p class="lede">Level and dynamics on one face, laid out as a meter bridge.</p>
 
     <div class="details">
@@ -92,21 +131,10 @@ import CertificateLadder from '../components/CertificateLadder.astro';
       </tbody>
     </table>
 
-    <dl class="after">
-      <div>
-        <dt class="label">Meter scales</dt>
-        <dd><ul class="chips"><li>Standard</li><li>Focus</li><li>Low</li><li>K-20</li><li>K-14</li><li>K-12</li></ul></dd>
-      </div>
-      <div>
-        <dt class="label">Window</dt>
-        <dd>Resizable, fixed aspect.</dd>
-      </div>
-    </dl>
-
     <p class="aside"><span class="lamp off" aria-hidden="true"></span><span>There is no LUFS readout. Loudness is computed internally to derive PLR and PSR, and that engine is verified against the standards (see <a href="#accuracy">Accuracy</a>), but no LUFS number is displayed.</span></p>
   </Section>
 
-  <Section idx="04" title="The gain stage" headingId="h-trim">
+  <Section idx="05" title="The gain stage" headingId="h-trim">
     <div class="trim">
       <div>
         <p class="trim-range" aria-label="TRIM range: −60 to +12 dB"><span>−60</span><span class="to">to</span><span>+12</span><span class="db">dB</span></p>
@@ -126,7 +154,43 @@ import CertificateLadder from '../components/CertificateLadder.astro';
     </div>
   </Section>
 
-  <Section idx="05" title="Accuracy" headingId="h-acc" id="accuracy">
+  <Section idx="06" title="Built for the session" headingId="h-session" id="session">
+    <p class="lede">Readings that hold as long as you work. <span class="dim">Controls set the way you mix and master.</span></p>
+
+    <div class="tables session-tables">
+      <table class="cat measure-table">
+        <caption class="label">Over a long session</caption>
+        <thead><tr><th scope="col">Behaviour</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Whole-session readings<span class="sub">DR and PLR</span></th><td>Accumulate for the whole session until RESET, with no time limit.</td></tr>
+          <tr><th scope="row">Held peaks<span class="sub">L / R PEAK, clip lamps</span></th><td>Held by the plugin, so they survive closing and reopening the window.</td></tr>
+          <tr><th scope="row">Stopped playback</th><td>DR pauses while the input is exact digital silence, so stopping playback does not change it.</td></tr>
+          <tr><th scope="row">Latency</th><td>Zero. No plugin delay compensation needed; TRIM is the only automatable parameter.</td></tr>
+          <tr><th scope="row">Settings</th><td>Remembered between sessions, and kept in step across every open Vekt window in the same host.</td></tr>
+          <tr><th scope="row">Channels</th><td>Mono or stereo. Mono is metered as left = right.</td></tr>
+          <tr><th scope="row">Window</th><td>Resizable, fixed aspect.</td></tr>
+        </tbody>
+      </table>
+
+      <table class="cat measure-table">
+        <caption class="label">Set it the way you work</caption>
+        <thead><tr><th scope="col">Control</th><th scope="col">Settings</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Ballistics</th><td><span class="u">Fast</span> / <span class="u">Standard</span> / <span class="u">Slow</span></td></tr>
+          <tr><th scope="row">Peak hold</th><td><span class="u">Short</span> / <span class="u">Standard</span> / <span class="u">Long</span> / <span class="u">Infinite</span></td></tr>
+          <tr><th scope="row">RMS window</th><td><span class="u">300</span> / <span class="u">600</span> / <span class="u">1000 ms</span></td></tr>
+          <tr><th scope="row">Clip threshold</th><td><span class="u">0.0</span> / <span class="u">−0.1</span> / <span class="u">−0.3 dBFS</span>. Latch until reset, or auto-clear.</td></tr>
+          <tr><th scope="row">True-peak quality</th><td><span class="u">4x</span> (Standard) or <span class="u">8x</span> (High)</td></tr>
+          <tr><th scope="row">Meter tap</th><td><span class="u">Pre-TRIM</span> (incoming) or <span class="u">post-TRIM</span> (adjusted)</td></tr>
+          <tr><th scope="row">Correlation</th><td>Smoothing <span class="u">Off</span> / <span class="u">Light</span> / <span class="u">Heavy</span>, with an optional session-minimum marker.</td></tr>
+          <tr><th scope="row">Preferred DR zone</th><td><span class="u">6 to 10</span>, <span class="u">8 to 14</span> or <span class="u">12 to 20 dB</span>, or a custom range. Drawn on the DR meter and dragged directly on it, in four region styles.</td></tr>
+          <tr><th scope="row">Meter scales</th><td><ul class="chips"><li>Standard</li><li>Focus</li><li>Low</li><li>K-20</li><li>K-14</li><li>K-12</li></ul></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </Section>
+
+  <Section idx="07" title="Accuracy" headingId="h-acc" id="accuracy">
     <p class="lede">Don't take our word for it. <span class="dim">Every reading is verified against the published standard test vectors, by an automated test that runs on every build.</span></p>
 
     <CertificateLadder scale>Deferred means not measured, and is never counted as a pass. One deferred row is out of scope for a stereo product; four are EBU authentic-programme files whose licence forbids commercial use.</CertificateLadder>
@@ -161,7 +225,7 @@ import CertificateLadder from '../components/CertificateLadder.astro';
     <p class="acc-more"><a class="more" href="/vekt/accuracy/">Read the full certificate</a></p>
   </Section>
 
-  <Section idx="06" title="How buying works" headingId="h-buy">
+  <Section idx="08" title="How buying works" headingId="h-buy">
     <p class="lede">One purchase. Yours to keep. <span class="dim">No account, and no internet connection needed in the plugin.</span></p>
 
     <div class="plate" style="margin-top:clamp(44px,5vw,72px)">
@@ -178,10 +242,13 @@ import CertificateLadder from '../components/CertificateLadder.astro';
     </div>
   </Section>
 
-  <Section idx="07" title="Formats" headingId="h-formats">
+  <Section idx="09" title="Formats" headingId="h-formats">
     <ul class="formats"><li>VST3</li><li>AU</li><li>Standalone</li></ul>
     <p class="compat"><span class="ph">[OS / DAW compatibility: to be confirmed]</span></p>
-    <p><a class="more" href="/vekt/manual/">Read the manual</a></p>
+    <dl class="spec-rows">
+      <div><dt class="label">Standalone</dt><dd>Meters any audio input on the machine. Its input starts muted, to avoid feedback.</dd></div>
+    </dl>
+    <p class="doc-links"><a class="more" href="/vekt/manual/">Read the manual</a><a class="more" href="/learn/level-loudness-dynamics/">Free primer: level, loudness and dynamics</a></p>
   </Section>
 
 </Base>
