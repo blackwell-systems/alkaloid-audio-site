@@ -24,11 +24,12 @@ import CertificateLadder from '../components/CertificateLadder.astro';
     <div class="feature">
       <figure class="feature-fig">
         <div class="well">
-          <img src="/img/vekt-deep-ocean.jpg" width="938" height="1646" fetchpriority="high"
+          <img src="/img/vekt-deep-ocean.jpg" data-vekt-face width="938" height="1646" fetchpriority="high"
                alt="The Vekt plugin window in its midnight leather finish. A TRIM fader on the left; left and right sample peak readouts either side of a large dynamic range reading; tall left and right level ladders around a central DR meter; RMS, true peak, PLR and PSR readouts beneath; a stereo correlation bar along the bottom.">
         </div>
-        <figcaption><span class="label">Fig. 01</span><span class="cap">Midnight leather. Actual plugin window.</span></figcaption>
+        <figcaption><span class="label">Fig. 01</span><span class="cap"><span data-vekt-finish>Midnight leather</span>. Actual plugin window.</span></figcaption>
       </figure>
+      <script is:inline>window.vektTheme && window.vektTheme.sync();</script>
 
       <div class="feature-text">
         <p><VektLogo /></p>

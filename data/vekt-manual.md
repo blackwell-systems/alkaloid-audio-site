@@ -45,10 +45,10 @@ which Vekt does not display but which PLR and PSR are built on, so it is explain
    **RMS** (how loud it feels) and **TP** (true peak). The centre meter is **DYNAMIC RANGE**, with **PLR**
    and **PSR** beneath it. The strip along the bottom of the meter enclosure is stereo **correlation**.
 3. **Set your level with TRIM.** The fader on the left is a real output gain. Drag it to trim the signal up
-   or down; double-click to return it to 0 dB. (By default the meters read the trimmed signal; see §4 if
+   or down, or click its track to jump there; double-click to return it to 0 dB. (By default the meters read the trimmed signal; see §4 if
    you'd rather meter the incoming level.)
-4. **Clear the meter with RESET.** The peak windows and clip lamps latch so you never miss an overshoot.
-   Press **RESET** to start a fresh reading. (Clicking a clip lamp clears just the clip lamps.)
+4. **Clear the meter with RESET.** The peak windows and clip lamps latch so you never miss an overshoot, and
+   they stay latched even if you close and reopen the Vekt window. Press **RESET** to start a fresh reading. (Clicking a clip lamp clears just the clip lamps.)
 5. **Make it yours.** Click the Alkaloid emblem at the top-right of the face to open the settings menu: themes,
    finishes, and the meter's behaviour (§7).
 
@@ -82,16 +82,17 @@ average.
   turns red once the true peak passes −1 dBTP, so an inter-sample over shows on the ladder itself.
 - **Clip lamp.** At the top of each ladder, under its **CLIP** caption, is a warning lamp that lights the
   instant a sample reaches the clip threshold (0 dBFS by default). It **latches**: it stays lit until you
-  clear it, so a single overshoot never slips past you, and the CLIP caption brightens too. Click either
-  clip lamp (or either CLIP caption) to clear both channels, or press **RESET**. The clip threshold, the
+  clear it, so a single overshoot never slips past you, and the CLIP caption brightens too. The latch is held
+  by the plugin itself, so closing and reopening the Vekt window does not clear it. Click either clip lamp (or
+  either CLIP caption) to clear both channels, or press **RESET**. The clip threshold, the
   latch behaviour, and the lamp's look are all adjustable (§7).
 
 ### L PEAK / R PEAK
 
 The large window above each ladder shows that channel's **highest sample peak since the last reset**, in
 dBFS (decibels relative to full scale, where 0 is the digital ceiling). Unlike the moving ladder, this
-number only ever climbs: it is the honest "how hot did this channel actually get" figure. Clear it with
-**RESET**. These readouts sit behind tinted mineral-glass lenses; once a peak passes −1 dBFS the window glows
+number only ever climbs: it is the honest "how hot did this channel actually get" figure. It is held by the
+plugin itself, so closing and reopening the Vekt window keeps it; clear it with **RESET**. These readouts sit behind tinted mineral-glass lenses; once a peak passes −1 dBFS the window glows
 brighter so it still reads at a glance. At silence it reads −∞.
 
 ### RMS
@@ -100,8 +101,8 @@ Under each ladder, **RMS** (root-mean-square) is an energy average of the signal
 peak tells you the loudest instant, RMS tells you how loud the material *feels* moment to moment: the body
 under the peaks. It is the reading to watch when you're balancing perceived loudness between elements. How
 "fast" or "smooth" the RMS reads is adjustable (§7). Vekt reads mathematical (sine-referenced) RMS, so a
-full-scale sine reads −3.01 dBFS (see "RMS" in the Glossary, §10). The RMS readout bottoms out at about
-−60 dBFS: anything quieter, including silence, shows −∞.
+full-scale sine reads −3.01 dBFS (see "RMS" in the Glossary, §10). The RMS readout shows a number down to
+−72 dBFS (the bottom of the LOW scale, §8): anything quieter, including silence, shows −∞.
 
 ### True Peak (dBTP)
 
@@ -130,8 +131,12 @@ means lots of light-and-shade, a low DR means the material is squashed and dense
 to be stable: it measures in 3-second blocks and looks at the loudest portion of the programme rather than
 one stray transient. It needs about 6 seconds of audio before it reads (until then the number shows `--`),
 and then it settles as the music plays. DR is cumulative: it describes everything Vekt has heard since the
-last reset, quiet and silent stretches included, so for a clean figure on one song or section, press
-**RESET** and then play just that material. On the DR meter you can show a **Preferred DR** reference zone (§7) marking the
+last reset, quiet stretches included, so for a clean figure on one song or section, press **RESET** and then
+play just that material (with the default **Clears everything** reset scope, RESET returns the number to `--`
+at once, even with playback stopped). DR pauses
+while the input is exact digital silence on both channels, which is what a stopped DAW sends, so stopping
+playback leaves DR where it was; any real audio, however quiet (a fading tail, dither, hiss), still counts,
+just as it does in offline DR tools. On the DR meter you can show a **Preferred DR** reference zone (§7) marking the
 dynamic window you like to work in; it is shown by default at 8 to 14 dB.
 
 ### PLR and PSR
@@ -152,8 +157,8 @@ Used together: PLR tells you where the whole mix sits, PSR tells you what a move
 doing to the dynamics. While the Preferred DR zone is shown, both numbers are coloured against it (§7).
 
 Both read `--` until Vekt has heard enough audio to measure loudness (PSR needs about 3 seconds), and PSR
-returns to `--` after a few seconds of digital silence. PLR, like DR, accumulates from the last reset, so press
-**RESET** before measuring a new pass.
+returns to `--` after a few seconds of digital silence. PLR, like DR, accumulates from the last reset (for the
+whole session, however long it runs), so press **RESET** before measuring a new pass.
 
 ---
 
@@ -165,8 +170,10 @@ trim is predictable, and its scale is numbered every 3 dB through the working ra
 6 dB below that. At the very bottom of its travel (−60 dB) TRIM mutes the output completely. Gain changes are
 smoothed, so moving the fader never clicks.
 
-- **Drag the cap** to set the level, or click anywhere along the fader's travel to jump the cap there;
-  **double-click** it to snap back to 0 dB. The scale ticks between 0 dB and the cap light up, so you can see
+- **Drag the cap** to set the level. Pressing the cap picks it up right where you pressed, so it never jumps
+  on the click; clicking the empty track above or below the cap jumps the cap to that level. **Double-click**
+  the fader to snap back to 0 dB (your DAW records that as a single automation move). A click that doesn't
+  change the level writes no automation. The scale ticks between 0 dB and the cap light up, so you can see
   at a glance how far from unity you are.
 - **Fine adjust.** The value reads out to 0.1 dB in a lens below the fader (with a + sign for boost), and
   that readout is a **fine-adjust handle** (the pointer changes to an up/down arrow over it): drag it up or down for precise sub-0.1 dB nudges (a slower, finer control than the cap's full
@@ -175,6 +182,8 @@ smoothed, so moving the fader never clicks.
   so it works the way you'd expect from any DAW.
 - **Hover tip.** Hover over the **TRIM** label at the top of the fader for about a second for a short
   reminder that TRIM changes the audio itself, not just the meter reading.
+- **Right-click does nothing here.** A right-click (or Control-click) on the fader or its readout never moves
+  TRIM, and a right double-click never resets it.
 - **Automation and recall.** TRIM is a normal plugin parameter (named "Trim", −60 to +12 dB): your DAW can
   automate it (the fader follows the automation on screen), and its value is saved and recalled with your
   project.
@@ -353,16 +362,21 @@ Click the **Alkaloid emblem** at the top-right of the face to open the settings 
 preference. **All of these are display and behaviour preferences: none of them ever change your audio**
 (TRIM is the only control that touches level, and it lives on the face, not in this menu). The defaults are
 chosen to be sensible, so most users never need to open this menu at all. Reach for it when you want to tune
-the meter's feel or look to taste.
+the meter's feel or look to taste. The menu's last line, greyed out, shows which version you are running (for
+example **Vekt 1.0.0 · Alkaloid Audio**); quote it if you ever contact support.
 
 ### Appearance
 
 Everything under **Appearance** is a pure display choice: none of it can ever move a measurement. It lets you
 stack the instrument's personality to taste. Each theme comes with its own hand-tuned setting for every
 option below (see "The default look" and "Your settings are remembered", below). Where an option is described
-as the baseline, that is the setting a theme uses when it doesn't choose its own. A few submenus mark their
-baseline option "(default)" in the menu itself; the tick always shows what is in effect right now, which on a
-given theme may be a different option.
+as the baseline, that is the setting a theme uses when it doesn't choose its own. In each option's submenu, the tick
+shows what is in effect right now, and **(theme)** after an option marks the current theme's own curated
+choice for it (what **Reset appearance to theme** returns to), so you can see at a glance where you have
+departed from the theme's look.
+
+**Theme** sits at the top of the Appearance submenu. Below it, the options are grouped under three headings
+by where on the instrument they act: **METERS**, **TRIM FADER** and **CHASSIS**.
 
 - **Theme**: restyle the whole instrument. Vekt ships six themes, each with its own curated finish:
   - **Steel Industrial** (the first-launch theme): brushed gunmetal chassis, warm meter palette, Diamond
@@ -375,10 +389,13 @@ given theme may be a different option.
 
   The semantics stay fixed no matter the theme (the green→red level ramp, the clip red, the correlation
   colours), so a re-skin can never misrepresent a reading. The current theme is ticked in the list.
-- **Material** (under PEAK DISPLAY MATERIAL): the tinted mineral glass over the L/R PEAK windows (and the TRIM
+
+**METERS**
+
+- **Peak display material**: the tinted mineral glass over the L/R PEAK windows (and the TRIM
   value lens): **Ruby** (baseline), **Topaz**, **Sapphire**, **Amethyst**, **Emerald**. Purely cosmetic;
   pick the one you like.
-- **Lamp** (under CLIP LAMP): the character of the clip warning lamp: **Ruby**, **Incandescent** (baseline),
+- **Clip lamp**: the character of the clip warning lamp: **Ruby**, **Incandescent** (baseline),
   **Signal Red**, **White Hot**. This changes only the lamp's optical nature; every option stays in
   unmistakable red / orange warning territory, so a clip always reads as a clip. It is independent of the
   peak-glass choice.
@@ -392,46 +409,18 @@ given theme may be a different option.
   marker just was, so a falling peak has motion memory (kept subliminal). Render-only; it never changes
   level, ballistics, or any reading. (Regardless of emitter, the ladder is animated at your monitor's refresh
   rate, so the moving edge is smooth in time; the fall rate itself is unchanged.)
-- **Chassis finish**: the surface of the faceplate itself (chassis only: never the meter faces, wells,
-  glass, LEDs, fader, or buttons): **Cast Iron** (baseline: a worn, faintly-mottled dark cast iron),
-  **Quartz (Veined)** (a deep black quartz with quiet crystalline veining), **Brushed Graphite** (a fine
-  directional brushed steel), **Brushed Gunmetal** (a landscape-brushed gunmetal), **Brushed Onyx** (a
-  vertically-brushed near-black metal), **Graphite Leather** (a neutral black leather), **Midnight Leather** (a
-  cool blue-tinted leather) and **Forest Green Wood** (a deep forest-green painted wood). A
-  whisper of texture, not a photograph.
-- **Fader bay shade**: the greyish-black of the **TRIM fader bay only** (its recessed face, the outer
-  rim/cut, and the theme-tinted radius line; never the slot, cap, scale, or the meter enclosure): **Cool**
-  (baseline: the established cool near-black), **Neutral**, **Graphite**, **Black**. Each step shifts the
-  bay off its cool blue toward neutral grey and darker toward black.
-- **Enclosure shade**: the same shift for the **big meter enclosure** (the recessed bay behind the L / DR / R
-  ladders): its face gradient, outer cut, shelf ledge, theme-tinted border line, and catchlight. Same four
-  stops (**Cool** baseline, **Neutral**, **Graphite**, **Black**), independent of the fader-bay control.
-- **Group elevation (fader bay)**: makes the TRIM fader bay read as a slightly **raised** group off the dark
-  floor: **Off** (baseline), **Low**, **Med**, **High**. It adds a soft cast shadow and a brighter top edge
-  (the face stays dark): barely-there dimensionality at the low stops, clearer at High.
 - **Meter palette**: the colour ramp the lit ladder cells draw in: **Classic** (baseline: the familiar
   green→yellow→amber→red), **Warm**, **Cool**, or **Colorblind-safe**. Every palette keeps the *same* level
   meaning at the *same* dB stops (safe → caution → close → full scale); only the hues change, so a
   re-coloured meter never misrepresents a level and a clip always reads as a clip. Colour only; it never
   moves a reading.
-- **Button tone**: the finish of the **RESET** and **SCALE** hardware buttons: **Matte Black** (baseline: the
-  matte soft-touch key), **Machined Graphite** (a lighter brushed-metal key that steps up off the dark
-  chassis, with an engraved label), or **Brass** (a warm satin/aged-brass key with an engraved warm-dark
-  label). Buttons only; nothing else on the face changes.
-- **Scale ticks**: the dB scale detail beside the numerals on the L/R ladders: **Minimal** (labelled
-  numerals only) or **Calibrated** (baseline: the same numerals plus a low-contrast tick rail with 6 dB
-  majors, 3 dB intermediates, and 1 dB minors near the top). A read-out preference; it can't move a value.
-- **Fader material**: the finish of the TRIM fader cap, with **handle-dependent** choices: on **Classic**,
-  the three metals **Dark Nickel** (baseline: dense and dark), **Aluminum** (a bright cap), or **Champagne
-  Alloy** (a warm low-saturation look); on **Monolith**, those three plus two Monolith-only finishes,
-  **Rubber** and **Rubber Light** (five in all; the two rubbers are listed only while the Monolith handle is
-  selected). Composes freely with the handle and glass choices.
-- **Fader handle**: the physical form of the TRIM fader cap: **Monolith** (baseline: a 3D-rendered machined
-  head) or **Classic** (a concave finger-grip cap). A silhouette choice; it never affects the value.
 - **Meter bezel**: the structural metal of the tiny lip that frames each meter well (L / DR / R, one
   choice for all three): **Black Oxide** (baseline: the quietest near-black hardware), **Dark Nickel** (a
   crisper machined edge), **Champagne Alloy** (an extremely muted warm accent, never a gold border). It
   touches only the perimeter lip, never the LEDs or numbers.
+- **Scale ticks**: the dB scale detail beside the numerals on the L/R ladders: **Minimal** (labelled
+  numerals only) or **Calibrated** (baseline: the same numerals plus a low-contrast tick rail with 6 dB
+  majors, 3 dB intermediates, and 1 dB minors near the top). A read-out preference; it can't move a value.
 - **Segment density**: how finely the LED ladders (L / DR / R) quantise the same measured level into
   cells: **Standard** (baseline), **Fine** (smaller, more cells: a higher-resolution clinical read), or
   **Coarse** (taller, fewer cells: a chunky classic-hardware feel). Display resolution only; the measured
@@ -440,6 +429,44 @@ given theme may be a different option.
   fully on or off as the level crosses it: a crisp discrete LED) or **Smooth** (baseline: the one cell
   straddling the edge fills in proportionally, so the leading LED glides in instead of clicking; most
   visible on Coarse density). Every cell below stays full-brightness; display only, no reading changes.
+
+**TRIM FADER**
+
+- **Fader handle**: the physical form of the TRIM fader cap: **Monolith** (baseline: a 3D-rendered machined
+  head) or **Classic** (a concave finger-grip cap). A silhouette choice; it never affects the value. The
+  rubber finishes exist only on Monolith, so choosing **Classic** while **Rubber** or **Rubber Light** is
+  selected switches the fader material to **Dark Nickel**.
+- **Fader material**: the finish of the TRIM fader cap, with **handle-dependent** choices: on **Classic**,
+  the three metals **Dark Nickel** (baseline: dense and dark), **Aluminum** (a bright cap), or **Champagne
+  Alloy** (a warm low-saturation look); on **Monolith**, those three plus two Monolith-only finishes,
+  **Rubber** and **Rubber Light** (five in all; the two rubbers are listed only while the Monolith handle is
+  selected). Composes freely with the handle and glass choices.
+- **Fader bay shade**: the greyish-black of the **TRIM fader bay only** (its recessed face, the outer
+  rim/cut, and the theme-tinted radius line; never the slot, cap, scale, or the meter enclosure): **Cool**
+  (baseline: the established cool near-black), **Neutral**, **Graphite**, **Black**. Each step shifts the
+  bay off its cool blue toward neutral grey and darker toward black.
+- **Group elevation (fader bay)**: makes the TRIM fader bay read as a slightly **raised** group off the dark
+  floor: **Off** (baseline), **Low**, **Med**, **High**. It adds a soft cast shadow and a brighter top edge
+  (the face stays dark): barely-there dimensionality at the low stops, clearer at High.
+
+**CHASSIS**
+
+- **Chassis finish**: the surface of the faceplate itself (chassis only: never the meter faces, wells,
+  glass, LEDs, fader, or buttons): **Cast Iron** (baseline: a worn, faintly-mottled dark cast iron),
+  **Quartz (Veined)** (a deep black quartz with quiet crystalline veining), **Brushed Graphite** (a fine
+  directional brushed steel), **Brushed Gunmetal** (a landscape-brushed gunmetal), **Brushed Onyx** (a
+  vertically-brushed near-black metal), **Graphite Leather** (a neutral black leather), **Midnight Leather** (a
+  cool blue-tinted leather) and **Forest Green Wood** (a deep forest-green painted wood). A
+  whisper of texture, not a photograph.
+- **Enclosure shade**: the same greyish-black shift as **Fader bay shade** (under TRIM FADER), for the **big
+  meter enclosure** (the recessed bay behind the L / DR / R
+  ladders): its face gradient, outer cut, shelf ledge, theme-tinted border line, and catchlight. Same four
+  stops (**Cool** baseline, **Neutral**, **Graphite**, **Black**), independent of the fader-bay control.
+- **Button tone**: the finish of the **RESET** and **SCALE** hardware buttons: **Matte Black** (baseline: the
+  matte soft-touch key), **Machined Graphite** (a lighter brushed-metal key that steps up off the dark
+  chassis, with an engraved label), or **Brass** (a warm satin/aged-brass key with an engraved warm-dark
+  label). Buttons only; nothing else on the face changes.
+
 - **Reset appearance to theme**: at the bottom of the Appearance submenu. Clears your changes for the current
   theme and snaps it back to its curated look (see "Your settings are remembered", below).
 
@@ -464,7 +491,7 @@ given theme may be a different option.
 - **Clip threshold**: **0.0 / −0.1 / −0.3 dBFS.** The sample level at which the clip lamp trips. Set it a
   hair below 0 if you want to be warned *before* true full scale. Vekt ships on **0.0 dBFS**.
 - **Clip latch**: **Latch until reset** (the lamp holds until you clear it; the default) or
-  **Auto-clear (2 s)** (the lamp clears itself 2 seconds after the last over).
+  **Auto-clear (2 s)** (the lamp clears itself 2 seconds after the last over, even with playback stopped).
 
 ### Correlation
 
@@ -481,7 +508,8 @@ given theme may be a different option.
 ### Reset
 
 - **Clears everything** (the default: RESET wipes the peak readouts, true peaks, peak-hold markers, clip
-  lamps, correlation minimum, and restarts the running measurements: DR, PLR, PSR and RMS) or **Latched
+  lamps, correlation minimum, and restarts the running measurements: DR, PLR, PSR and RMS; DR, PLR and PSR
+  blank to `--` at once, even with playback stopped) or **Latched
   stats only** (RESET clears just the L/R PEAK readouts, the clip lamps, and the correlation minimum, and
   leaves DR, PLR, PSR, the true-peak readouts and the peak-hold markers running). See §8.
 
@@ -490,7 +518,8 @@ given theme may be a different option.
 A faint, target-independent reference zone drawn on the DYNAMIC RANGE meter in a fixed subtle teal, marking
 the dynamic-range window you like to hit. It never paints "good" or "bad"; it's just a quiet guide. It is
 shown by default, at **8 to 14 dB**, in the **Zone** style. Your zone (shown or hidden, its range, and its
-style) is remembered between sessions, however you set it.
+style) is remembered between sessions, however you set it. If a saved range is ever invalid (for example a
+settings file edited by hand), Vekt corrects it to a valid zone rather than discarding it.
 
 The options live in two places: the settings menu, and (as a shortcut) **right-click the DYNAMIC RANGE meter
 itself** (Control-click on a Mac also works), which opens the same options at the pointer, right on the object
@@ -500,8 +529,9 @@ they govern.
 - **Presets**: **6 to 10 dB** (loud), **8 to 14 dB** (balanced), **12 to 20 dB** (dynamic). Choosing a
   preset also turns the zone on. While the zone is shown, the preset that matches your range is ticked.
 - **Custom…**: set an arbitrary LOW / HIGH pair in a small pop-up panel: type a value or use its − / +
-  buttons (0 to 24 dB in 0.5 dB steps). Each change applies immediately and turns the zone on; click
-  anywhere outside the panel to close it. Custom… is ticked whenever the zone is shown with a range that is not one of the presets.
+  buttons (0 to 24 dB in 0.5 dB steps). The zone is always at least 1 dB wide, so LOW goes up to 23 dB and
+  HIGH down to 1 dB, and moving one end past the other pushes the other end along with it. Each change applies
+  immediately and turns the zone on; click anywhere outside the panel to close it. Custom… is ticked whenever the zone is shown with a range that is not one of the presets.
 - **Drag on the meter**: with the region shown you can also grab it directly: drag its body to relocate it
   (the pointer becomes a hand), or grab its top or bottom edge to resize (the pointer becomes an up/down
   arrow), snapping to 0.5 dB and keeping at least 1 dB wide. While you hover
@@ -577,6 +607,10 @@ The two kinds of setting are remembered a little differently:
 - **The Preferred DR zone is remembered.** Whether it is shown, its range, and its style are all saved,
   whether you set them in the settings menu, from the right-click menu on the DYNAMIC RANGE meter, or by
   dragging the zone directly on the meter.
+- **Several windows stay in step.** When more than one Vekt window is open in the same host, a settings or
+  theme change made in one updates the others immediately. A copy running in another plugin format or in the
+  standalone app picks the change up the next time its window opens. Each window saves only what you changed
+  in it, so one window never undoes changes made in another.
 
 ### The window
 
@@ -594,10 +628,14 @@ Two hardware buttons sit below the meter enclosure: **RESET** on the left, **SCA
 - **RESET** clears the meter's latched readings so you can start a fresh measurement. With the default
   **Clears everything** scope it clears the L/R PEAK readouts, the true-peak (TP) readouts, the peak-hold
   markers, the clip lamps, and the correlation minimum, and restarts the running measurements (DR, PLR, PSR
-  and RMS). If you'd rather RESET clear only the latched statistics and leave the measurements building,
+  and RMS). It takes effect at once, even with playback stopped: DR, PLR and PSR blank to `--` straight away
+  rather than waiting for audio. If you'd rather RESET clear only the latched statistics and leave the measurements building,
   switch the Reset scope to **Latched stats only** in the settings menu (§7): RESET then clears the L/R PEAK
   readouts, the clip lamps, and the correlation minimum, and leaves everything else running. Clicking a clip
-  lamp directly clears both channels' clip lamps without a reset.
+  lamp directly clears both channels' clip lamps without a reset. The L/R PEAK readouts and clip lamps are
+  held by the plugin, not the window, so closing and reopening the window never clears them: RESET (or, for the
+  clip lamps only, a click on a lamp or its caption) is the only way, apart from the **Auto-clear (2 s)** clip
+  latch, which lets a lamp go out 2 seconds after the last over even with playback stopped.
 - **SCALE** changes the dB window the ladders are drawn in, to put more visual resolution where you're
   working. It is **view-only**: it changes what the eye reads, never the measurement. The button shows the
   current mode and lights up whenever you're off STANDARD. There are six modes, in two groups:
@@ -693,20 +731,22 @@ published in the Vekt accuracy certificate.
 ## 11. Controls at a glance
 
 Everything on the face is operated with the mouse. Vekt has no keyboard shortcuts; the only modifier key is
-**Shift**, for fine TRIM adjustment.
+**Shift**, for fine TRIM adjustment. A click on TRIM that doesn't change the level writes no automation, and a
+right-click never moves or resets TRIM.
 
 | Where | Do this | What happens |
 |---|---|---|
-| TRIM fader | Drag the cap, or click anywhere along its travel | Sets the output gain (+12 to −60 dB) |
+| TRIM fader | Drag the cap | Sets the output gain (+12 to −60 dB); the cap moves from where you grabbed it, with no jump |
+| TRIM fader | Click the empty track above or below the cap | Jumps the cap to that level |
 | TRIM fader | Shift + drag the cap | Fine adjustment, relative to where you grabbed it |
 | TRIM value readout (below the fader) | Drag up or down | Fine adjustment (up = louder) |
-| TRIM fader or its readout | Double-click | Back to 0 dB |
+| TRIM fader or its readout | Double-click | Back to 0 dB (recorded as one automation move) |
 | CLIP lamp or its CLIP caption (either channel) | Click | Clears both clip lamps |
 | RESET button | Click | Clears the latched readings (what it clears is set by the Reset scope, §7) |
 | SCALE button | Click the body | Steps to the next scale mode |
 | SCALE button | Click the chevron at its right end | Opens the scale menu |
 | Alkaloid emblem (top-right) | Click | Opens the settings menu |
-| DYNAMIC RANGE meter | Right-click (or Control-click on a Mac) | Opens the Preferred DR menu |
+| DYNAMIC RANGE meter | Right-click (or Control-click on a Mac) | Opens the Preferred DR menu (right-click does nothing anywhere else on the face) |
 | Preferred DR zone (while shown) | Drag its body / drag its top or bottom edge | Moves the zone / resizes it |
 
 **Hover tips.** Rest the pointer for about a second on any of these and a one-line explanation appears: the
@@ -728,21 +768,25 @@ zone, where you can drag it, the DR tip steps aside so it doesn't cover the numb
   project. Everything in the settings menu is a preference (§7): it is not saved in the project and cannot be
   automated. Vekt has no presets of its own, so a preset saved from your DAW's plugin header holds only TRIM.
 - **Several instances.** Each copy of Vekt meters its own signal and has its own TRIM. Your theme and
-  preferences are stored once for every copy; a Vekt window that is already open picks up a change made in
-  another copy the next time it is opened.
-- **Closing the window.** Vekt keeps measuring with its window closed: TP, DR, PLR and PSR carry on
-  accumulating. When you reopen the window, the L/R PEAK windows, clip lamps, ladders and RMS start fresh,
-  but they still catch any peak or clip that happened while the window was closed.
+  preferences are stored once for every copy. A settings or theme change made in one open Vekt window updates
+  the other open Vekt windows in the same host immediately; a copy in another plugin format, or the standalone
+  app, picks it up the next time its window opens. One window never undoes changes made in another.
+- **Closing the window.** Vekt keeps measuring with its window closed: the L/R PEAK readouts, clip lamps, TP,
+  DR, PLR and PSR all carry on, and they are all still there when you reopen the window, including any peak
+  or clip that happened while it was closed. Only the live display starts fresh on reopening: the ladders, RMS,
+  the peak-hold markers and the correlation minimum.
 - **When playback stops.** The ladders fall away, correlation settles at +1, and the latched readouts
-  (L/R PEAK, TP, clip lamps) hold. What the other readings do depends on your DAW. Many DAWs keep passing
-  silence through plugins while stopped; Vekt treats that like any silence (RMS reads −∞, PSR returns to
-  `--`), and DR counts it, as described in §3. A DAW that stops sending audio altogether leaves RMS, DR, PLR
-  and PSR holding their last values until playback resumes.
+  (L/R PEAK, TP, clip lamps) hold. DR holds too: it pauses during exact digital silence, so stopping playback
+  doesn't change it (§3). What the other readings do depends on your DAW. Many DAWs keep passing silence
+  through plugins while stopped; Vekt treats that like any silence (RMS reads −∞, PSR returns to `--`). A DAW
+  that stops sending audio altogether leaves RMS, PLR and PSR holding their last values until playback
+  resumes.
 - **Bypass.** While your DAW bypasses Vekt, the audio passes through untouched (TRIM is not applied) and the
   meters stop measuring.
-- **Sample-rate and audio-device changes.** If your DAW restarts its audio engine (for example when you
-  change the sample rate or buffer size), Vekt restarts its running measurements (TP, DR, PLR and PSR). The
-  L/R PEAK windows and clip lamps keep what they had latched until you press RESET.
+- **Sample-rate and buffer-size changes.** Changing the sample rate starts every measurement over together:
+  the L/R PEAK readouts, clip lamps, TP, DR, PLR and PSR all reset, so nothing measured at the old rate is shown
+  next to readings at the new one. Changing only the buffer size (or anything else that restarts your DAW's
+  audio engine at the same sample rate) keeps everything.
 
 ### The standalone app
 
@@ -773,7 +817,8 @@ standalone): **~/Library/Alkaloid Audio/Vekt/** (the Library folder in your home
 settings-menu preference, the SCALE mode, the Preferred DR zone, your appearance changes for each theme, and
 the theme you chose. (The theme choice is saved the first time you pick one from the Theme list; until then
 Vekt opens on Steel Industrial.) The standalone app keeps its audio device setup, input-mute choice and last
-TRIM separately, in **~/Library/Application Support/**.
+TRIM separately, in **~/Library/Application Support/**. The preferences themselves are a single file in the
+Vekt folder, **vekt-settings.txt**.
 
 To return Vekt's preferences and theme to their out-of-box state, close every copy of Vekt (quit your DAW and
 the standalone app), delete the **Vekt** folder inside **~/Library/Alkaloid Audio/**, and open Vekt again. TRIM

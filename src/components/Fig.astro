@@ -11,11 +11,13 @@ interface Props {
   class?: string;
   src?: string;
 }
-const { x, y, cw, ch, alt, fig, cap, class: cls, src = '/img/vekt-deep-ocean.jpg' } = Astro.props;
+const { x, y, cw, ch, alt, fig, cap, class: cls, src } = Astro.props;
+/* no src = the face in the visitor's theme (Deep Ocean until the theme script swaps it) */
+const face = src ?? '/img/vekt-deep-ocean.jpg';
 ---
 <figure class={cls}>
   <div class="crop" style={`--x:${x};--y:${y};--cw:${cw};--ch:${ch}`}>
-    <img src={src} width="938" height="1646" loading="lazy" decoding="async" alt={alt}>
+    <img src={face} data-vekt-face={src ? undefined : true} width="938" height="1646" loading="lazy" decoding="async" alt={alt}>
   </div>
   <figcaption><span class="label">Fig. {fig}</span>{cap && <span class="cap">{cap}</span>}</figcaption>
 </figure>

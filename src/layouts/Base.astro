@@ -5,6 +5,7 @@
 import '../styles/global.css';
 import Emblem from '../components/Emblem.astro';
 import Signature from '../components/Signature.astro';
+import { themes, DEFAULT_THEME, STORAGE_KEY } from '../lib/themes';
 
 interface Props {
   title: string;
@@ -35,6 +36,71 @@ const ogImageUrl = new URL(ogImage, Astro.site);
 <meta name="description" content={description}>
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#050b10">
+<script is:inline define:vars={{ vtThemes: themes, vtDefault: DEFAULT_THEME, vtKey: STORAGE_KEY }}>
+/* The Vekt theme: read the visitor's stored choice (validated against the six) and set it on <html>
+   before first paint, so the palette never flashes. window.vektTheme.sync() then points every themed
+   face, finish caption and switcher at it; it runs inline right after those elements (no face flash)
+   and again at the end of <body>. Storage can be unavailable (private mode, blocked): it degrades to
+   the default silently. */
+var T = {};
+vtThemes.forEach(function (t, i) { t.i = i; T[t.slug] = t; });
+var root = document.documentElement;
+var cur = vtDefault;
+try { var v = localStorage.getItem(vtKey); if (v && T[v]) cur = v; } catch (e) {}
+root.setAttribute('data-vekt-theme', cur);
+var still = function () { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return true; } };
+function setFace(img, url, glide) {
+  if (img.getAttribute('src') === url) return;
+  if (!glide) { img.src = url; return; }
+  var pre = new Image();
+  pre.onload = pre.onerror = function () {
+    if (img.dataset.vtTheme !== cur) return;
+    img.src = url;
+    if (img.animate) img.animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 450, easing: 'ease-out' });
+  };
+  pre.src = url;
+}
+function sync(glide) {
+  var t = T[cur];
+  var m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute('content', t.themeColor);
+  document.querySelectorAll('img[data-vekt-face]').forEach(function (img) {
+    var was = T[img.dataset.vtTheme || vtDefault];
+    if (was === t) return;
+    img.dataset.vtTheme = cur;
+    if (img.alt) img.alt = img.alt.split(was.finish.toLowerCase()).join(t.finish.toLowerCase());
+    setFace(img, t.face, glide && !still());
+  });
+  document.querySelectorAll('[data-vekt-finish]').forEach(function (el) { el.textContent = t.finish; });
+  document.querySelectorAll('[data-vekt-name]').forEach(function (el) { el.textContent = t.name; });
+  document.querySelectorAll('[data-vekt-pos]').forEach(function (el) { el.textContent = (t.i + 1) + ' / ' + vtThemes.length; });
+  document.querySelectorAll('a[data-vekt-pick]').forEach(function (a) {
+    if (a.getAttribute('data-vekt-pick') === cur) a.setAttribute('aria-current', 'true');
+    else a.removeAttribute('aria-current');
+  });
+}
+window.vektTheme = {
+  get: function () { return cur; },
+  sync: function () { sync(false); },
+  set: function (slug) {
+    if (!T[slug] || slug === cur) return;
+    cur = slug;
+    root.setAttribute('data-vekt-theme', cur);
+    try { localStorage.setItem(vtKey, cur); } catch (e) {}
+    sync(true);
+  },
+};
+/* a page restored from the back/forward cache keeps its old DOM: catch up with a choice made since */
+addEventListener('pageshow', function (e) {
+  if (!e.persisted) return;
+  var v = vtDefault;
+  try { var s = localStorage.getItem(vtKey); if (s && T[s]) v = s; } catch (err) {}
+  if (v === cur) return;
+  cur = v;
+  root.setAttribute('data-vekt-theme', cur);
+  sync(false);
+});
+</script>
 <!-- PRE-LAUNCH: keep search engines from indexing placeholder content (price, Buy link, legal pages). Remove at launch. -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href={canonical}>
@@ -103,5 +169,6 @@ const ogImageUrl = new URL(ogImage, Astro.site);
     </div>
   </div>
 </footer>
+<script is:inline>window.vektTheme && window.vektTheme.sync();</script>
 </body>
 </html>
