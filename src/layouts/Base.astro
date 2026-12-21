@@ -10,7 +10,7 @@ interface Props {
   title: string;
   description: string;
   masthead?: 'emblem' | 'signature';
-  current?: 'home' | 'vekt' | 'support';
+  current?: 'home' | 'vekt' | 'manual' | 'support';
   ogImage?: string;
   ogImageAlt?: string;
 }
@@ -71,6 +71,7 @@ const ogImageUrl = new URL(ogImage, Astro.site);
       <ul class="nav">
         <li><a href="/vekt/" aria-current={current === 'vekt' ? 'page' : undefined}>Vekt</a></li>
         <li class="opt"><a href="/vekt/#accuracy">Accuracy</a></li>
+        <li><a href="/vekt/manual/" aria-current={current === 'manual' ? 'page' : undefined}>Manual</a></li>
         <li><a href="/support/" aria-current={current === 'support' ? 'page' : undefined}>Support</a></li>
       </ul>
     </nav>

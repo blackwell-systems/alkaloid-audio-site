@@ -1,0 +1,56 @@
+---
+/* The primer: section 6 of the Vekt user manual, on its own page for readers who don't own Vekt. Extracted
+   at build time from data/vekt-manual.md (everything between "## 6." and "## 7."), so it always matches
+   the manual. Each "###" subsection becomes a numbered site section. */
+import Base from '../../layouts/Base.astro';
+import Section from '../../components/Section.astro';
+import { readManual, primerOf, splitSubsections, renderMarkdown, pad } from '../../lib/manual';
+
+const manual = readManual();
+const primer = primerOf(manual);
+const byN = new Map(manual.sections.map((s) => [s.n, s]));
+// "§N" in the primer points into the full manual
+const sectionHref = (n: number) => (byN.has(n) ? `/vekt/manual/#${byN.get(n)!.id}` : undefined);
+const { lead, subs } = splitSubsections(primer.md);
+const leadHtml = renderMarkdown(lead, { sectionHref });
+const parts = subs.map((s, i) => ({ ...s, idx: pad(i + 1), html: renderMarkdown(s.md, { idPrefix: s.id, sectionHref }) }));
+// the page title: the primer's own heading, without the trailing ": a primer"
+const heading = primer.title.replace(/:\s*a primer\s*$/i, '');
+---
+<Base
+  title={`${heading}. Alkaloid Audio`}
+  description="A practical primer on audio metering from the Vekt manual: decibels and dBFS, peak and RMS, LUFS, true peak, crest, PLR, PSR and DR, and stereo correlation. What the numbers mean, why they exist, and how to act on them."
+>
+
+  <section class="doc-intro" aria-labelledby="page-title">
+    <div class="wrap grid">
+      <div class="doc-intro-body">
+        <p class="label doc-eyebrow">Primer<span aria-hidden="true"> / </span>From the <a href="/vekt/manual/">Vekt manual</a></p>
+        <h1 id="page-title" class="lede">{heading}. <span class="dim">A practical primer on metering: what the numbers mean, why they exist, and how to act on them.</span></h1>
+        {lead && <div class="prose doc-lead" set:html={leadHtml} />}
+
+        <nav class="doc-toc" aria-label="Primer contents">
+          <p class="label">Contents</p>
+          <ol>
+            {parts.map((p) => (
+              <li><a href={`#${p.id}`}><span class="n">{p.idx}</span><span>{p.title}</span></a></li>
+            ))}
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  {parts.map((p, i) => (
+    <Section idx={p.idx} title={p.title} headingId={`h-${p.id}`} id={p.id}>
+      <div class="prose" set:html={p.html} />
+      {i === parts.length - 1 && (
+        <p class="doc-links">
+          <a class="more" href="/vekt/">Vekt, the meter</a>
+          <a class="more" href="/vekt/manual/">The full Vekt manual</a>
+        </p>
+      )}
+    </Section>
+  ))}
+
+</Base>
