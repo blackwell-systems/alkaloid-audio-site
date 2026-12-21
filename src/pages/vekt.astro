@@ -84,7 +84,7 @@ import CertificateLadder from '../components/CertificateLadder.astro';
         <tr><td class="k">a</td><th scope="row">Sample peak <span class="sub">L / R</span></th><td>Latched maximum per channel, with a per-channel CLIP latch. The clip threshold is configurable; the latch holds or clears itself.</td></tr>
         <tr><td class="k">b</td><th scope="row">Level ladders <span class="sub">L / R</span></th><td>Peak-follower ballistics in three speeds, <span class="u">Fast</span>, <span class="u">Standard</span> and <span class="u">Slow</span>, with peak-hold markers.</td></tr>
         <tr><td class="k">c</td><th scope="row">Dynamic range <span class="sub">DR</span></th><td>The TT / Pleasurize DR14-style crest meter, per channel, with a preferred-DR region you set.</td></tr>
-        <tr><td class="k">d</td><th scope="row">RMS <span class="sub">Per channel</span></th><td>AES-17 calibrated, with a selectable integration window.</td></tr>
+        <tr><td class="k">d</td><th scope="row">RMS <span class="sub">Per channel</span></th><td>Mathematical RMS (a full-scale sine reads −3.01 dBFS), with a selectable integration window.</td></tr>
         <tr><td class="k">e</td><th scope="row">True peak <span class="sub">dBTP, per channel</span></th><td>At <span class="u">4x</span> (Standard) or <span class="u">8x</span> (High) oversampling. Never below the BS.1770-4 minimum.</td></tr>
         <tr><td class="k">f</td><th scope="row">PLR and PSR</th><td>Peak-to-loudness ratio and peak-to-short-term-loudness ratio.</td></tr>
         <tr><td class="k">g</td><th scope="row">Stereo correlation</th><td>With an optional marker for the session minimum.</td></tr>
@@ -139,7 +139,6 @@ import CertificateLadder from '../components/CertificateLadder.astro';
           <tr><th scope="row" class="u">EBU R128 / Tech 3341</th><td>Loudness test cases</td></tr>
           <tr><th scope="row" class="u">EBU Tech 3342</th><td>Loudness range</td></tr>
           <tr><th scope="row" class="u">BS.1770-4 Annex 2 / BS.2217</th><td>True peak</td></tr>
-          <tr><th scope="row" class="u">AES-17</th><td>RMS calibration</td></tr>
           <tr><th scope="row" class="u">TT / Pleasurize DR</th><td>Dynamic range</td></tr>
         </tbody>
       </table>
@@ -150,7 +149,7 @@ import CertificateLadder from '../components/CertificateLadder.astro';
         <tbody>
           <tr><th scope="row">EBU Tech 3341, case 1<span class="sub"><span class="num">−23 dBFS</span>, <span class="num">1 kHz</span> stereo sine</span></th><td class="r">Reads −23.0 LUFS (measured −22.99, tolerance ±0.1 LU)</td></tr>
           <tr><th scope="row">True-peak frequency x phase sweep</th><td class="r">384 points, all inside the +0.2 / −0.4 dBTP EBU tolerance</td></tr>
-          <tr><th scope="row">AES-17<span class="sub">Full-scale sine</span></th><td class="r">Reads −3.01 dBFS RMS</td></tr>
+          <tr><th scope="row">RMS<span class="sub">Full-scale sine</span></th><td class="r">Reads −3.01 dBFS (mathematical RMS)</td></tr>
           <tr><th scope="row">Cross-check: libebur128<span class="sub">The reference open-source implementation, on program-like material</span></th><td class="r">Integrated loudness and loudness range agree to 0.000 LU; true peak within 0.11 dB</td></tr>
           <tr><th scope="row">Commercial reference meter</th><td><span class="ph">[Comparison against a commercial reference meter: not yet measured]</span></td></tr>
         </tbody>
