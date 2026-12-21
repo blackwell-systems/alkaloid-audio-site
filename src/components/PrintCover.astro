@@ -1,0 +1,24 @@
+---
+/* The printed title page (print only; see src/styles/print.css): the VEKT logotype in dark steel on white,
+   the document's name, its edition, and the Alkaloid Audio wordmark with the site address. */
+import VektLogo from './VektLogo.astro';
+
+interface Props {
+  kicker: string;
+  title: string;
+  sub?: string;
+  version: string;
+}
+const { kicker, title, sub, version } = Astro.props;
+---
+<div class="print-only print-cover" aria-hidden="true">
+  <VektLogo />
+  <p class="cover-kicker">{kicker}</p>
+  <p class="cover-title">{title}</p>
+  {sub && <p class="cover-sub">{sub}</p>}
+  <p class="cover-version">{version}</p>
+  <div class="cover-foot">
+    <img src="/brand/wordmark_alkaloid_audio_black.svg" width="1085" height="206" alt="Alkaloid Audio">
+    <span>alkaloidaudio.com</span>
+  </div>
+</div>

@@ -4,6 +4,7 @@
    Section 6, the primer, also lives on its own at /learn/level-loudness-dynamics/. */
 import Base from '../../layouts/Base.astro';
 import Section from '../../components/Section.astro';
+import PrintCover from '../../components/PrintCover.astro';
 import { readManual, primerOf, renderMarkdown } from '../../lib/manual';
 
 const manual = readManual();
@@ -15,6 +16,9 @@ const rendered = manual.sections.map((s) => ({
   html: renderMarkdown(s.md, { idPrefix: `s${s.n}`, sectionHref }),
 }));
 const PRIMER_URL = '/learn/level-loudness-dynamics/';
+// the printable edition, generated from this page at build time by scripts/build-pdf.mjs
+const PDF_URL = '/vekt/vekt-manual.pdf';
+const EDITION = 'Vekt 1.0';
 ---
 <Base
   current="manual"
@@ -22,17 +26,21 @@ const PRIMER_URL = '/learn/level-loudness-dynamics/';
   description={`${manual.title}. ${manual.tagline} Quick start, every reading on the face, the TRIM fader, correlation, settings, RESET and SCALE, accuracy, and a glossary.`}
 >
 
+  <style is:inline set:html={`@page { @bottom-left { content: "${EDITION} user manual"; } }`} />
+  <PrintCover kicker="Vekt" title="User manual" sub={manual.tagline} version={EDITION} />
+
   <section class="doc-intro" aria-labelledby="page-title">
     <div class="wrap grid">
       <div class="doc-intro-body">
         <p class="label doc-eyebrow"><a href="/vekt/">Vekt</a><span aria-hidden="true"> / </span>Manual</p>
         <h1 id="page-title" class="lede">{manual.title}. <span class="dim">{manual.tagline}</span></h1>
+        <p class="doc-pdf"><a class="more" href={PDF_URL} download>Download PDF</a></p>
 
         <nav class="doc-toc" aria-label="Manual contents">
           <p class="label">Contents</p>
           <ol>
             {manual.sections.map((s) => (
-              <li><a href={`#${s.id}`}><span class="n">{s.idx}</span><span>{s.title}</span></a></li>
+              <li><a href={`#${s.id}`}><span class="n">{s.idx}</span><span class="t">{s.title}</span><span class="lead" aria-hidden="true"></span><span class="pg" data-toc-page={s.id}></span></a></li>
             ))}
           </ol>
         </nav>

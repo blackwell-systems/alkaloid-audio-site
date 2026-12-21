@@ -20,10 +20,25 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Build with Astro
-        uses: withastro/action@v3
+      - name: Set up Node
+        uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+      - name: Install
+        run: npm ci
+      # astro build, then scripts/build-pdf.mjs prints the manual and primer PDFs with the runner's
+      # preinstalled Google Chrome; any PDF failure fails the build (no deploy without the PDFs)
+      - name: Build site and PDFs
+        run: npm run build
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+      - name: Check PDFs
+        run: ls -l dist/vekt/vekt-manual.pdf dist/learn/level-loudness-dynamics.pdf
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
 
   deploy:
     needs: build

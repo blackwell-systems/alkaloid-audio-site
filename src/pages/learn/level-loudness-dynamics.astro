@@ -4,6 +4,7 @@
    the manual. Each "###" subsection becomes a numbered site section. */
 import Base from '../../layouts/Base.astro';
 import Section from '../../components/Section.astro';
+import PrintCover from '../../components/PrintCover.astro';
 import { readManual, primerOf, splitSubsections, renderMarkdown, pad } from '../../lib/manual';
 
 const manual = readManual();
@@ -16,24 +17,31 @@ const leadHtml = renderMarkdown(lead, { sectionHref });
 const parts = subs.map((s, i) => ({ ...s, idx: pad(i + 1), html: renderMarkdown(s.md, { idPrefix: s.id, sectionHref }) }));
 // the page title: the primer's own heading, without the trailing ": a primer"
 const heading = primer.title.replace(/:\s*a primer\s*$/i, '');
+// the printable edition, generated from this page at build time by scripts/build-pdf.mjs
+const PDF_URL = '/learn/level-loudness-dynamics.pdf';
+const EDITION = 'From the Vekt 1.0 manual';
 ---
 <Base
   title={`${heading}. Alkaloid Audio`}
   description="A practical primer on audio metering from the Vekt manual: decibels and dBFS, peak and RMS, LUFS, true peak, crest, PLR, PSR and DR, and stereo correlation. What the numbers mean, why they exist, and how to act on them."
 >
 
+  <style is:inline set:html={`@page { @bottom-left { content: "${heading}"; } }`} />
+  <PrintCover kicker="Primer" title={heading} sub="A practical primer on metering: what the numbers mean, why they exist, and how to act on them." version={EDITION} />
+
   <section class="doc-intro" aria-labelledby="page-title">
     <div class="wrap grid">
       <div class="doc-intro-body">
         <p class="label doc-eyebrow">Primer<span aria-hidden="true"> / </span>From the <a href="/vekt/manual/">Vekt manual</a></p>
         <h1 id="page-title" class="lede">{heading}. <span class="dim">A practical primer on metering: what the numbers mean, why they exist, and how to act on them.</span></h1>
+        <p class="doc-pdf"><a class="more" href={PDF_URL} download>Download PDF</a></p>
         {lead && <div class="prose doc-lead" set:html={leadHtml} />}
 
         <nav class="doc-toc" aria-label="Primer contents">
           <p class="label">Contents</p>
           <ol>
             {parts.map((p) => (
-              <li><a href={`#${p.id}`}><span class="n">{p.idx}</span><span>{p.title}</span></a></li>
+              <li><a href={`#${p.id}`}><span class="n">{p.idx}</span><span class="t">{p.title}</span><span class="lead" aria-hidden="true"></span><span class="pg" data-toc-page={p.id}></span></a></li>
             ))}
           </ol>
         </nav>

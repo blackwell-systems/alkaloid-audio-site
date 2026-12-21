@@ -1,0 +1,123 @@
+/* ==================================================================
+   PRINT: the manual and the primer as a document. Dark text on white whatever the site theme, a title
+   page and a contents page (print-only markup in the two doc pages), one numbered section per page run,
+   a running footer with page numbers (each doc page names its own footer label in an inline @page rule). scripts/build-pdf.mjs prints the built pages with headless Chrome
+   (adding A4 paper size and the contents page numbers); a reader's own Cmd+P gets the same layout on
+   whatever paper their printer uses.
+   ================================================================== */
+
+/* print-only markup stays out of the screen page */
+.print-only, .doc-toc .lead, .doc-toc .pg { display: none; }
+
+@page {
+  margin: 20mm 18mm 22mm;
+  @bottom-left {
+    content: "Alkaloid Audio";
+    font: 500 7.5pt/1 "Geist Mono", ui-monospace, monospace;
+    letter-spacing: 0.12em; text-transform: uppercase; color: #6b767c;
+    vertical-align: top; padding-top: 7mm;
+  }
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font: 500 7.5pt/1 "Geist Mono", ui-monospace, monospace;
+    letter-spacing: 0.06em; color: #6b767c;
+    vertical-align: top; padding-top: 7mm;
+  }
+}
+/* the title page carries no running footer */
+@page cover {
+  /* !important: each doc page's own inline @page label would otherwise win over the named page */
+  @bottom-left { content: none !important; }
+  @bottom-right { content: none !important; }
+}
+
+@media print {
+  /* one light palette for every theme: re-point the tokens rather than chase every rule */
+  :root, :root[data-vekt-theme] {
+    color-scheme: light;
+    transition: none;
+    --ground: #ffffff; --ground-2: #ffffff; --card: #ffffff; --card-2: #ffffff;
+    --border: #b9c3c8; --divider: #dde3e6;
+    --ice: #0d1418; --ink: #000000; --value: #262f34; --muted: #5d696f; --faint: #b9c3c8;
+    --gem: #1b6a86; --gem-hi: #1b6a86; --gem-dark: #1b6a86; --gem-deep: #1b6a86; --gem-spec: #1b6a86;
+    --tick: #8b979d; --glow-a: 0%;
+    --logo-0: #55666e; --logo-1: #2c393f; --logo-2: #0f171b;
+    --well-img: none;
+  }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; animation: none !important; transition: none !important; text-shadow: none !important; }
+
+  html { font-size: 10pt; scroll-behavior: auto; }
+  body { background: #fff; color: var(--value); font: 400 10pt/1.55 var(--sans); }
+
+  /* the site chrome does not print */
+  .skip, .rail, .masthead, .colophon, .doc-more, .doc-links, .doc-pdf, .doc-eyebrow, .doc-intro h1 { display: none !important; }
+  .print-only { display: block; }
+
+  /* the grid becomes a plain flow, so the fragmenter can break it cleanly */
+  .wrap { max-width: none; padding-inline: 0; }
+  .grid, .sec-frame { display: block; }
+  .sec, .doc-intro, .doc-intro + .sec { padding-top: 0; }
+
+  /* ---------- title page ---------- */
+  .print-cover {
+    page: cover;
+    break-after: page;
+    height: 250mm;
+    display: flex; flex-direction: column;
+  }
+  .print-cover .vekt-logo { width: 92mm; filter: none; margin-top: 46mm; }
+  .print-cover .cover-kicker { margin-top: 10mm; font: 500 8pt/1.4 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--gem); }
+  .print-cover .cover-title { margin-top: 3mm; font: 500 30pt/1.1 var(--sans); letter-spacing: -0.02em; color: var(--ice); max-width: 20ch; }
+  .print-cover .cover-sub { margin-top: 5mm; font-size: 12pt; line-height: 1.4; color: var(--muted); max-width: 44ch; }
+  .print-cover .cover-version { margin-top: 9mm; font: 500 9pt/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--value); }
+  .print-cover .cover-foot { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 10mm; padding-top: 6mm; border-top: 1px solid var(--border); }
+  .print-cover .cover-foot img { width: 52mm; height: auto; }
+  .print-cover .cover-foot span { font: 500 8.5pt/1 var(--mono); letter-spacing: 0.08em; color: var(--value); }
+
+  /* ---------- contents (and the primer's lead-in) ---------- */
+  .doc-intro { break-after: page; }
+  .doc-intro-body { max-width: none; }
+  .doc-lead { margin: 0 0 10mm; }
+  .doc-toc { margin-top: 0; max-width: none; }
+  .doc-toc .label { margin-bottom: 5mm; font-size: 8pt; color: var(--gem); }
+  .doc-toc ol { border-top-color: var(--border); }
+  .doc-toc li { break-inside: avoid; }
+  .doc-toc a { display: flex; align-items: baseline; gap: 4mm; min-height: 0; padding: 2.6mm 0; font-size: 10.5pt; color: var(--ice); }
+  .doc-toc .n { width: 6mm; flex: none; font-size: 8pt; }
+  .doc-toc .t { flex: none; max-width: 75%; }
+  .doc-toc .lead { display: block; flex: 1 1 auto; min-width: 4mm; align-self: flex-end; margin-bottom: 1.2mm; border-bottom: 1px dotted var(--faint); }
+  .doc-toc .pg { display: block; flex: none; min-width: 3ch; text-align: right; font: 500 8.5pt/1 var(--mono); color: var(--value); }
+
+  /* ---------- sections: each begins a page ---------- */
+  .sec { break-before: page; }
+  .sec-frame > .ticks { margin-bottom: 5mm; }
+  .sec-head { position: static; display: flex; flex-direction: column; gap: 2.5mm; padding-bottom: 7mm; break-after: avoid; }
+  .sec-head .idx { font-size: 9pt; color: var(--gem); }
+  .sec-head h2 { font: 500 19pt/1.2 var(--sans); letter-spacing: -0.015em; text-transform: none; color: var(--ice); }
+
+  /* ---------- prose ---------- */
+  .prose { max-width: none; color: var(--value); }
+  .prose p, .prose li { orphans: 3; widows: 3; }
+  .prose h3 { font-size: 12.5pt; color: var(--ice); break-after: avoid; }
+  .prose > * + h3 { margin-top: 8mm; }
+  .prose h3 + * { break-before: avoid; }
+  .prose strong { color: var(--ice); }
+  .prose a { color: inherit; text-decoration: none; }
+  .prose code { color: var(--ice); }
+
+  .aside, .doc-aside { color: var(--value); font-size: 9pt; break-inside: avoid; }
+  /* a link leaving the document reads as an address on paper */
+  .aside a { color: inherit; }
+  .aside a[href^="http"]::after { content: " (" attr(href) ")"; color: var(--muted); font-family: var(--mono); font-size: 0.9em; word-break: break-all; }
+  .lamp, .lamp.off { background: none; box-shadow: inset 0 0 0 1px var(--muted); }
+
+  /* ---------- tables: the catalogue style, whole rows, header repeated on each page ---------- */
+  .prose-scroll { overflow: visible; }
+  .cat { display: table !important; width: 100% !important; font-size: 8.5pt; }
+  .cat thead { display: table-header-group !important; }
+  .cat tbody { display: table-row-group !important; }
+  .cat tr { display: table-row !important; padding: 0; break-inside: avoid; }
+  .cat th, .cat td { display: table-cell !important; padding: 2.2mm 3mm 2.2mm 0 !important; border-bottom: 1px solid var(--divider) !important; }
+  .cat thead th { font-size: 7pt; border-bottom-color: var(--border) !important; }
+  .cat tbody th { font-size: 8.5pt; }
+}
