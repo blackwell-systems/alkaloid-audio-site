@@ -7,6 +7,8 @@ import '../styles/print.css';
 import Emblem from '../components/Emblem.astro';
 import Signature from '../components/Signature.astro';
 import { themes, DEFAULT_THEME, STORAGE_KEY } from '../lib/themes';
+// each finish's gem colour (from its token block in global.css), lit on its header-picker swatch
+const GEMS: Record<string, string> = {"deep-ocean": "#55d4f5", "steel-industrial": "#ff6410", "ultraviolet": "#d98cff", "art-deco": "#f2bd52", "cyber-jade-circuit": "#2fe692", "black-white": "#e6e6ea"};
 
 interface Props {
   title: string;
@@ -141,6 +143,19 @@ addEventListener('pageshow', function (e) {
         <li class="opt"><a href="/vekt/#accuracy">Accuracy</a></li>
         <li><a href="/vekt/manual/" aria-current={current === 'manual' ? 'page' : undefined}>Manual</a></li>
         <li><a href="/support/" aria-current={current === 'support' ? 'page' : undefined}>Support</a></li>
+        <li class="finish-pick">
+          <button type="button" class="finish-btn" aria-haspopup="true" aria-expanded="false" aria-controls="finish-menu" aria-label="Choose a finish">
+            <span class="lamp" aria-hidden="true"></span><span class="fp-label">Finish</span>
+          </button>
+          <div class="finish-menu" id="finish-menu" hidden>
+            <p class="fm-head">Choose a finish. The site takes on its look.</p>
+            <ul>
+              {themes.map((t) => (
+                <li><a href={t.face} data-vekt-pick={t.slug}><span class="sw" style={`background-image:url('/img/chassis/${t.slug}.jpg');--sw-gem:${GEMS[t.slug]}`} aria-hidden="true"></span><span class="nm">{t.name}<span class="fin">{t.finish}</span></span></a></li>
+              ))}
+            </ul>
+          </div>
+        </li>
       </ul>
     </nav>
   </div>
@@ -172,5 +187,23 @@ addEventListener('pageshow', function (e) {
   </div>
 </footer>
 <script is:inline>window.vektTheme && window.vektTheme.sync();</script>
+<script is:inline>
+/* Header finish picker: a disclosure button + panel on every page. Picking re-skins the site through
+   window.vektTheme (the same store as the Vekt page's switcher). Esc, an outside click or a pick closes it. */
+(function () {
+  var btn = document.querySelector('.finish-btn'), menu = document.getElementById('finish-menu');
+  if (!btn || !menu || !window.vektTheme) return;
+  function open(v) {
+    menu.hidden = !v; btn.setAttribute('aria-expanded', v ? 'true' : 'false');
+    if (v) { var c = menu.querySelector('a[aria-current="true"]') || menu.querySelector('a'); if (c) c.focus(); }
+  }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); open(menu.hidden); });
+  menu.querySelectorAll('a[data-vekt-pick]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); window.vektTheme.set(a.getAttribute('data-vekt-pick')); open(false); btn.focus(); });
+  });
+  document.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target)) open(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { open(false); btn.focus(); } });
+})();
+</script>
 </body>
 </html>
