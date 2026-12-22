@@ -8,7 +8,7 @@ import CertificateLadder from '../components/CertificateLadder.astro';
 ---
 <Base
   title="Alkaloid Audio"
-  description="Alkaloid Audio is a boutique audio software house. Vekt is a precision level and dynamics meter for mixing and mastering that you also enjoy looking at."
+  description="Alkaloid Audio is a boutique audio software house. Vekt is a precision level and dynamics meter for mixing and mastering, verified against the published standard test vectors on every build, and finished like hardware."
   masthead="emblem"
   current="home"
 >
@@ -33,13 +33,13 @@ import CertificateLadder from '../components/CertificateLadder.astro';
 
       <div class="feature-text">
         <p><VektLogo /></p>
-        <p class="lede">Your meter. Your style. Every session.</p>
-        <p class="body">A meter is the one plugin you look at constantly: every session, all session. Vekt is a precision level and dynamics meter for mixing and mastering, in six finishes, so it is your style. It looks good in every screenshot and video you make, too. Accuracy is the trust underneath: every reading is verified against the published standards on every build.</p>
+        <p class="lede">Measured to the standard. Finished like hardware.</p>
+        <p class="body">Vekt is a precision level and dynamics meter for mixing and mastering, built as a meter bridge with a TRIM gain stage. Every reading is checked against the published standard test vectors by an automated test that runs on every build, and the certificate is public. Its chassis, TRIM fader and wordmark are rendered in 3D with physically based materials, in six finishes, and every appearance element can be adjusted.</p>
 
         <dl class="facts">
-          <div><dt class="label">Finishes</dt><dd>Six, each with its own chassis finish, gem accent and fader material</dd></div>
           <div><dt class="label">Reads</dt><dd>Sample peak, level, dynamic range, RMS, true peak, PLR, PSR, stereo correlation</dd></div>
           <div><dt class="label">Trim</dt><dd class="readout">−60 to +12 dB, automatable</dd></div>
+          <div><dt class="label">Finishes</dt><dd>Six curated themes, every element adjustable</dd></div>
           <div><dt class="label">Formats</dt><dd class="readout">VST3 / AU / Standalone</dd></div>
           <div><dt class="label">Licence</dt><dd>Perpetual, offline key file</dd></div>
         </dl>
@@ -51,9 +51,9 @@ import CertificateLadder from '../components/CertificateLadder.astro';
   </Section>
 
   <Section idx="02" title="Accuracy" headingId="h-proof" class="home-cert">
-    <p class="lede">Verified on every build. <span class="dim">Every reading is checked against the published standard test vectors by an automated test.</span></p>
+    <p class="lede">The certificate is public. <span class="dim">One cell per published test row.</span></p>
     <CertificateLadder>Deferred rows are not measured and never counted as passes. ITU-R BS.1770-4, EBU R128 / Tech 3341, EBU Tech 3342, BS.1770-4 Annex 2 / BS.2217, TT / Pleasurize DR. RMS is mathematical RMS: a full-scale sine reads −3.01 dBFS.</CertificateLadder>
-    <a class="more" href="/vekt/#accuracy">Read the receipts</a>
+    <a class="more" href="/vekt/accuracy/">Read the certificate</a>
   </Section>
 
 </Base>

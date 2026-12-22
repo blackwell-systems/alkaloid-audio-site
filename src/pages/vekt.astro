@@ -6,10 +6,12 @@ import BuyKey from '../components/BuyKey.astro';
 import Fig from '../components/Fig.astro';
 import FinishSwitcher from '../components/FinishSwitcher.astro';
 import CertificateLadder from '../components/CertificateLadder.astro';
+import { certificateTally } from '../lib/certificate';
+const t = certificateTally();
 ---
 <Base
   title="Vekt, a precision level and dynamics meter. Alkaloid Audio"
-  description="Vekt is a precision level and dynamics meter for mixing and mastering that you also enjoy looking at: six finishes, a real TRIM gain stage, and every reading verified against the published standards on every build. VST3, AU and Standalone."
+  description="Vekt is a precision level and dynamics meter for mixing and mastering, with a TRIM gain stage. Every reading is verified against the published standard test vectors on every build, and the certificate is public. Finished like hardware, in six themes with every element adjustable. VST3, AU and Standalone."
   current="vekt"
 >
 
@@ -17,12 +19,16 @@ import CertificateLadder from '../components/CertificateLadder.astro';
     <div class="wrap grid">
       <div class="hero-text">
         <h1 id="vekt-title"><VektLogo /></h1>
-        <p class="lede">Your meter. Your style. Every session.</p>
-        <p class="body">A meter is the one plugin you look at constantly: every session, all session. Vekt is a precision level and dynamics meter for mixing and mastering, built as a meter bridge with a real TRIM gain stage, in six finishes. Pick the one that is your style. Underneath, every reading is verified against the published standards on every build.</p>
+        <p class="lede hero-lede">Measured to the standard. Finished like hardware.</p>
+        <p class="body">Vekt is a precision level and dynamics meter for mixing and mastering, built as a meter bridge with a TRIM gain stage. Every reading is checked against the ITU-R BS.1770-4 and EBU Tech 3341 and 3342 test cases by an automated test that runs on every build. Its chassis, TRIM fader and wordmark are rendered in 3D with physically based materials, in six finishes, and every appearance element can be adjusted.</p>
+
+        <a class="cert-line" href="/vekt/accuracy/">
+          <span class="label">Accuracy certificate</span>
+          <span class="cert-count"><span class="readout lit">{t.pass}</span> pass <span class="readout">{t.fail}</span> fail <span class="readout dim">{t.deferred}</span> deferred</span>
+          <span class="more">Read the certificate</span>
+        </a>
 
         <BuyKey id="buy" href="#buy" refundHref="/refunds/" />
-
-        <p class="entry"><span class="hw">vekt</span> (Norwegian) <em>noun</em>: weight; also, a calibration weight.</p>
       </div>
 
       <figure class="hero-fig">
@@ -36,76 +42,40 @@ import CertificateLadder from '../components/CertificateLadder.astro';
     </div>
   </section>
 
-  <Section idx="01" title="Your style" headingId="h-style" id="style">
-    <p class="lede style-lede">A meter is the one plugin you look at every session, all session. <span class="dim">It should be one you enjoy looking at, in a style that is yours.</span></p>
+  <Section idx="01" title="Accuracy" headingId="h-acc" id="accuracy">
+    <p class="lede">The certificate is public. <span class="dim">Every count on this page is read from it.</span></p>
 
-    <FinishSwitcher />
+    <CertificateLadder scale>Deferred means not measured, and is never counted as a pass. One deferred row is out of scope for a stereo product; four are EBU authentic-programme files whose licence forbids commercial use.</CertificateLadder>
 
-    <div class="notes">
-      <div>
-        <span class="label">Rendered</span>
-        <p>The chassis finishes, the TRIM fader and the VEKT wordmark are rendered in 3D with physically based (PBR) materials, for real texture and light.</p>
-      </div>
-      <div>
-        <span class="label">Live</span>
-        <p>The meters, readouts, wells, gems and buttons are drawn live, with the shared material lighting, so they can move.</p>
-      </div>
-      <div>
-        <span class="label">On camera</span>
-        <p>The meter is on screen in every studio photo, tutorial, stream and post you make. <strong>Vekt makes your content look good too.</strong></p>
-      </div>
+    <div class="tables">
+      <table class="cat">
+        <caption class="label">Standards verified</caption>
+        <thead><tr><th scope="col">Standard</th><th scope="col">Covers</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" class="u">ITU-R BS.1770-4</th><td>K-weighting, loudness</td></tr>
+          <tr><th scope="row" class="u">EBU R128 / Tech 3341</th><td>Loudness test cases</td></tr>
+          <tr><th scope="row" class="u">EBU Tech 3342</th><td>Loudness range</td></tr>
+          <tr><th scope="row" class="u">BS.1770-4 Annex 2 / BS.2217</th><td>True peak</td></tr>
+          <tr><th scope="row" class="u">TT / Pleasurize DR</th><td>Dynamic range</td></tr>
+        </tbody>
+      </table>
+
+      <table class="cat">
+        <caption class="label">Selected receipts</caption>
+        <thead><tr><th scope="col">Test</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">EBU Tech 3341, case 1<span class="sub"><span class="num">−23 dBFS</span>, <span class="num">1 kHz</span> stereo sine</span></th><td class="r">Reads −23.0 LUFS (measured −22.99, tolerance ±0.1 LU)</td></tr>
+          <tr><th scope="row">True-peak frequency x phase sweep</th><td class="r">384 points, all inside the +0.2 / −0.4 dBTP EBU tolerance</td></tr>
+          <tr><th scope="row">RMS<span class="sub">Full-scale sine</span></th><td class="r">Reads −3.01 dBFS (mathematical RMS)</td></tr>
+          <tr><th scope="row">Cross-check: libebur128<span class="sub">The reference open-source implementation, on program-like material</span></th><td class="r">Integrated loudness and loudness range agree to 0.000 LU; true peak within 0.11 dB</td></tr>
+        </tbody>
+      </table>
     </div>
+
+    <p class="acc-more"><a class="more" href="/vekt/accuracy/">Read the full certificate</a></p>
   </Section>
 
-  <Section idx="02" title="Make it yours" headingId="h-yours" id="appearance">
-    <p class="lede">Six starting points. <span class="dim">Every appearance choice is yours to change.</span></p>
-    <p class="body yours-body">Each theme is a curated starting point. Change any appearance choice from the settings menu, opened from the Alkaloid emblem. Changes are remembered per theme, and <strong>Reset appearance to theme</strong> returns it to the theme's own look.</p>
-
-    <div class="notes opt-groups">
-      <div>
-        <span class="label">Meters</span>
-        <ul class="opt-list">
-          <li>Peak display material<span class="sub">Tinted mineral glass</span></li>
-          <li>Clip lamp<span class="sub">Ruby, Incandescent and more</span></li>
-          <li>Peak marker</li>
-          <li>Meter emitter<span class="sub">Precision LED or Phosphor afterglow</span></li>
-          <li>Meter palette</li>
-          <li>Meter bezel</li>
-          <li>Scale ticks</li>
-          <li>Segment density</li>
-          <li>Segment fill</li>
-        </ul>
-      </div>
-      <div>
-        <span class="label">Trim fader</span>
-        <ul class="opt-list">
-          <li>Fader handle<span class="sub">Monolith or Classic</span></li>
-          <li>Fader material</li>
-          <li>Fader bay shade</li>
-          <li>Group elevation</li>
-        </ul>
-      </div>
-      <div>
-        <span class="label">Chassis</span>
-        <ul class="opt-list">
-          <li>Chassis finish<span class="sub">Eight finishes</span></li>
-          <li>Enclosure shade</li>
-          <li>Button tone</li>
-        </ul>
-      </div>
-    </div>
-  </Section>
-
-  <Section idx="03" title="Product video" headingId="h-film">
-    <div class="film surface" role="img" aria-label="Product video, placeholder">
-      <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
-      <span class="meta l">16 : 9</span>
-      <span class="meta r">[placeholder]</span>
-      <div class="film-mark"><span class="ring"></span><span class="label">Product video</span></div>
-    </div>
-  </Section>
-
-  <Section idx="04" title="What it measures" headingId="h-measure">
+  <Section idx="02" title="What it measures" headingId="h-measure">
     <p class="lede">Level and dynamics on one face, laid out as a meter bridge.</p>
 
     <div class="details">
@@ -130,11 +100,9 @@ import CertificateLadder from '../components/CertificateLadder.astro';
         <tr><td class="k">g</td><th scope="row">Stereo correlation</th><td>With an optional marker for the session minimum.</td></tr>
       </tbody>
     </table>
-
-    <p class="aside"><span class="lamp off" aria-hidden="true"></span><span>There is no LUFS readout. Loudness is computed internally to derive PLR and PSR, and that engine is verified against the standards (see <a href="#accuracy">Accuracy</a>), but no LUFS number is displayed.</span></p>
   </Section>
 
-  <Section idx="05" title="The gain stage" headingId="h-trim">
+  <Section idx="03" title="The gain stage" headingId="h-trim">
     <div class="trim">
       <div>
         <p class="trim-range" aria-label="TRIM range: −60 to +12 dB"><span>−60</span><span class="to">to</span><span>+12</span><span class="db">dB</span></p>
@@ -142,7 +110,7 @@ import CertificateLadder from '../components/CertificateLadder.astro';
           <span class="unity"></span>
           <span class="t a">−60</span><span class="t z">0</span><span class="t b">+12</span>
         </div>
-        <p class="lede">TRIM changes the audio output. Vekt is a gain-staging channel strip, not only analysis.</p>
+        <p class="lede">TRIM changes the audio output. Set level where you read it.</p>
         <dl class="spec-rows">
           <div><dt class="label">Range</dt><dd><span class="readout">−60</span> to <span class="readout">+12</span> dB</dd></div>
           <div><dt class="label">Automation</dt><dd>Automatable from the host.</dd></div>
@@ -154,8 +122,8 @@ import CertificateLadder from '../components/CertificateLadder.astro';
     </div>
   </Section>
 
-  <Section idx="06" title="Built for the session" headingId="h-session" id="session">
-    <p class="lede">Readings that hold as long as you work. <span class="dim">Controls set the way you mix and master.</span></p>
+  <Section idx="04" title="Built for the session" headingId="h-session" id="session">
+    <p class="lede">Readings hold for the whole session. <span class="dim">Controls follow the way you mix and master.</span></p>
 
     <div class="tables session-tables">
       <table class="cat measure-table">
@@ -190,50 +158,75 @@ import CertificateLadder from '../components/CertificateLadder.astro';
     </div>
   </Section>
 
-  <Section idx="07" title="Accuracy" headingId="h-acc" id="accuracy">
-    <p class="lede">Don't take our word for it. <span class="dim">Every reading is verified against the published standard test vectors, by an automated test that runs on every build.</span></p>
+  <Section idx="05" title="Industrial design" headingId="h-design" id="design">
+    <p class="lede style-lede">An instrument you watch all session. <span class="dim">So its face is designed and finished like hardware.</span></p>
 
-    <CertificateLadder scale>Deferred means not measured, and is never counted as a pass. One deferred row is out of scope for a stereo product; four are EBU authentic-programme files whose licence forbids commercial use.</CertificateLadder>
+    <FinishSwitcher />
 
-    <div class="tables">
-      <table class="cat">
-        <caption class="label">Standards verified</caption>
-        <thead><tr><th scope="col">Standard</th><th scope="col">Covers</th></tr></thead>
-        <tbody>
-          <tr><th scope="row" class="u">ITU-R BS.1770-4</th><td>K-weighting, loudness</td></tr>
-          <tr><th scope="row" class="u">EBU R128 / Tech 3341</th><td>Loudness test cases</td></tr>
-          <tr><th scope="row" class="u">EBU Tech 3342</th><td>Loudness range</td></tr>
-          <tr><th scope="row" class="u">BS.1770-4 Annex 2 / BS.2217</th><td>True peak</td></tr>
-          <tr><th scope="row" class="u">TT / Pleasurize DR</th><td>Dynamic range</td></tr>
-        </tbody>
-      </table>
-
-      <table class="cat">
-        <caption class="label">Selected receipts</caption>
-        <thead><tr><th scope="col">Test</th><th scope="col">Result</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">EBU Tech 3341, case 1<span class="sub"><span class="num">−23 dBFS</span>, <span class="num">1 kHz</span> stereo sine</span></th><td class="r">Reads −23.0 LUFS (measured −22.99, tolerance ±0.1 LU)</td></tr>
-          <tr><th scope="row">True-peak frequency x phase sweep</th><td class="r">384 points, all inside the +0.2 / −0.4 dBTP EBU tolerance</td></tr>
-          <tr><th scope="row">RMS<span class="sub">Full-scale sine</span></th><td class="r">Reads −3.01 dBFS (mathematical RMS)</td></tr>
-          <tr><th scope="row">Cross-check: libebur128<span class="sub">The reference open-source implementation, on program-like material</span></th><td class="r">Integrated loudness and loudness range agree to 0.000 LU; true peak within 0.11 dB</td></tr>
-          <tr><th scope="row">Commercial reference meter</th><td><span class="ph">[Comparison against a commercial reference meter: not yet measured]</span></td></tr>
-        </tbody>
-      </table>
+    <div class="notes">
+      <div>
+        <span class="label">Materials</span>
+        <p>The chassis finishes, the TRIM fader and the VEKT wordmark are rendered in 3D with physically based (PBR) materials, for real texture and light.</p>
+      </div>
+      <div>
+        <span class="label">Live</span>
+        <p>The meters and readouts are drawn live under the same material lighting, so they move with the signal.</p>
+      </div>
+      <div>
+        <span class="label">Display only</span>
+        <p>No appearance setting can move a measurement. Level colours keep the same meaning at the same dB stops in every theme and palette.</p>
+      </div>
     </div>
-
-    <p class="acc-note">Loudness is computed internally to derive PLR and PSR, and that engine is the one verified above. Vekt does not display a LUFS reading.</p>
-    <p class="acc-more"><a class="more" href="/vekt/accuracy/">Read the full certificate</a></p>
   </Section>
 
-  <Section idx="08" title="How buying works" headingId="h-buy">
-    <p class="lede">One purchase. Yours to keep. <span class="dim">No account, and no internet connection needed in the plugin.</span></p>
+  <Section idx="06" title="Customisation" headingId="h-custom" id="appearance">
+    <p class="lede">Six curated themes. <span class="dim">Every element adjustable.</span></p>
+    <p class="body yours-body">Each theme is a starting point. Every appearance element can be changed from the settings menu, and changes are remembered per theme. <strong>Reset appearance to theme</strong> returns to the curated look.</p>
+
+    <div class="notes opt-groups">
+      <div>
+        <span class="label">Meters</span>
+        <ul class="opt-list">
+          <li>Peak display material<span class="sub">Five tinted mineral glasses</span></li>
+          <li>Clip lamp<span class="sub">Four lamp types</span></li>
+          <li>Peak marker<span class="sub">Line, Wedge, Diamond</span></li>
+          <li>Meter emitter<span class="sub">Precision LED or Phosphor afterglow</span></li>
+          <li>Meter palette<span class="sub">Classic, Warm, Cool, Colorblind-safe</span></li>
+          <li>Meter bezel<span class="sub">Three metals</span></li>
+          <li>Scale ticks<span class="sub">Minimal or Calibrated</span></li>
+          <li>Segment density<span class="sub">Standard, Fine, Coarse</span></li>
+          <li>Segment fill<span class="sub">Stepped or Smooth</span></li>
+        </ul>
+      </div>
+      <div>
+        <span class="label">Trim fader</span>
+        <ul class="opt-list">
+          <li>Fader handle<span class="sub">Monolith or Classic</span></li>
+          <li>Fader material<span class="sub">Up to five</span></li>
+          <li>Fader bay shade<span class="sub">Four shades</span></li>
+          <li>Group elevation<span class="sub">Off, Low, Med, High</span></li>
+        </ul>
+      </div>
+      <div>
+        <span class="label">Chassis</span>
+        <ul class="opt-list">
+          <li>Chassis finish<span class="sub">Eight finishes</span></li>
+          <li>Enclosure shade<span class="sub">Four shades</span></li>
+          <li>Button tone<span class="sub">Matte Black, Machined Graphite, Brass</span></li>
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section idx="07" title="How buying works" headingId="h-buy">
+    <p class="lede">One purchase. Yours to keep. <span class="dim">Offline activation by key file. No account.</span></p>
 
     <div class="plate" style="margin-top:clamp(44px,5vw,72px)">
       <div class="plate-grid">
         <dl class="terms">
           <div><dt class="label">Licence</dt><dd><h3>Perpetual</h3><p>One purchase, yours to keep.</p></dd></div>
           <div><dt class="label">Activation</dt><dd><h3>Offline, by key file</h3><p>Vekt activates with a licence key file. No account, and no internet connection needed in the plugin.</p></dd></div>
-          <div id="refunds"><dt class="label">Guarantee</dt><dd><h3>No trial. 30 days, money back.</h3><p>There is no time-limited demo. Every purchase is covered by a 30-day money-back guarantee instead.</p><p><span class="ph">[Refund policy: to be written]</span></p></dd></div>
+          <div id="refunds"><dt class="label">Guarantee</dt><dd><h3>30 days, money back.</h3><p>Every purchase is covered by a 30-day money-back guarantee. There is no time-limited demo.</p><p><a href="/refunds/">Refund policy</a></p></dd></div>
           <div><dt class="label">Checkout</dt><dd><h3>Third-party store</h3><p>Checkout is handled by a third-party store.</p></dd></div>
         </dl>
 
@@ -242,10 +235,13 @@ import CertificateLadder from '../components/CertificateLadder.astro';
     </div>
   </Section>
 
-  <Section idx="09" title="Formats" headingId="h-formats">
+  <Section idx="08" title="Specifications" headingId="h-formats" id="specs">
     <ul class="formats"><li>VST3</li><li>AU</li><li>Standalone</li></ul>
     <p class="compat"><span class="ph">[OS / DAW compatibility: to be confirmed]</span></p>
     <dl class="spec-rows">
+      <div><dt class="label">Channels</dt><dd>Mono or stereo</dd></div>
+      <div><dt class="label">Latency</dt><dd>Zero</dd></div>
+      <div><dt class="label">Loudness</dt><dd>Computed internally to derive PLR and PSR, and verified in the certificate. No LUFS value is displayed.</dd></div>
       <div><dt class="label">Standalone</dt><dd>Meters any audio input on the machine. Its input starts muted, to avoid feedback.</dd></div>
     </dl>
     <p class="doc-links"><a class="more" href="/vekt/manual/">Read the manual</a><a class="more" href="/learn/level-loudness-dynamics/">Free primer: level, loudness and dynamics</a></p>

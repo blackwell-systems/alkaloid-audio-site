@@ -17,7 +17,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   <div class="selector-wrap">
     <h3>Six finishes.</h3>
-    <p>Six curated themes, each with its own chassis finish, gem accent and fader material.</p>
+    <p>Six themes, each with its own chassis finish and fader material. Choose one and this site takes on its look, remembered as you browse.</p>
     <ul class="selector" aria-label="Choose a finish">
       {themes.map((t, i) => (
         <li><a href={t.face} data-vekt-pick={t.slug} aria-current={i === current ? 'true' : undefined}><span class="n">{pad(i + 1)}</span><span class="lamp" aria-hidden="true"></span><span class="nm">{t.name}{' '}<span class="fin">{t.finish}</span></span></a></li>

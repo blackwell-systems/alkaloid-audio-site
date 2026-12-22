@@ -437,6 +437,19 @@ figcaption .cap { color: var(--value); font-size: var(--t-sm); text-align: right
 .hero-text .lede { margin-bottom: 22px; max-width: 18ch; }
 .hero-text .body { margin-bottom: clamp(36px, 4vw, 52px); }
 .hero-text .buy { margin-bottom: clamp(48px, 6vw, 88px); }
+.hero-text .hero-lede { max-width: 22ch; }
+/* the certificate line under the hero body: the live tally, linked to the certificate */
+.cert-line {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 24px;
+  margin-bottom: clamp(36px, 4vw, 52px); padding: 16px 0;
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--divider);
+  color: var(--value); text-decoration: none; font-size: var(--t-sm);
+}
+.cert-line .cert-count { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.cert-line .cert-count .readout { font-size: var(--t-md); }
+.cert-line .cert-count .readout:not(:first-child) { margin-left: 10px; }
+.cert-line .more { margin-top: 0; padding: 0; margin-left: auto; }
+.cert-line:hover .more { color: var(--ice); }
 .hero-fig { grid-column: 8 / span 5; }
 .hero-fig .well { max-width: 488px; margin-left: auto; }
 .hero-fig figcaption { max-width: 488px; margin-left: auto; }
