@@ -98,6 +98,11 @@ export function renderMarkdown(md: string, opts: RenderOpts = {}): string {
     return `<h3 id="${id}">${inner}</h3>`;
   });
 
+  // the manual's figures live next to it in the repo (manual-figures/...); the site serves them from
+  // /vekt/manual-figures/ (copied into public/ when the manual is refreshed), from any page (manual, primer, PDF)
+  html = html.replace(/(src|href)="manual-figures\//g, '$1="/vekt/manual-figures/');
+  html = html.replace(/<img /g, '<img class="manual-fig" loading="lazy" ');
+
   // tables (none today) take the site's one table style, with a safety scroll
   html = html.replace(/<table>/g, '<div class="prose-scroll"><table class="cat">').replace(/<\/table>/g, '</table></div>');
 

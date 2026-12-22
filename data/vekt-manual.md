@@ -1,4 +1,3 @@
-<!-- Vekt user manual. Source of truth lives with the product; do not edit by hand here. -->
 # Vekt: User Manual
 
 A precision level and dynamics meter for mixing and mastering, from Alkaloid Audio.
@@ -57,6 +56,32 @@ That is the whole workflow. Everything else on this page is detail you can reach
 ---
 
 ## 3. Reading the meters
+
+![The Vekt face with numbered callouts](manual-figures/vekt-face-annotated.png)
+
+*Figure 1. The Vekt face (Steel Industrial theme), numbered. Callout positions come from the face's own layout,
+not from a mock-up.*
+
+<!-- vekt-face-legend -->
+1. Alkaloid emblem: opens the settings menu. See §7.
+2. TRIM fader (real output gain). See §4.
+3. TRIM value lens (fine-adjust handle). See §4.
+4. L PEAK / R PEAK readouts (highest sample peak since reset). See §3.
+5. DYNAMIC RANGE headline (average of the two channels). See §3.
+6. CLIP lamps (latching). See §3.
+7. L/R level ladders. See §3.
+8. Peak-hold marker. See §3.
+9. True-peak line (highest true peak since reset). See §3.
+10. DYNAMIC RANGE meter: twin L/R rails on a 0 to 24 dB scale. See §3.
+11. Preferred DR zone (default 8 to 14 dB). See §7.
+12. RMS readouts. See §3.
+13. TP (true peak) readouts. See §3.
+14. PLR and PSR readouts. See §3.
+15. Correlation strip (−1 to +1). See §5.
+16. Correlation value lens. See §5.
+17. RESET. See §8.
+18. SCALE (click to cycle, chevron for the menu). See §8.
+<!-- /vekt-face-legend -->
 
 Hover over a reading (RMS, TP, DYNAMIC RANGE, PLR, PSR, CLIP, or the correlation strip) for about a second and
 a short explanation of what it measures appears.
@@ -475,6 +500,7 @@ by where on the instrument they act: **METERS**, **TRIM FADER** and **CHASSIS**.
 - **Ballistics**: **Fast / Standard / Slow.** How quickly the ladders and peak-hold markers fall back after
   a peak (the rise is always instant). Fast falls about 1.8 times quicker than Standard, for catching
   transients; Slow falls at half the Standard rate, for a calmer, more readable ride. Vekt ships on **Fast**.
+  <!-- vekt-fall-rates -->On screen the ladder falls at 86.4 dB/s on Fast, 48 dB/s on Standard and 24 dB/s on Slow; the peak-hold marker falls more slowly, at 27, 15 and 7.5 dB/s respectively (see Figure 2).<!-- /vekt-fall-rates -->
 - **RMS integration**: **300 ms (fast) / 600 ms (standard) / 1000 ms (slow).** How much the RMS reading is
   smoothed. Shorter reacts faster and shows more movement; longer gives a smoother, steadier "how loud does
   this feel" number. Vekt ships on **600 ms**.
@@ -492,6 +518,16 @@ by where on the instrument they act: **METERS**, **TRIM FADER** and **CHASSIS**.
   hair below 0 if you want to be warned *before* true full scale. Vekt ships on **0.0 dBFS**.
 - **Clip latch**: **Latch until reset** (the lamp holds until you clear it; the default) or
   **Auto-clear (2 s)** (the lamp clears itself 2 seconds after the last over, even with playback stopped).
+
+![Ladder fall for each Ballistics setting, and the peak-hold marker for each Peak hold setting](manual-figures/vekt-ballistics.png)
+
+<!-- vekt-ballistics-caption -->
+*Figure 2. What the face draws after a short full-scale burst, sampled from Vekt's own metering code. Top: the
+ladder rises instantly, then falls at 86.4 dB/s (Fast), 48 dB/s (Standard) or 24 dB/s (Slow). Bottom: the
+peak-hold marker stays put for about 0.5 s (Short), 1.2 s (Standard) or 3 s (Long), then falls at 27 dB/s on the default
+Fast ballistics (15 dB/s on Standard, 7.5 dB/s on Slow). Curves end at −60 dBFS, the bottom of the STANDARD scale.
+Data: [vekt-ballistics.csv](manual-figures/vekt-ballistics.csv).*
+<!-- /vekt-ballistics-caption -->
 
 ### Correlation
 

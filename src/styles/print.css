@@ -121,3 +121,8 @@
   .cat thead th { font-size: 7pt; border-bottom-color: var(--border) !important; }
   .cat tbody th { font-size: 8.5pt; }
 }
+
+@media print {
+  img.manual-fig { max-width: 150mm; break-inside: avoid; page-break-inside: avoid; }
+  img.manual-fig[src*="vekt-face-annotated"] { max-width: 105mm; }
+}
