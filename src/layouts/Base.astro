@@ -72,6 +72,7 @@ function sync(glide) {
     if (img.alt) img.alt = img.alt.split(was.finish.toLowerCase()).join(t.finish.toLowerCase());
     setFace(img, t.face, glide && !still());
   });
+  if (window.vektHero) window.vektHero.sync(cur, glide && !still());
   document.querySelectorAll('[data-vekt-finish]').forEach(function (el) { el.textContent = t.finish; });
   document.querySelectorAll('[data-vekt-name]').forEach(function (el) { el.textContent = t.name; });
   document.querySelectorAll('[data-vekt-pos]').forEach(function (el) { el.textContent = (t.i + 1) + ' / ' + vtThemes.length; });

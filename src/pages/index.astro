@@ -5,6 +5,7 @@ import Signature from '../components/Signature.astro';
 import VektLogo from '../components/VektLogo.astro';
 import BuyKey from '../components/BuyKey.astro';
 import CertificateLadder from '../components/CertificateLadder.astro';
+import VektHero from '../components/VektHero.astro';
 ---
 <Base
   title="Alkaloid Audio"
@@ -22,14 +23,7 @@ import CertificateLadder from '../components/CertificateLadder.astro';
 
   <Section idx="01" title="Vekt" headingId="h-vekt">
     <div class="feature">
-      <figure class="feature-fig">
-        <div class="well">
-          <img src="/img/vekt-deep-ocean.jpg" data-vekt-face width="938" height="1646" fetchpriority="high"
-               alt="The Vekt plugin window in its midnight leather finish. A TRIM fader on the left; left and right sample peak readouts either side of a large dynamic range reading; tall left and right level ladders around a central DR meter; RMS, true peak, PLR and PSR readouts beneath; a stereo correlation bar along the bottom.">
-        </div>
-        <figcaption><span class="label">Fig. 01</span><span class="cap"><span data-vekt-finish>Midnight leather</span>. Actual plugin window.</span></figcaption>
-      </figure>
-      <script is:inline>window.vektTheme && window.vektTheme.sync();</script>
+      <VektHero class="feature-fig" fig="01" sizes="(max-width: 860px) min(calc(100vw - 32px), 440px), 488px" />
 
       <div class="feature-text">
         <p><VektLogo /></p>

@@ -1,0 +1,138 @@
+---
+/* The Vekt hero: the plugin's face rendered as a hardware unit (Blender, product-shot lighting, transparent film
+   so the themed page ground shows through), with the plugin's own meters playing over it.
+
+   Layers, all in one stage sized to the render (resX x resY px) and scaled to the column:
+     1. the still render (AVIF/WebP, alpha), the only thing fetched at load;
+     2. the meter clip (the real face in motion, cropped to the region that moves), placed with the matrix3d
+        that maps the clip's pixels onto the face plane under the Blender camera (computed from the camera, in
+        src/lib/vekt-hero.json); inserted by script after load, never under reduced motion;
+     3. the face's clear-coat reflections, rendered separately and screened over the clip so the light still reads.
+   Only the current finish's files are requested; the theme switcher swaps them (Base.astro calls vektHero.sync). */
+import hero from '../lib/vekt-hero.json';
+import { themes, DEFAULT_THEME } from '../lib/themes';
+interface Props { fig?: string; sizes?: string; class?: string }
+const { fig = '01', sizes = '(max-width: 860px) min(calc(100vw - 32px), 440px), 540px', class: cls = '' } = Astro.props;
+const def = themes.find((t) => t.slug === DEFAULT_THEME)!;
+const base = (slug: string) => `/img/hero/vekt-${slug}`;
+const alt = (finish: string) => `Vekt's real interface in its ${finish.toLowerCase()} finish, presented as hardware: a TRIM fader on the left, peak readouts either side of the dynamic range reading, tall left and right level ladders around a central DR meter, RMS, true peak, PLR and PSR readouts beneath, and a stereo correlation bar.`;
+const heroData = { resX: hero.resX, resY: hero.resY, themes: hero.themes, alts: Object.fromEntries(themes.map((t) => [t.slug, alt(t.finish)])) };
+---
+<figure class:list={['vhero', cls]} data-vekt-hero>
+  <div class="vh-stage" style={`aspect-ratio: ${hero.resX} / ${hero.resY}`}>
+    <span class="vh-floor" aria-hidden="true"></span>
+    <picture>
+      <source type="image/avif" data-vh-avif sizes={sizes}>
+      <img class="vh-still" data-vh-still width={hero.resX / 2} height={hero.resY / 2} sizes={sizes} alt={alt(def.finish)} fetchpriority="high" decoding="async">
+    </picture>
+    <noscript><img class="vh-still" src={`${base(def.slug)}-2x.webp`} width={hero.resX / 2} height={hero.resY / 2} alt={alt(def.finish)}></noscript>
+    <div class="vh-motion" aria-hidden="true"></div>
+  </div>
+  <figcaption><span class="label">Fig. {fig}</span><span class="cap"><span data-vekt-finish>{def.finish}</span>. Vekt's real interface, presented as hardware.</span></figcaption>
+</figure>
+<script is:inline define:vars={{ vh: heroData }}>
+(function () {
+  var fig = document.currentScript.previousElementSibling;
+  if (!window.vektHero) {
+    var list = [];
+    var reduced = function () { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return true; } };
+    var loaded = document.readyState === 'complete';
+    addEventListener('load', function () { loaded = true; list.forEach(function (f) { motion(f); }); });
+    var url = function (s, k) { return '/img/hero/vekt-' + s + '-' + k; };
+    function m3d(H) {
+      // CSS matrix3d is column-major; the 2D homography sits in the x, y and w rows/cols
+      return 'matrix3d(' + [H[0][0], H[1][0], 0, H[2][0], H[0][1], H[1][1], 0, H[2][1], 0, 0, 1, 0, H[0][2], H[1][2], 0, H[2][2]].join(',') + ')';
+    }
+    function still(f, slug) {
+      var img = f.querySelector('[data-vh-still]'), av = f.querySelector('[data-vh-avif]');
+      var set = function (ext) { return url(slug, '1x.' + ext) + ' ' + (vh.resX / 2) + 'w, ' + url(slug, '2x.' + ext) + ' ' + vh.resX + 'w'; };
+      av.srcset = set('avif');
+      img.srcset = set('webp');
+      img.src = url(slug, '2x.webp');
+      img.alt = vh.alts[slug];
+      // the lit floor under the unit (a light map with its real shadow), filled with the finish's own light colour
+      var fl = f.querySelector('.vh-floor'), m = vh.themes[slug] && vh.themes[slug].floor ? 'url(' + url(slug, 'floor.webp') + ')' : 'none';
+      fl.style.webkitMaskImage = fl.style.maskImage = m;
+      return img;
+    }
+    function motion(f) {
+      var slug = f.dataset.vhTheme, t = vh.themes[slug], box = f.querySelector('.vh-motion');
+      if (!t || reduced() || !loaded || box.dataset.vhTheme === slug) return;
+      var img = f.querySelector('[data-vh-still]');
+      var go = function () {
+        if (f.dataset.vhTheme !== slug) return;           // the finish changed while this one was loading
+        box.dataset.vhTheme = slug;
+        box.textContent = '';
+        box.classList.remove('on');
+        // the face (static) and the meters (moving) share one resampling path, so the clip has no visible edge
+        var place = function (el, L) {
+          el.className = 'vh-plane';
+          el.width = L.w; el.height = L.h;
+          el.style.width = L.w + 'px'; el.style.height = L.h + 'px';
+          el.style.transform = 'scale(var(--vh-s, 1)) ' + m3d(L.H);
+          return el;
+        };
+        var warped = function (L, file) {
+          var im = place(new Image(), L);
+          im.alt = ''; im.decoding = 'async';
+          im.src = url(slug, file);
+          return im;
+        };
+        // pick the layer resolution for the drawn size: the page draws these through a perspective transform
+        // without mipmaps, so an oversized source would alias (moire on the ladder segments)
+        var st = f.querySelector('.vh-stage'), k = (window.devicePixelRatio || 1) * st.clientWidth / vh.resX;
+        var lo = k < 0.75, CL = lo ? t.clip1 : t.clip, sfx = lo ? '-1x' : '';
+        var face = lo ? warped(t.face1, 'face-1x.webp') : warped(t.face, 'face.webp');
+        var sh = new Image();
+        sh.className = 'vh-sheen'; sh.alt = '';
+        var r = t.sheen;
+        sh.style.left = (r[0] / vh.resX * 100) + '%'; sh.style.top = (r[1] / vh.resY * 100) + '%';
+        sh.style.width = (r[2] / vh.resX * 100) + '%'; sh.style.height = (r[3] / vh.resY * 100) + '%';
+        sh.src = url(slug, 'sheen.webp');
+        var n = 0, all = function () { if (++n === 3 && f.dataset.vhTheme === slug) requestAnimationFrame(function () { box.classList.add('on'); }); };
+        face.onload = sh.onload = all;
+        // the meters: a muted, looping H.264 clip whose first frame IS the still face, so it fades in on a matching
+        // state; the animated WebP is the fallback if the video cannot play (no codec, autoplay refused)
+        var v = place(document.createElement('video'), CL), done = false;
+        v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.preload = 'auto';
+        v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+        var ready = function () { if (!done) { done = true; all(); } };
+        var fallback = function () {
+          if (done || f.dataset.vhTheme !== slug) return;
+          var im = warped(CL, 'meters' + sfx + '.webp');
+          im.onload = ready;
+          if (v.parentNode) v.parentNode.replaceChild(im, v);
+        };
+        v.addEventListener('playing', ready, { once: true });
+        v.addEventListener('error', fallback, { once: true });
+        v.src = url(slug, 'meters' + sfx + '.mp4');
+        box.appendChild(face); box.appendChild(v); box.appendChild(sh);
+        var pr = v.play && v.play();
+        if (pr && pr.catch) pr.catch(function (e) { if (!e || e.name !== 'AbortError') fallback(); });
+      };
+      if (img.complete && img.naturalWidth) (img.decode ? img.decode().catch(function () {}) : Promise.resolve()).then(go);
+      else img.addEventListener('load', go, { once: true });
+    }
+    function fit(f) {
+      var st = f.querySelector('.vh-stage');
+      var apply = function () { st.style.setProperty('--vh-s', st.clientWidth / vh.resX); };
+      apply();
+      if (window.ResizeObserver) new ResizeObserver(apply).observe(st);
+    }
+    window.vektHero = {
+      add: function (f, slug) { list.push(f); fit(f); this.show(f, slug, false); },
+      show: function (f, slug, glide) {
+        if (f.dataset.vhTheme === slug) return;
+        f.dataset.vhTheme = slug;
+        var box = f.querySelector('.vh-motion');
+        box.classList.remove('on');
+        var img = still(f, slug);
+        if (glide && img.animate && !reduced()) img.addEventListener('load', function () { img.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 450, easing: 'ease-out' }); }, { once: true });
+        motion(f);
+      },
+      sync: function (slug, glide) { var self = this; list.forEach(function (f) { self.show(f, slug, glide); }); },
+    };
+  }
+  window.vektHero.add(fig, (window.vektTheme && window.vektTheme.get()) || 'deep-ocean');
+})();
+</script>

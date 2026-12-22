@@ -454,6 +454,24 @@ figcaption .cap { color: var(--value); font-size: var(--t-sm); text-align: right
 .hero-fig .well { max-width: 488px; margin-left: auto; }
 .hero-fig figcaption { max-width: 488px; margin-left: auto; }
 
+/* the hardware hero (VektHero.astro): a transparent render over the themed ground, a faint pool of the theme's
+   ambient light behind it, the live meter clip registered onto the face plane, the face's reflections over that */
+.vhero { margin: 0; }
+.vh-stage { position: relative; width: 100%; isolation: isolate; }
+.vh-stage picture, .vh-stage .vh-still { display: block; width: 100%; height: auto; position: relative; z-index: 1; }
+.vh-floor {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: var(--ice); opacity: 0.34;
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+}
+.vh-motion { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 0.5s ease; }
+.vh-motion.on { opacity: 1; }
+.vh-plane { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; backface-visibility: hidden; }
+.vh-sheen { position: absolute; max-width: none; mix-blend-mode: screen; }
+.hero-fig .vh-stage { max-width: 580px; margin-left: auto; }
+.hero-fig.vhero figcaption { max-width: 580px; margin-left: auto; }
+.feature-fig .vh-stage { max-width: 488px; }
+
 /* ==================================================================
    01 Your style: the finish switcher
    ================================================================== */
@@ -775,6 +793,7 @@ figcaption .cap { color: var(--value); font-size: var(--t-sm); text-align: right
   .sec-body { grid-column: 1 / -1; }
   .hero-text, .hero-fig, .feature-fig, .feature-text { grid-column: 1 / -1; }
   .hero-fig .well, .hero-fig figcaption, .feature-fig .well, .feature-fig figcaption { margin-inline: auto; max-width: 440px; }
+  .hero-fig .vh-stage, .hero-fig.vhero figcaption, .feature-fig .vh-stage { margin-inline: auto; max-width: 440px; }
   .feature-text { padding-top: 0; order: -1; }
   .plate-grid { grid-template-columns: minmax(0, 1fr); }
   .intro .statement { grid-column: 1 / -1; }
