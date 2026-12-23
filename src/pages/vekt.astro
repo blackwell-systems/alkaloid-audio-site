@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
 import VektLogo from '../components/VektLogo.astro';
 import BuyKey from '../components/BuyKey.astro';
-import Fig from '../components/Fig.astro';
 import FinishSwitcher from '../components/FinishSwitcher.astro';
 import CertificateLadder from '../components/CertificateLadder.astro';
 import VektHero from '../components/VektHero.astro';
@@ -72,14 +71,6 @@ const t = certificateTally();
   <Section idx="02" title="What it measures" headingId="h-measure">
     <p class="lede">Level and dynamics on one face, laid out as a meter bridge.</p>
 
-    <div class="details">
-      <Fig x={310} y={118} cw={500} ch={110} fig="02" cap="Sample peak per channel, dynamic range between."
-           alt="Detail: the L PEAK and R PEAK readouts either side of the DYNAMIC RANGE readout." />
-      <Fig x={280} y={1272} cw={568} ch={90} fig="03" cap="RMS, true peak, PLR, PSR."
-           alt="Detail: RMS and TP for each channel, with PLR and PSR in the centre." />
-      <Fig x={268} y={1383} cw={584} ch={112} fig="04" cap="Stereo correlation."
-           alt="Detail: the stereo correlation bar, from −1 to +1, with its numeric reading." />
-    </div>
 
     <table class="cat measure-table">
       <caption class="label">The face, reading by reading</caption>
@@ -97,7 +88,7 @@ const t = certificateTally();
   </Section>
 
   <Section idx="03" title="The gain stage" headingId="h-trim">
-    <div class="trim">
+    <div class="trim trim-solo">
       <div>
         <p class="trim-range" aria-label="TRIM range: −60 to +12 dB"><span>−60</span><span class="to">to</span><span>+12</span><span class="db">dB</span></p>
         <div class="trim-scale" aria-hidden="true">
@@ -111,8 +102,6 @@ const t = certificateTally();
           <div><dt class="label">Metering tap</dt><dd>Pre-TRIM or post-TRIM: meter what arrives, or what leaves.</dd></div>
         </dl>
       </div>
-      <Fig class="trim-fig" x={60} y={120} cw={172} ch={1225} fig="05"
-           alt="Detail: the TRIM fader, scaled from +12 down to −60 dB, set at 0.0." />
     </div>
   </Section>
 
