@@ -6,6 +6,7 @@ import '../styles/global.css';
 import '../styles/print.css';
 import Emblem from '../components/Emblem.astro';
 import Signature from '../components/Signature.astro';
+import MakersPlate from '../components/MakersPlate.astro';
 import { themes, DEFAULT_THEME, STORAGE_KEY } from '../lib/themes';
 // each finish's gem colour (from its token block in global.css), lit on its header-picker swatch
 const GEMS: Record<string, string> = {"deep-ocean": "#55d4f5", "steel-industrial": "#ff6410", "ultraviolet": "#d98cff", "art-deco": "#f2bd52", "cyber-jade-circuit": "#2fe692", "black-white": "#e6e6ea"};
@@ -17,6 +18,8 @@ interface Props {
   current?: 'home' | 'vekt' | 'manual' | 'support';
   ogImage?: string;
   ogImageAlt?: string;
+  /* false on a page that closes with its own large maker's plate, so the footer doesn't repeat it */
+  footerPlate?: boolean;
 }
 const {
   title,
@@ -25,6 +28,7 @@ const {
   current,
   ogImage = '/og-vekt.jpg',
   ogImageAlt = 'The Vekt plugin window in its midnight leather finish.',
+  footerPlate = true,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -170,9 +174,8 @@ addEventListener('pageshow', function (e) {
   <div class="wrap">
     <div class="ticks" aria-hidden="true"></div>
     <div class="grid">
-      <div class="mark">
-        <Emblem />
-        <Signature lazy />
+      <div class:list={['mark', { 'no-plate': !footerPlate }]}>
+        {footerPlate ? <MakersPlate size="footer" /> : <a class="house" href="/" aria-label="Alkaloid Audio, home"><Emblem /></a>}
       </div>
       <nav aria-label="Footer">
         <ul>

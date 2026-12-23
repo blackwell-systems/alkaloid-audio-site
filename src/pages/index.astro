@@ -6,6 +6,7 @@ import VektLogo from '../components/VektLogo.astro';
 import BuyKey from '../components/BuyKey.astro';
 import CertificateLadder from '../components/CertificateLadder.astro';
 import VektHero from '../components/VektHero.astro';
+import EmblemMoment from '../components/EmblemMoment.astro';
 ---
 <Base
   title="Alkaloid Audio"
@@ -16,7 +17,8 @@ import VektHero from '../components/VektHero.astro';
 
   <section class="intro" aria-label="About Alkaloid Audio">
     <div class="wrap grid">
-      <Signature as="p" />
+      <Signature as="p" draw />
+      <EmblemMoment />
       <h1 class="statement">Alkaloid Audio is a boutique audio software house <span class="dim">building deeply-modelled instruments, and the engines and effects behind them.</span></h1>
     </div>
   </section>

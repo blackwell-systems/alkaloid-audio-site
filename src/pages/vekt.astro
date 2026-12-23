@@ -6,6 +6,7 @@ import BuyKey from '../components/BuyKey.astro';
 import FinishSwitcher from '../components/FinishSwitcher.astro';
 import CertificateLadder from '../components/CertificateLadder.astro';
 import VektHero from '../components/VektHero.astro';
+import MakersPlate from '../components/MakersPlate.astro';
 import { certificateTally } from '../lib/certificate';
 const t = certificateTally();
 ---
@@ -13,6 +14,7 @@ const t = certificateTally();
   title="Vekt, a precision level and dynamics meter. Alkaloid Audio"
   description="Vekt is a precision level and dynamics meter for mixing and mastering, with a TRIM gain stage. Every reading is verified against the published standard test vectors on every build, and the certificate is public. Finished like hardware, in six themes with every element adjustable. VST3, AU and Standalone."
   current="vekt"
+  footerPlate={false}
 >
 
   <section class="hero" aria-labelledby="vekt-title">
@@ -229,5 +231,11 @@ const t = certificateTally();
     </dl>
     <p class="doc-links"><a class="more" href="/vekt/manual/">Read the manual</a><a class="more" href="/learn/level-loudness-dynamics/">Free primer: level, loudness and dynamics</a></p>
   </Section>
+
+  <section class="sign-off" aria-label="Maker">
+    <div class="wrap">
+      <MakersPlate size="closing" />
+    </div>
+  </section>
 
 </Base>

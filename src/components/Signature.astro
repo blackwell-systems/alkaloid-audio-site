@@ -4,8 +4,10 @@
 interface Props {
   as?: 'a' | 'p';
   lazy?: boolean;
+  /* a one-time draw-on (left-to-right wipe) the first time it is seen in a tab session; never under reduced motion */
+  draw?: boolean;
 }
-const { as = 'a', lazy = false } = Astro.props;
+const { as = 'a', lazy = false, draw = false } = Astro.props;
 const loading = lazy ? 'lazy' : undefined;
 ---
 {as === 'a' ? (
@@ -14,8 +16,11 @@ const loading = lazy ? 'lazy' : undefined;
     <img class="silver" src="/brand/wordmark_alkaloid_audio.svg" width="1085" height="206" alt="Alkaloid Audio" loading={loading}>
   </a>
 ) : (
+  <>
   <p class="signature">
     <img class="engrave" src="/brand/wordmark_alkaloid_audio_black.svg" width="1085" height="206" alt="" aria-hidden="true" loading={loading}>
     <img class="silver" src="/brand/wordmark_alkaloid_audio.svg" width="1085" height="206" alt="Alkaloid Audio" loading={loading}>
   </p>
+  {draw && <script is:inline>(function () { var el = document.currentScript.previousElementSibling; try { if (matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('aa-sig-drawn')) return; sessionStorage.setItem('aa-sig-drawn', '1'); } catch (e) { return; } el.classList.add('drawing'); })();</script>}
+  </>
 )}

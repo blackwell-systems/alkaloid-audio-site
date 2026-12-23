@@ -1,0 +1,19 @@
+---
+/* The maker's plate: the molecule emblem, "Designed and built by" and the company signature, engraved through a
+   black-anodised aluminium plate to bright metal (a Blender render, transparent with its own contact shadow).
+   LOCKED NEUTRAL like both marks it carries: one plate for every finish, never themed.
+   size="footer" is the small linked plate in the colophon; size="closing" is the larger sign-off at the end of a page. */
+interface Props { size?: 'footer' | 'closing'; link?: boolean }
+const { size = 'footer', link = size === 'footer' } = Astro.props;
+const W = 1600, H = 560;   // the render; the plate itself spans the middle 80% (the rest is its shadow)
+const sizes = size === 'footer' ? '(max-width: 640px) min(calc(100vw - 32px), 340px), 340px' : '(max-width: 640px) calc(100vw - 32px), 560px';
+const set = (ext: string) => `/brand/makers-plate-1x.${ext} 800w, /brand/makers-plate-2x.${ext} 1600w`;
+const alt = 'Alkaloid Audio. Designed and built by Alkaloid Audio.';
+const Tag = link ? 'a' : 'div';
+---
+<Tag class:list={['makers-plate', `mp-${size}`]} href={link ? '/' : undefined} aria-label={link ? 'Alkaloid Audio, home' : undefined}>
+  <picture>
+    <source type="image/avif" srcset={set('avif')} sizes={sizes}>
+    <img src="/brand/makers-plate-1x.webp" srcset={set('webp')} sizes={sizes} width={W / 2} height={H / 2} alt={link ? '' : alt} loading="lazy" decoding="async">
+  </picture>
+</Tag>
