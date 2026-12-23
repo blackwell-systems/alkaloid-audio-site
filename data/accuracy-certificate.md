@@ -6,8 +6,8 @@
 | Field | Value |
 |---|---|
 | Product | VEKT (Alkaloid Audio) |
-| Build version | `0.1.0` |
-| Generated (UTC) | 2026-12-21 |
+| Build version | `1.0.0` |
+| Generated (UTC) | 2026-12-23 |
 | Certificate rows | 65 (60 pass / 0 fail / 5 deferred) |
 | **Overall** | **PASS** |
 
