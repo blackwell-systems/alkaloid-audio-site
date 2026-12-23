@@ -47,8 +47,8 @@ against libebur128 (the MIT reference implementation): integrated loudness and L
 | EBU 3341 #1 | stereo 1 kHz -23.0 dBFS in phase, 20 s | -23.0 LUFS | -22.993 | +/-0.1 LU | ✅ PASS |
 | EBU 3341 #2 | as #1 at -33.0 dBFS | -33.0 LUFS | -32.993 | +/-0.1 LU | ✅ PASS |
 | EBU 3341 #12 | (0.18 s -20 / 0.22 s -30) x25 | -23.0 LUFS | -22.960 | +/-0.1 LU | ✅ PASS |
-| EBU 3341 #13 | file-based: 20 segments of 400 ms @ -23.0 dBFS (i*20 ms silence lead) | -23.0 LUFS | -22.993 | +/-0.1 LU (each) | ✅ PASS |
-| EBU 3341 #14 | live: 20 tones at -38.0+i dBFS, i=0..19 (successive max M) | -38.0..-19.0 LUFS | -19.000 | +/-0.1 LU (each) | ✅ PASS |
+| EBU 3341 #13 | file-based: 20 files (i*20 ms silence; 400 ms @ -23.0 dBFS; 1 s silence), each from reset; worst file shown | -23.0 LUFS | -22.994 | +/-0.1 LU (each) | ✅ PASS |
+| EBU 3341 #14 | live: one signal, 20 slots (i*20 ms silence; 400 ms @ -38.0+i dBFS; 400 - i*20 ms silence) | -38.0..-19.0 LUFS (worst: tone 17, -21.0) | -20.994 | +/-0.1 LU (each) | ✅ PASS |
 
 ### Short-term Loudness (S) — EBU Tech 3341
 
@@ -56,8 +56,8 @@ against libebur128 (the MIT reference implementation): integrated loudness and L
 |---|---|---|---|---|---|
 | EBU 3341 #1 | stereo 1 kHz -23.0 dBFS in phase, 20 s | -23.0 LUFS | -22.993 | +/-0.1 LU | ✅ PASS |
 | EBU 3341 #9 | (1.34 s -20 / 1.66 s -30) x5 | -23.0 LUFS | -22.986 | +/-0.1 LU | ✅ PASS |
-| EBU 3341 #10 | file-based: 20 segments of 3 s @ -23.0 dBFS (i*0.15 s silence lead) | -23.0 LUFS | -22.993 | +/-0.1 LU (each) | ✅ PASS |
-| EBU 3341 #11 | live: 20 tones at -38.0+i dBFS, i=0..19 (successive max S) | -38.0..-19.0 LUFS | -19.000 | +/-0.1 LU (each) | ✅ PASS |
+| EBU 3341 #10 | file-based: 20 files (i*0.15 s silence; 3 s @ -23.0 dBFS; 1 s silence), each from reset; worst file shown | -23.0 LUFS | -23.066 | +/-0.1 LU (each) | ✅ PASS |
+| EBU 3341 #11 | live: one signal, 20 slots (i*0.15 s silence; 3 s @ -38.0+i dBFS; 3 - i*0.15 s silence) | -38.0..-19.0 LUFS (worst: tone 11, -27.0) | -27.066 | +/-0.1 LU (each) | ✅ PASS |
 
 ### Loudness Range (LRA) — EBU Tech 3342
 
