@@ -36,6 +36,8 @@ which Vekt does not display but which PLR and PSR are built on, so it is explain
 
 ## 2. Quick start
 
+Installing and activating Vekt are covered in §14.
+
 1. **Insert it on a bus or the master.** Vekt reads the signal passing through and displays it. With TRIM at
    0 dB (the default) it does not change your audio at all.
 2. **Read the face.** The two tall ladders are your left and right channels. They ride up into amber and
@@ -59,10 +61,9 @@ That is the whole workflow. Everything else on this page is detail you can reach
 
 ![The Vekt face with numbered callouts](manual-figures/vekt-face-annotated.png)
 
-*Figure 1. The Vekt face (Steel Industrial theme), numbered. Callout positions come from the face's own layout,
+*The Vekt face (Steel Industrial theme), numbered. Callout positions come from the face's own layout,
 not from a mock-up.*
 
-<!-- vekt-face-legend -->
 1. Alkaloid emblem: opens the settings menu. See §7.
 2. TRIM fader (real output gain). See §4.
 3. TRIM value lens (fine-adjust handle). See §4.
@@ -81,7 +82,6 @@ not from a mock-up.*
 16. Correlation value lens. See §5.
 17. RESET. See §8.
 18. SCALE (click to cycle, chevron for the menu). See §8.
-<!-- /vekt-face-legend -->
 
 Hover over a reading (RMS, TP, DYNAMIC RANGE, PLR, PSR, CLIP, or the correlation strip) for about a second and
 a short explanation of what it measures appears.
@@ -334,6 +334,10 @@ This is why delivery specs are written in dBTP, and why a sensible ceiling is **
 0 dBFS: that headroom absorbs the inter-sample overshoot and the small errors a lossy codec can add. **TP
 is the number you keep under your ceiling**, not sample peak.
 
+![Sample points under 0 dBFS on a waveform that peaks above it](manual-figures/vekt-truepeak.png)
+
+*Samples peaking at −0.5 dBFS, a waveform peaking near +2.5 dBFS. Vekt's true-peak reading for this signal: +2.4 dBTP at 4x (Standard), +2.6 dBTP at 8x (High). Data: [vekt-truepeak.csv](manual-figures/vekt-truepeak.csv).*
+
 ### Dynamics: crest, PLR, PSR and DR
 
 *Dynamics* is the contrast between the loud moments and the quiet ones: the life in a piece of music. The
@@ -372,6 +376,10 @@ them on a scale from **−1 to +1**:
   perfectly healthy for a full mix.
 - **−1**: the channels are *anti-phase*: one is the inverse of the other.
 
+![The correlation strip for mono, wide and out-of-phase material](manual-figures/vekt-correlation.png)
+
+*The correlation strip for mono, wide stereo and out-of-phase material.*
+
 The reason correlation matters is **mono compatibility**. When left and right are summed to mono (which
 happens on a phone speaker, many club and PA systems, some Bluetooth devices, and mono broadcast), signals
 that are out of phase *cancel*. At −1, they cancel completely and the sound vanishes. So a passage that
@@ -390,6 +398,10 @@ chosen to be sensible, so most users never need to open this menu at all. Reach 
 the meter's feel or look to taste. The menu's last line, greyed out, shows which version you are running (for
 example **Vekt 1.0.0 · Alkaloid Audio**); quote it if you ever contact support.
 
+![The Vekt settings menu and its Appearance submenu](manual-figures/vekt-settings-menu.png)
+
+*The settings menu (left) and its Appearance submenu (right), rendered from Vekt itself. A tick shows what is in effect; (theme) marks the current theme's own choice.*
+
 ### Appearance
 
 Everything under **Appearance** is a pure display choice: none of it can ever move a measurement. It lets you
@@ -404,9 +416,10 @@ departed from the theme's look.
 by where on the instrument they act: **METERS**, **TRIM FADER** and **CHASSIS**.
 
 - **Theme**: restyle the whole instrument. Vekt ships six themes, each with its own curated finish:
-  - **Steel Industrial** (the first-launch theme): brushed gunmetal chassis, warm meter palette, Diamond
-    peak marker, machined-graphite buttons, aluminium fader.
-  - **Deep Ocean**: midnight leather chassis, sapphire glass, cool meter palette, fine segments.
+  - **Deep Ocean** (the first-launch theme): midnight leather chassis, sapphire glass, cool meter palette,
+    fine segments.
+  - **Steel Industrial**: brushed gunmetal chassis, warm meter palette, Diamond peak marker,
+    machined-graphite buttons, aluminium fader.
   - **Ultraviolet**: brushed onyx chassis, amethyst glass.
   - **Black & White**: graphite leather chassis, white-hot clip lamp, Wedge peak marker, classic fader cap.
   - **Cyber Jade Circuit**: veined quartz chassis, emerald glass.
@@ -414,6 +427,10 @@ by where on the instrument they act: **METERS**, **TRIM FADER** and **CHASSIS**.
 
   The semantics stay fixed no matter the theme (the green→red level ramp, the clip red, the correlation
   colours), so a re-skin can never misrepresent a reading. The current theme is ticked in the list.
+
+![The Vekt face in each of the six themes](manual-figures/vekt-themes.png)
+
+*The six themes, the same audio at the same moment.*
 
 **METERS**
 
@@ -427,6 +444,11 @@ by where on the instrument they act: **METERS**, **TRIM FADER** and **CHASSIS**.
 - **Peak marker**: the glyph the peak-hold marker draws: **Line** (baseline: a thin rule across the
   ladder), **Wedge** (the classic edge triangle), or **Diamond** (a micro-diamond on the edge). All three sit
   at the same level and convey the identical measurement.
+
+![Peak display material, clip lamp and peak marker options](manual-figures/vekt-meters-options.png)
+
+*Peak display material, clip lamp and peak marker options, each on the same frame.*
+
 - **Meter emitter**: the illumination character of the L/R level cells: **Precision LED** (cells
   extinguish instantly, the tightest technical look) or **Phosphor (afterglow)** (baseline: a
   just-extinguished cell keeps a very dim residual glow that decays over a few hundred milliseconds, giving
@@ -434,6 +456,11 @@ by where on the instrument they act: **METERS**, **TRIM FADER** and **CHASSIS**.
   marker just was, so a falling peak has motion memory (kept subliminal). Render-only; it never changes
   level, ballistics, or any reading. (Regardless of emitter, the ladder is animated at your monitor's refresh
   rate, so the moving edge is smooth in time; the fall rate itself is unchanged.)
+
+![Precision LED and Phosphor emitters at the same moment](manual-figures/vekt-emitter.png)
+
+*The same moment just after a peak: Precision LED cells go dark at once; Phosphor cells fade.*
+
 - **Meter palette**: the colour ramp the lit ladder cells draw in: **Classic** (baseline: the familiar
   green→yellow→amber→red), **Warm**, **Cool**, or **Colorblind-safe**. Every palette keeps the *same* level
   meaning at the *same* dB stops (safe → caution → close → full scale); only the hues change, so a
@@ -466,6 +493,11 @@ by where on the instrument they act: **METERS**, **TRIM FADER** and **CHASSIS**.
   Alloy** (a warm low-saturation look); on **Monolith**, those three plus two Monolith-only finishes,
   **Rubber** and **Rubber Light** (five in all; the two rubbers are listed only while the Monolith handle is
   selected). Composes freely with the handle and glass choices.
+
+![The TRIM fader in each handle and material](manual-figures/vekt-fader-options.png)
+
+*The TRIM fader in each handle and material.*
+
 - **Fader bay shade**: the greyish-black of the **TRIM fader bay only** (its recessed face, the outer
   rim/cut, and the theme-tinted radius line; never the slot, cap, scale, or the meter enclosure): **Cool**
   (baseline: the established cool near-black), **Neutral**, **Graphite**, **Black**. Each step shifts the
@@ -495,19 +527,30 @@ by where on the instrument they act: **METERS**, **TRIM FADER** and **CHASSIS**.
 - **Reset appearance to theme**: at the bottom of the Appearance submenu. Clears your changes for the current
   theme and snaps it back to its curated look (see "Your settings are remembered", below).
 
+![Every Appearance submenu](manual-figures/vekt-appearance-submenus.png)
+
+*Every Appearance submenu, shown on the Steel Industrial theme.*
+
 ### Meter behaviour
+
+![The behaviour submenus](manual-figures/vekt-behaviour-submenus.png)
+
+*The behaviour submenus at their defaults (ticked).*
 
 - **Ballistics**: **Fast / Standard / Slow.** How quickly the ladders and peak-hold markers fall back after
   a peak (the rise is always instant). Fast falls about 1.8 times quicker than Standard, for catching
   transients; Slow falls at half the Standard rate, for a calmer, more readable ride. Vekt ships on **Fast**.
-  <!-- vekt-fall-rates -->On screen the ladder falls at 86.4 dB/s on Fast, 48 dB/s on Standard and 24 dB/s on Slow; the peak-hold marker falls more slowly, at 27, 15 and 7.5 dB/s respectively (see Figure 2).<!-- /vekt-fall-rates -->
-- **RMS integration**: **300 ms (fast) / 600 ms (standard) / 1000 ms (slow).** How much the RMS reading is
+  On screen the ladder falls at 86.4 dB/s on Fast, 48 dB/s on Standard and 24 dB/s on Slow; the peak-hold marker falls more slowly, at 27, 15 and 7.5 dB/s respectively (see the ballistics chart below).- **RMS integration**: **300 ms (fast) / 600 ms (standard) / 1000 ms (slow).** How much the RMS reading is
   smoothed. Shorter reacts faster and shows more movement; longer gives a smoother, steadier "how loud does
   this feel" number. Vekt ships on **600 ms**.
 - **True-peak quality**: **4x (Standard) / 8x (High).** How finely the true-peak (TP / dBTP)
   reconstruction is oversampled. Standard meets the BS.1770-4 requirement and is light on CPU; High spends a
   little more CPU for extra precision on very high-frequency content. Use High on a final master check.
   Vekt ships on **Standard**.
+
+![RMS readout over time for each RMS integration setting](manual-figures/vekt-rms-window.png)
+
+*Vekt's RMS readout as a full-scale tone starts and stops, at each RMS integration setting. A shorter window settles sooner (within 1 dB after 0.77 s, 1.23 s and 1.86 s) and moves more. Data: [vekt-rms-window.csv](manual-figures/vekt-rms-window.csv).*
 
 ### Peak / clip
 
@@ -521,13 +564,11 @@ by where on the instrument they act: **METERS**, **TRIM FADER** and **CHASSIS**.
 
 ![Ladder fall for each Ballistics setting, and the peak-hold marker for each Peak hold setting](manual-figures/vekt-ballistics.png)
 
-<!-- vekt-ballistics-caption -->
-*Figure 2. What the face draws after a short full-scale burst, sampled from Vekt's own metering code. Top: the
+*What the face draws after a short full-scale burst, sampled from Vekt's own metering code. Top: the
 ladder rises instantly, then falls at 86.4 dB/s (Fast), 48 dB/s (Standard) or 24 dB/s (Slow). Bottom: the
 peak-hold marker stays put for about 0.5 s (Short), 1.2 s (Standard) or 3 s (Long), then falls at 27 dB/s on the default
 Fast ballistics (15 dB/s on Standard, 7.5 dB/s on Slow). Curves end at −60 dBFS, the bottom of the STANDARD scale.
 Data: [vekt-ballistics.csv](manual-figures/vekt-ballistics.csv).*
-<!-- /vekt-ballistics-caption -->
 
 ### Correlation
 
@@ -582,6 +623,10 @@ they govern.
   - **Band**: a translucent fill over the range.
   - **Bracket (rail)**: bright teal strips running down both side rails over the range, flanking the LEDs.
 
+![The four Preferred DR region styles](manual-figures/vekt-dr-styles.png)
+
+*The four Preferred DR region styles on the same frame (zone 8 to 14 dB).*
+
 When a region is shown, the **PLR and PSR readouts colour themselves against it: green inside the window,
 amber outside**, so the in / above / below verdict reads off the number too, not only the zone position
 (each judged independently; with the region hidden they return to the normal readout colour). This is colour
@@ -605,10 +650,10 @@ personality out of the box, so it reads as pro gear the moment you load it. The 
 **0.0 dBFS** latching clip lamp, **Light** correlation smoothing, **Post-Trim** metering, and a RESET that
 **clears everything**: a snappy, hardware-feeling meter from the start. The SCALE starts on **STANDARD**.
 
-The *appearance* out of the box is whatever the current theme dresses it in. Vekt first opens on the **Steel
-Industrial** theme, a cool dark studio look: a brushed-gunmetal chassis, Champagne Alloy meter bezels, the
-Warm meter palette, a Diamond peak marker, machined-graphite buttons, a raised (High) fader bay in the
-Graphite shade, an aluminium Monolith fader, and ruby peak glass. Other themes dress the instrument
+The *appearance* out of the box is whatever the current theme dresses it in. Vekt first opens on the **Deep
+Ocean** theme: a midnight-leather chassis, sapphire peak glass, Dark Nickel meter bezels, the Cool meter
+palette, Fine segment density, a ruby clip lamp, a slightly raised (Low) fader bay and Neutral enclosure and
+fader-bay shades, and a Rubber Light Monolith fader. Other themes dress the instrument
 differently (see Theme, above). Any option a theme doesn't choose for itself falls back to the baseline:
 Cast Iron chassis, Line marker, Black Oxide bezel, Classic palette, Standard segment density, the Phosphor
 emitter, Smooth segment fill, Calibrated scale ticks, an Incandescent clip lamp, Matte Black buttons, Ruby
@@ -690,6 +735,10 @@ Two hardware buttons sit below the meter enclosure: **RESET** on the left, **SCA
   then back to STANDARD), or click the chevron at its right end to pick one from a menu (which lists the three
   dBFS windows, then the three K-System scales, each labelled with its reference, such as "K-20 (0 = -20 dBFS)"). Your choice is
   remembered, so Vekt reopens on the scale you last used.
+
+![The left ladder in each SCALE mode, and the SCALE menu](manual-figures/vekt-scale-modes.png)
+
+*The left ladder in each SCALE mode at the same moment, with the SCALE menu.*
 
 ---
 
@@ -852,10 +901,48 @@ Your preferences live in a small folder on your computer, shared by every copy o
 standalone): **~/Library/Alkaloid Audio/Vekt/** (the Library folder in your home folder). It holds every
 settings-menu preference, the SCALE mode, the Preferred DR zone, your appearance changes for each theme, and
 the theme you chose. (The theme choice is saved the first time you pick one from the Theme list; until then
-Vekt opens on Steel Industrial.) The standalone app keeps its audio device setup, input-mute choice and last
+Vekt opens on Deep Ocean.) The standalone app keeps its audio device setup, input-mute choice and last
 TRIM separately, in **~/Library/Application Support/**. The preferences themselves are a single file in the
 Vekt folder, **vekt-settings.txt**.
 
 To return Vekt's preferences and theme to their out-of-box state, close every copy of Vekt (quit your DAW and
 the standalone app), delete the **Vekt** folder inside **~/Library/Alkaloid Audio/**, and open Vekt again. TRIM
 settings saved in your projects are not affected.
+
+---
+
+## 14. Installing and activating
+
+### System
+
+Vekt runs on macOS 11 or later, on Apple silicon, as a VST3 or AU plugin or as a standalone app. It is tested in
+REAPER (VST3); testing in other hosts is in progress.
+
+### Where the files go
+
+- **VST3:** **Library/Audio/Plug-Ins/VST3**
+- **AU:** **Library/Audio/Plug-Ins/Components**
+- **Standalone:** the Vekt app goes in **Applications**.
+
+Either Library folder works. The one at the top level of your disk serves every user on the Mac; the one in your
+home folder serves only you. In your DAW, Vekt is listed as **Vekt** by **Alkaloid Audio**, an audio effect for
+mono or stereo tracks (§12). If it does not appear, rescan your plug-ins.
+
+### Activating
+
+Vekt activates offline with a licence key file. There is no account, and the plugin needs no internet connection
+to activate.
+
+1. Your key file comes with your purchase email.
+2. Open Vekt. Until it is unlocked, its window shows the unlock screen.
+3. Drop the key file anywhere on the window, or press **Choose file…** and select it. Or copy the key text and
+   press **Paste key**.
+
+![The Vekt unlock screen](manual-figures/vekt-unlock.png)
+
+*The unlock screen.*
+
+One activation unlocks every copy of Vekt on that Mac, in every format: VST3, AU and the standalone app. The
+licence is stored in **~/Library/Application Support/Alkaloid Audio/Vekt.license**, never in a project or
+preset. (Your preferences live in a different folder; see §13.) Until Vekt is unlocked, audio passes through
+untouched and nothing is metered.
