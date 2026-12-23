@@ -18,3 +18,18 @@ export function certificateTally(): Tally {
     throw new Error(`certificate.ts: tally does not add up (${line})`);
   return t;
 }
+
+export interface Stamp { version: string; generated: string }
+
+/** The certificate's build version and generation date (UTC), read from the same stamp table. */
+export function certificateStamp(): Stamp {
+  const md = fs.readFileSync(CERT_PATH, 'utf8');
+  const field = (k: string) => {
+    const esc = k.replace(/[()]/g, '\\$&');
+    const line = md.split(/\r?\n/).find((l) => new RegExp(`^\\|\\s*${esc}\\s*\\|`).test(l));
+    const v = line?.split('|')[2]?.replace(/`/g, '').trim();
+    if (!v) throw new Error(`certificate.ts: cannot read "${k}" from the stamp in ${CERT_PATH}`);
+    return v;
+  };
+  return { version: field('Build version'), generated: field('Generated (UTC)') };
+}

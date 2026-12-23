@@ -7,12 +7,54 @@ import FinishSwitcher from '../components/FinishSwitcher.astro';
 import CertificateLadder from '../components/CertificateLadder.astro';
 import VektHero from '../components/VektHero.astro';
 import MakersPlate from '../components/MakersPlate.astro';
-import { certificateTally } from '../lib/certificate';
+import { certificateTally, certificateStamp } from '../lib/certificate';
+import { readManual, primerOf, splitSubsections, slug } from '../lib/manual';
 const t = certificateTally();
+// the certificate build/date under the hero tally: off until the certificate is regenerated from the release build
+const SHOW_CERT_STAMP = false;
+const stamp = certificateStamp();
+
+/* Deep links from each reading into the manual and the primer, resolved from the manual's own headings at build
+   time (the same slugs the manual and primer pages use), so a renamed heading fails the build instead of
+   leaving a dead link. */
+const manual = readManual();
+const sectionOf = (n: number) => manual.sections.find((s) => s.n === n) ?? (() => { throw new Error(`vekt.astro: manual §${n} missing`); })();
+const subOf = (n: number, starts: string) => {
+  const sub = splitSubsections(sectionOf(n).md).subs.find((s) => s.title.toLowerCase().startsWith(starts.toLowerCase()));
+  if (!sub) throw new Error(`vekt.astro: manual §${n} has no subheading starting "${starts}"`);
+  return sub;
+};
+// manual page: "### " ids are "s<N>-" + slug of the heading (renderMarkdown idPrefix); sections are slug(title)
+const man = (n: number, starts?: string) => `/vekt/manual/#${starts ? `s${n}-${slug(subOf(n, starts).title)}` : sectionOf(n).id}`;
+// primer page: each "### " of manual §6 is its own section, id = slug(title)
+const primerN = primerOf(manual).n;
+const pri = (starts: string) => `/learn/level-loudness-dynamics/#${subOf(primerN, starts).id}`;
+const links = {
+  peak:   { m: man(3, 'L PEAK'),           p: pri('The decibel') },
+  ladder: { m: man(3, 'The L/R level'),    p: pri('Peak vs. loudness') },
+  dr:     { m: man(3, 'Dynamic Range'),    p: pri('Dynamics') },
+  rms:    { m: man(3, 'RMS'),              p: pri('Peak vs. loudness') },
+  tp:     { m: man(3, 'True Peak'),        p: pri('True peak') },
+  plr:    { m: man(3, 'PLR and PSR'),      p: pri('Dynamics') },
+  corr:   { m: man(5),                     p: pri('Stereo and phase') },
+};
+const appearanceHref = man(7, 'Appearance');
+
+/* Callouts on the face, in the face's own 938 x 1646 pixels (every theme's face shares the layout). Each sits
+   beside the element it names, never over a number. Keys match the table rows below. */
+const callouts = [
+  { k: 'a', x: 292, y: 176 },   // L PEAK readout
+  { k: 'b', x: 388, y: 1180 },  // left level ladder
+  { k: 'c', x: 559, y: 660 },   // dynamic range meter
+  { k: 'd', x: 262, y: 1298 },  // RMS
+  { k: 'e', x: 866, y: 1338 },  // TP (right channel, so it clears d)
+  { k: 'f', x: 476, y: 1318 },  // PLR / PSR
+  { k: 'g', x: 420, y: 1434 },  // correlation strip
+];
 ---
 <Base
   title="Vekt, a precision level and dynamics meter. Alkaloid Audio"
-  description="Vekt is a precision level and dynamics meter for mixing and mastering, with a TRIM gain stage. Every reading is verified against the published standard test vectors on every build, and the certificate is public. Finished like hardware, in six themes with every element adjustable. VST3, AU and Standalone."
+  description="Vekt is a precision level and dynamics meter for mixing and mastering. Every reading is verified against the published standard test vectors on every build, and the certificate is public. Finished like hardware."
   current="vekt"
   footerPlate={false}
 >
@@ -22,15 +64,16 @@ const t = certificateTally();
       <div class="hero-text">
         <h1 id="vekt-title"><VektLogo /></h1>
         <p class="lede hero-lede">Measured to the standard. Finished like hardware.</p>
-        <p class="body">Vekt is a precision level and dynamics meter for mixing and mastering, built as a meter bridge with a TRIM gain stage. Every reading is checked against the ITU-R BS.1770-4 and EBU Tech 3341 and 3342 test cases by an automated test that runs on every build. Its chassis, TRIM fader and wordmark are rendered in 3D with physically based materials, in six finishes, and every appearance element can be adjusted.</p>
+        <p class="body">Vekt is a precision level and dynamics meter for mixing and mastering. Sample peak, RMS, true peak, dynamic range, PLR, PSR and stereo correlation share one meter bridge, with a real TRIM gain stage, and readings hold for the whole session. Every reading is checked against the ITU-R BS.1770-4 and EBU Tech 3341 and 3342 test cases by an automated test that runs on every build. The chassis, TRIM fader and wordmark are rendered in 3D with physically based materials.</p>
 
         <a class="cert-line" href="/vekt/accuracy/">
           <span class="label">Accuracy certificate</span>
           <span class="cert-count"><span class="readout lit">{t.pass}</span> pass <span class="readout">{t.fail}</span> fail <span class="readout dim">{t.deferred}</span> deferred</span>
           <span class="more">Read the certificate</span>
+          {SHOW_CERT_STAMP && <span class="cert-stamp">Build <span class="readout">{stamp.version}</span>, generated <span class="readout">{stamp.generated}</span> UTC</span>}
         </a>
 
-        <BuyKey id="buy" href="#buy" refundHref="/refunds/" />
+        <BuyKey id="buy" href="#buy" refundHref="/refunds/" note="30 days to use it in your own sessions. If it isn't for you, full refund." />
       </div>
 
       <VektHero class="hero-fig" fig="01" />
@@ -73,20 +116,54 @@ const t = certificateTally();
   <Section idx="02" title="What it measures" headingId="h-measure">
     <p class="lede">Level and dynamics on one face, laid out as a meter bridge.</p>
 
+    <div class="measure-grid">
+      <figure class="face-key">
+        <div class="face-key-face">
+          <img src="/img/vekt-deep-ocean.jpg" data-vekt-face width="938" height="1646" loading="lazy" decoding="async" alt="Vekt's real interface in its midnight leather finish, with letters a to g marking the readings in the table: a the L PEAK readout, b the left level ladder, c the dynamic range meter, d the left RMS readout, e the right true peak readout, f the PLR and PSR readouts, g the stereo correlation strip.">
+          {callouts.map((c) => (
+            <span class="callout" aria-hidden="true" style={`left:${(c.x / 938 * 100).toFixed(2)}%;top:${(c.y / 1646 * 100).toFixed(2)}%`}>{c.k}</span>
+          ))}
+        </div>
+      </figure>
 
-    <table class="cat measure-table">
-      <caption class="label">The face, reading by reading</caption>
-      <thead><tr><th scope="col" class="k">#</th><th scope="col">Reading</th><th scope="col">What it does</th></tr></thead>
-      <tbody>
-        <tr><td class="k">a</td><th scope="row">Sample peak <span class="sub">L / R</span></th><td>Latched maximum per channel, with a per-channel CLIP latch. The clip threshold is configurable; the latch holds or clears itself.</td></tr>
-        <tr><td class="k">b</td><th scope="row">Level ladders <span class="sub">L / R</span></th><td>Peak-follower ballistics in three speeds, <span class="u">Fast</span>, <span class="u">Standard</span> and <span class="u">Slow</span>, with peak-hold markers.</td></tr>
-        <tr><td class="k">c</td><th scope="row">Dynamic range <span class="sub">DR</span></th><td>The TT / Pleasurize DR14-style crest meter, per channel, with a preferred-DR region you set.</td></tr>
-        <tr><td class="k">d</td><th scope="row">RMS <span class="sub">Per channel</span></th><td>Mathematical RMS (a full-scale sine reads −3.01 dBFS), with a selectable integration window.</td></tr>
-        <tr><td class="k">e</td><th scope="row">True peak <span class="sub">dBTP, per channel</span></th><td>At <span class="u">4x</span> (Standard) or <span class="u">8x</span> (High) oversampling. Never below the BS.1770-4 minimum.</td></tr>
-        <tr><td class="k">f</td><th scope="row">PLR and PSR</th><td>Peak-to-loudness ratio and peak-to-short-term-loudness ratio.</td></tr>
-        <tr><td class="k">g</td><th scope="row">Stereo correlation</th><td>With an optional marker for the session minimum.</td></tr>
-      </tbody>
-    </table>
+      <table class="cat measure-table measure-keyed">
+        <caption class="label">The face, reading by reading</caption>
+        <thead><tr><th scope="col" class="k">#</th><th scope="col">Reading</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><td class="k">a</td><th scope="row">Sample peak <span class="sub">L / R</span></th><td>Latched maximum per channel, with a per-channel CLIP latch. The clip threshold is configurable; the latch holds or clears itself.<span class="read-more"><a href={links.peak.m} aria-label="Sample peak in the manual">Manual</a><a href={links.peak.p} aria-label="Sample peak in the primer">Primer</a></span></td></tr>
+          <tr><td class="k">b</td><th scope="row">Level ladders <span class="sub">L / R</span></th><td>Peak-follower ballistics in three speeds, <span class="u">Fast</span>, <span class="u">Standard</span> and <span class="u">Slow</span>, with peak-hold markers. Measured timings below.<span class="read-more"><a href={links.ladder.m} aria-label="Level ladders in the manual">Manual</a><a href={links.ladder.p} aria-label="Level ladders in the primer">Primer</a></span></td></tr>
+          <tr><td class="k">c</td><th scope="row">Dynamic range <span class="sub">DR</span></th><td>The TT / Pleasurize DR14-style crest meter, per channel, with a preferred-DR region you set.<span class="read-more"><a href={links.dr.m} aria-label="Dynamic range in the manual">Manual</a><a href={links.dr.p} aria-label="Dynamic range in the primer">Primer</a></span></td></tr>
+          <tr><td class="k">d</td><th scope="row">RMS <span class="sub">Per channel</span></th><td>Mathematical RMS (a full-scale sine reads −3.01 dBFS), with a selectable integration window.<span class="read-more"><a href={links.rms.m} aria-label="RMS in the manual">Manual</a><a href={links.rms.p} aria-label="RMS in the primer">Primer</a></span></td></tr>
+          <tr><td class="k">e</td><th scope="row">True peak <span class="sub">dBTP, per channel</span></th><td>At <span class="u">4x</span> (Standard) or <span class="u">8x</span> (High) oversampling. Never below the BS.1770-4 minimum.<span class="read-more"><a href={links.tp.m} aria-label="True peak in the manual">Manual</a><a href={links.tp.p} aria-label="True peak in the primer">Primer</a></span></td></tr>
+          <tr><td class="k">f</td><th scope="row">PLR and PSR</th><td>Peak-to-loudness ratio and peak-to-short-term-loudness ratio.<span class="read-more"><a href={links.plr.m} aria-label="PLR and PSR in the manual">Manual</a><a href={links.plr.p} aria-label="PLR and PSR in the primer">Primer</a></span></td></tr>
+          <tr><td class="k">g</td><th scope="row">Stereo correlation</th><td>With an optional marker for the session minimum.<span class="read-more"><a href={links.corr.m} aria-label="Stereo correlation in the manual">Manual</a><a href={links.corr.p} aria-label="Stereo correlation in the primer">Primer</a></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tables ballistics">
+      <table class="cat measure-table">
+        <caption class="label">Level ladders, measured</caption>
+        <thead><tr><th scope="col">Ballistics</th><th scope="col">Fall</th><th scope="col">0 to −60 dBFS</th><th scope="col">Peak marker fall</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Fast<span class="sub">Default</span></th><td class="r" data-l="Fall">86.4 dB/s</td><td class="r" data-l="0 to −60 dBFS">about 0.7 s</td><td class="r" data-l="Peak marker fall">27 dB/s</td></tr>
+          <tr><th scope="row">Standard</th><td class="r" data-l="Fall">48 dB/s</td><td class="r" data-l="0 to −60 dBFS">about 1.3 s</td><td class="r" data-l="Peak marker fall">15 dB/s</td></tr>
+          <tr><th scope="row">Slow</th><td class="r" data-l="Fall">24 dB/s</td><td class="r" data-l="0 to −60 dBFS">about 2.5 s</td><td class="r" data-l="Peak marker fall">7.5 dB/s</td></tr>
+        </tbody>
+      </table>
+
+      <table class="cat measure-table">
+        <caption class="label">Peak hold, measured</caption>
+        <thead><tr><th scope="col">Peak hold</th><th scope="col">Marker holds</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Short<span class="sub">Default</span></th><td class="r" data-l="Marker holds">about 0.5 s</td></tr>
+          <tr><th scope="row">Standard</th><td class="r" data-l="Marker holds">about 1.2 s</td></tr>
+          <tr><th scope="row">Long</th><td class="r" data-l="Marker holds">about 3 s</td></tr>
+          <tr><th scope="row">Infinite</th><td class="r" data-l="Marker holds">Until reset</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ballistics-note">The ladder rises instantly. After its hold, the peak marker falls at the rate set by Ballistics. Every timing here is generated from the plugin's own metering code.</p>
   </Section>
 
   <Section idx="03" title="The gain stage" headingId="h-trim">
@@ -144,7 +221,8 @@ const t = certificateTally();
   </Section>
 
   <Section idx="05" title="Industrial design" headingId="h-design" id="design">
-    <p class="lede style-lede">An instrument you watch all session. <span class="dim">So its face is designed and finished like hardware.</span></p>
+    <p class="lede">Display only, by design. <span class="dim">No appearance setting can move a measurement.</span></p>
+    <p class="body design-body style-lede">Level colours keep their meaning at the same dB stops in every theme and palette, Colorblind-safe included. A meter stays in view for every hour of a session, so its face is part of the instrument, not a cover over it. Vekt's face is designed the way a hardware front panel is: real materials, one consistent light, and readings that stay legible in every finish.</p>
 
     <FinishSwitcher />
 
@@ -155,11 +233,11 @@ const t = certificateTally();
       </div>
       <div>
         <span class="label">Live</span>
-        <p>The meters and readouts are drawn live under the same material lighting, so they move with the signal.</p>
+        <p>The meters and readouts are drawn live under the same material lighting, so they move with the signal and sit in the same light as the finish.</p>
       </div>
       <div>
-        <span class="label">Display only</span>
-        <p>No appearance setting can move a measurement. Level colours keep the same meaning at the same dB stops in every theme and palette.</p>
+        <span class="label">Palettes</span>
+        <p>Classic, Warm, Cool and Colorblind-safe. Only the hues change: every palette keeps the same level meaning at the same dB stops, and a clip always reads as a clip.</p>
       </div>
     </div>
   </Section>
@@ -171,36 +249,18 @@ const t = certificateTally();
     <div class="notes opt-groups">
       <div>
         <span class="label">Meters</span>
-        <ul class="opt-list">
-          <li>Peak display material<span class="sub">Five tinted mineral glasses</span></li>
-          <li>Clip lamp<span class="sub">Four lamp types</span></li>
-          <li>Peak marker<span class="sub">Line, Wedge, Diamond</span></li>
-          <li>Meter emitter<span class="sub">Precision LED or Phosphor afterglow</span></li>
-          <li>Meter palette<span class="sub">Classic, Warm, Cool, Colorblind-safe</span></li>
-          <li>Meter bezel<span class="sub">Three metals</span></li>
-          <li>Scale ticks<span class="sub">Minimal or Calibrated</span></li>
-          <li>Segment density<span class="sub">Standard, Fine, Coarse</span></li>
-          <li>Segment fill<span class="sub">Stepped or Smooth</span></li>
-        </ul>
+        <p class="opt-sum">Peak display material (five tinted mineral glasses), clip lamp (four), peak marker, meter emitter (Precision LED or Phosphor afterglow), meter palette (Classic, Warm, Cool, Colorblind-safe), bezel, scale ticks, segment density and segment fill.</p>
       </div>
       <div>
         <span class="label">Trim fader</span>
-        <ul class="opt-list">
-          <li>Fader handle<span class="sub">Monolith or Classic</span></li>
-          <li>Fader material<span class="sub">Up to five</span></li>
-          <li>Fader bay shade<span class="sub">Four shades</span></li>
-          <li>Group elevation<span class="sub">Off, Low, Med, High</span></li>
-        </ul>
+        <p class="opt-sum">Fader handle (Monolith or Classic), fader material (up to five), fader bay shade and group elevation.</p>
       </div>
       <div>
         <span class="label">Chassis</span>
-        <ul class="opt-list">
-          <li>Chassis finish<span class="sub">Eight finishes</span></li>
-          <li>Enclosure shade<span class="sub">Four shades</span></li>
-          <li>Button tone<span class="sub">Matte Black, Machined Graphite, Brass</span></li>
-        </ul>
+        <p class="opt-sum">Chassis finish (eight), enclosure shade, and button tone (Matte Black, Machined Graphite or Brass).</p>
       </div>
     </div>
+    <p class="acc-more"><a class="more" href={appearanceHref}>Every appearance option, in the manual</a></p>
   </Section>
 
   <Section idx="07" title="How buying works" headingId="h-buy">
@@ -211,7 +271,7 @@ const t = certificateTally();
         <dl class="terms">
           <div><dt class="label">Licence</dt><dd><h3>Perpetual</h3><p>One purchase, yours to keep.</p></dd></div>
           <div><dt class="label">Activation</dt><dd><h3>Offline, by key file</h3><p>Vekt activates with a licence key file. No account, and no internet connection needed in the plugin.</p></dd></div>
-          <div id="refunds"><dt class="label">Guarantee</dt><dd><h3>30 days, money back.</h3><p>Every purchase is covered by a 30-day money-back guarantee. There is no time-limited demo.</p><p><a href="/refunds/">Refund policy</a></p></dd></div>
+          <div id="refunds"><dt class="label">Guarantee</dt><dd><h3>30 days, money back.</h3><p>Use Vekt in your own sessions for 30 days. If it isn't for you, email us within those 30 days for a full refund.</p><p><a href="/refunds/">Refund policy</a></p></dd></div>
           <div><dt class="label">Checkout</dt><dd><h3>Third-party store</h3><p>Checkout is handled by a third-party store.</p></dd></div>
         </dl>
 
@@ -239,3 +299,48 @@ const t = certificateTally();
   </section>
 
 </Base>
+
+<style>
+  /* hero: the certificate's build and date, on its own line under the tally */
+  .cert-stamp { flex: 1 1 100%; font: 500 var(--t-xs)/1.4 var(--mono); letter-spacing: 0.06em; color: var(--muted); }
+  .cert-stamp .readout { font-size: inherit; color: var(--value); }
+
+  /* 02: the keyed face beside the reading table */
+  .measure-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 9fr); gap: clamp(28px, 4vw, 56px); align-items: start; margin-top: clamp(44px, 5vw, 72px); }
+  .face-key { margin: 0; position: sticky; top: 32px; }
+  .face-key-face { position: relative; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.9), 0 0 0 2px color-mix(in srgb, var(--ice) 6%, transparent), 0 18px 40px -12px rgba(0, 0, 0, 0.85); }
+  .face-key-face img { display: block; width: 100%; height: auto; }
+  /* the callouts sit on the face image (always a dark panel), so they keep one fixed ink in every theme */
+  .callout {
+    position: absolute; transform: translate(-50%, -50%);
+    width: 22px; height: 22px; border-radius: 50%;
+    display: grid; place-items: center;
+    font: 600 0.75rem/1 var(--mono); color: #0b1014;
+    background: #eef4f6; box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.75), 0 2px 6px rgba(0, 0, 0, 0.6);
+  }
+  .measure-keyed .k { color: var(--ice); }
+  .read-more { display: flex; gap: 18px; margin-top: 8px; font: 500 var(--t-xs)/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }
+  .read-more a { color: var(--muted); }
+  .read-more a:hover { color: var(--ice); }
+
+  .ballistics { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(32px, 4vw, 56px); }
+  .ballistics .measure-table tbody th { width: auto; }
+  .ballistics-note { margin-top: 20px; color: var(--muted); font-size: var(--t-sm); max-width: 62ch; }
+
+  .design-body { margin-top: 22px; }
+
+  /* 06: one short summary per group instead of an option-by-option list */
+  .opt-groups .opt-sum { font-size: var(--t-sm); line-height: 1.55; }
+
+  @media (max-width: 860px) {
+    .measure-grid { grid-template-columns: minmax(0, 1fr); }
+    .face-key { position: static; max-width: 360px; width: 100%; justify-self: center; }
+    .ballistics { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 640px) {
+    /* the phone restack hides table keys; this table's keys point at the face, so keep them inline */
+    .measure-keyed .k { display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin: 2px 10px 0 0; border-radius: 50%; background: #eef4f6; color: #0b1014; font-weight: 600; float: left; }
+    .ballistics td[data-l] { display: flex; justify-content: space-between; gap: 16px; }
+    .ballistics td[data-l]::before { content: attr(data-l); font: 500 var(--t-xs)/1.6 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  }
+</style>
