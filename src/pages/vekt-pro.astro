@@ -1,0 +1,385 @@
+---
+/* VEKT PRO launch page. Coming soon until PRO_RELEASED (src/lib/pro-launch.ts) is true and a checkout URL is set:
+   that one flag flips the hero, the pricing area and the product bar from "Coming soon" to Buy.
+   Every claim traces to products/vekt/marketing/pro/FACTS.md (shared accuracy claims to ../FACTS.md and the
+   certificate). Content FACTS does not allow yet sits in <Pending open={pro.gates.x}> and is not rendered until its
+   gate is set true; unconfirmed specs are null and their lines are left off. New wording: COPY-DRAFT.md. */
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import VektLogo from '../components/VektLogo.astro';
+import ProBuyKey from '../components/ProBuyKey.astro';
+import Pending from '../components/Pending.astro';
+import Lightbox from '../components/Lightbox.astro';
+import CertificateLadder from '../components/CertificateLadder.astro';
+import MakersPlate from '../components/MakersPlate.astro';
+import { certificateTally } from '../lib/certificate';
+import { readManual, primerOf, splitSubsections } from '../lib/manual';
+import { themes } from '../lib/themes';
+import { proPricing, upgradeAtList, upgradeForLaunchBuyers, vektPricing } from '../lib/pricing-pro';
+import { pro, proNoindex, SHOW_PENDING } from '../lib/pro-launch';
+
+const g = pro.gates;
+const t = certificateTally();
+/* section numbers follow the sections actually rendered (Accuracy only appears once its gate clears) */
+const showAccuracy = g.proCertificate || SHOW_PENDING;
+let n = 0;
+const idx = () => String(++n).padStart(2, '0');
+const certHref = pro.certificateHref ?? '#accuracy';
+/* Real Pro stills. The hero's `{slug}` follows the finish picker: Base.astro's theme sync rewrites data-theme-src /
+   data-theme-srcset with the current theme; the build renders the default theme. */
+const DEFAULT_SLUG = 'deep-ocean';
+const hero = pro.heroImage;
+const at = (tpl: string, slug = DEFAULT_SLUG) => tpl.split('{slug}').join(slug);
+const set = (b: string, ext: string) => `${b}-1x.${ext} 1x, ${b}-2x.${ext} 2x`;
+const views = pro.viewImages;
+const v = (tpl: string, view: string) => tpl.split('{view}').join(view);
+const $ = proPricing.currency;
+
+/* Primer links (the free primer is public and product-neutral), resolved from the Vekt manual's §6 headings at
+   build time, the same way vekt.astro does, so a renamed heading fails the build instead of leaving a dead link.
+   There is no public Vekt Pro manual yet, so there are no per-reading manual links. */
+const manual = readManual();
+const primer = primerOf(manual);
+const pri = (starts: string) => {
+  const sub = splitSubsections(primer.md).subs.find((s) => s.title.toLowerCase().startsWith(starts.toLowerCase()));
+  if (!sub) throw new Error(`vekt-pro.astro: primer has no subheading starting "${starts}"`);
+  return `/learn/level-loudness-dynamics/#${sub.id}`;
+};
+const p = { lufs: pri('LUFS'), tp: pri('True peak'), dyn: pri('Dynamics'), stereo: pri('Stereo and phase') };
+---
+<Base
+  title="Vekt Pro, a loudness, dynamics and stereo analysis meter. Alkaloid Audio"
+  description="Vekt Pro is a loudness, dynamics and stereo analysis meter for mixing, mastering and delivery: LUFS against your delivery target, true peak, PLR, PSR and dynamic range, a loudness history, a goniometer and a spectrum analyser. A Vekt Pro licence includes Vekt."
+  current="vekt-pro"
+  noindex={proNoindex()}
+  ogImage={pro.ogImage}
+  ogImageAlt="The Vekt Pro plugin window with the analysis pane open on the loudness view."
+  footerPlate={false}
+>
+
+  <section class:list={["hero", { "hero-solo": !hero }]} aria-labelledby="pro-title">
+    <div class="wrap grid">
+      <div class="hero-text">
+        <h1 id="pro-title" class="pro-mark" aria-label="Vekt Pro"><VektLogo /><span class="pro-word" aria-hidden="true">Pro</span></h1>
+        <p class="lede hero-lede">The meter you deliver with.</p>
+        <p class="body">Vekt Pro is a loudness, dynamics and stereo analysis meter for mixing, mastering and delivery. Integrated, short-term and momentary loudness, loudness range, true peak per channel, PLR, PSR and dynamic range, all read against the delivery target you choose. A loudness history with an event timeline, a goniometer and a spectrum analyser fold out beside the meter, and TRIM is a real gain stage. A Vekt Pro licence includes Vekt.</p>
+
+        <Pending gate="Pro-stamped certificate from the Pro build (FACTS: Accuracy)" open={g.proCertificate}>
+          <a class="cert-line" href={certHref}>
+            <span class="label">Accuracy certificate</span>
+            <span class="cert-count"><span class="readout lit">{t.pass}</span> pass <span class="readout">{t.fail}</span> fail <span class="readout dim">{t.deferred}</span> deferred</span>
+            <span class="more">Read the certificate</span>
+          </a>
+        </Pending>
+
+        <div class="hero-buy">
+          <ProBuyKey id="buy" refundHref="/refunds/" note="30 days to use it in your own sessions. If it isn't for you, full refund." />
+          <p class="includes"><span class="label">Includes Vekt</span> One licence unlocks both meters. <a href="#upgrade">Bought Vekt first? Upgrade for the difference.</a></p>
+        </div>
+      </div>
+
+      {hero && (
+        <figure class="hero-fig pro-hero-fig">
+          <picture>
+            <source type="image/avif" srcset={set(at(hero.base), 'avif')} data-theme-srcset={set(hero.base, 'avif')}>
+            <img src={`${at(hero.base)}-2x.webp`} srcset={set(at(hero.base), 'webp')} data-theme-src={`${hero.base}-2x.webp`} data-theme-srcset={set(hero.base, 'webp')}
+                 width={hero.width} height={hero.height} alt={hero.alt} fetchpriority="high" decoding="async">
+          </picture>
+        </figure>
+      )}
+    </div>
+  </section>
+
+  <Section idx={idx()} title="What it measures" headingId="h-measure" id="measures">
+    <p class="lede">Loudness, dynamics and stereo. <span class="dim">Read against your delivery target.</span></p>
+
+    <div class="tables measure-pair">
+      <table class="cat measure-table">
+        <caption class="label">Loudness against your target</caption>
+        <thead><tr><th scope="col">Reading</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Integrated loudness <span class="sub">LUFS or LU</span></th><td>The programme's loudness since the last reset, shown large. Read it in LUFS, or in LU from your target.<span class="read-more"><a href={p.lufs} aria-label="LUFS in the primer">Primer</a></span></td></tr>
+          <tr><th scope="row">Momentary and short-term <span class="sub">400 ms / 3 s, LUFS</span></th><td>Loudness now, and over the last few seconds.<span class="read-more"><a href={p.lufs} aria-label="Momentary and short-term loudness in the primer">Primer</a></span></td></tr>
+          <tr><th scope="row">Loudness range <span class="sub">LRA, LU</span></th><td>How much the programme's loudness varies across the measurement.</td></tr>
+          <tr><th scope="row">Delivery targets</th><td>Target presets for common delivery specs, each with a loudness and a true-peak ceiling, or no target at all. It starts on <span class="u">Generic Streaming</span>: <span class="u">−14 LUFS</span>, ceiling <span class="u">−1.0 dBTP</span>.</td></tr>
+          <tr><th scope="row">Dynamics Fit</th><td>Whether your peaks and your loudness sit in the window the target leaves you, between its ceiling and its loudness: <span class="u">Aligned</span>, <span class="u">Dense</span> or <span class="u">Open</span>, with the value in LU.</td></tr>
+        </tbody>
+      </table>
+
+      <table class="cat measure-table">
+        <caption class="label">Peaks and dynamics</caption>
+        <thead><tr><th scope="col">Reading</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">True peak <span class="sub">dBTP, overall and per channel</span></th><td>The L and R peak windows read true peak, not sample peak, and each ladder carries a true-peak line.<span class="read-more"><a href={p.tp} aria-label="True peak in the primer">Primer</a></span></td></tr>
+          <tr><th scope="row">PLR and PSR</th><td>Peak-to-loudness ratio and peak-to-short-term-loudness ratio.<span class="read-more"><a href={p.dyn} aria-label="PLR and PSR in the primer">Primer</a></span></td></tr>
+          <tr><th scope="row">Dynamic range <span class="sub">DR, per channel</span></th><td>The TT / Pleasurize DR meter, with a preferred-DR zone you set.<span class="read-more"><a href={p.dyn} aria-label="Dynamic range in the primer">Primer</a></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="label pane-head">The analysis pane</h3>
+    <p class="body pane-body">Three views fold out beside the meter. Fold the pane away when you only want the strip.</p>
+    <div class="notes views">
+      <div>
+        {views && <Lightbox class="view-fig" label="Open the full Vekt Pro window, loudness view" thumbBase={v(views.pane, "loudness")} thumbWidth={views.paneWidth} thumbHeight={views.paneHeight} thumbAlt="Vekt Pro's loudness view: momentary and short-term loudness over the last two minutes against the -14 LUFS target line, with the session timeline and its fit ribbon below." fullBase={v(views.full, "loudness")} fullWidth={views.fullWidth} fullHeight={views.fullHeight} fullAlt="The full Vekt Pro window on the loudness view: the meter strip with Dynamics Fit, integrated loudness, the target, TRIM, the level ladders and readouts, beside the loudness history graph against the -14 LUFS target line." />}
+        <span class="label">Loudness</span>
+        <h3>History and timeline</h3>
+        <p>Momentary and short-term loudness over the last one, two or three minutes, against your target line. Below it, a timeline marks clips, and a fit ribbon shades each moment by how it sat against the target. Hover any moment to inspect it, click to pin it, or open the event list.</p>
+      </div>
+      <div>
+        {views && <Lightbox class="view-fig" label="Open the full Vekt Pro window, stereo view" thumbBase={v(views.pane, "stereo")} thumbWidth={views.paneWidth} thumbHeight={views.paneHeight} thumbAlt="Vekt Pro's stereo view: the goniometer, and the correlation meter reading +0.72." fullBase={v(views.full, "stereo")} fullWidth={views.fullWidth} fullHeight={views.fullHeight} fullAlt="The full Vekt Pro window on the stereo view: the meter strip with the mid / side centre meter, beside the goniometer and the correlation meter reading +0.72." />}
+        <span class="label">Stereo</span>
+        <h3>Goniometer and correlation</h3>
+        <p>A goniometer and a correlation meter from −1 to +1, with a mid / side level pair and a side-% width readout.<span class="read-more"><a href={p.stereo} aria-label="Stereo and phase in the primer">Primer</a></span></p>
+      </div>
+      <div>
+        {views && <Lightbox class="view-fig" label="Open the full Vekt Pro window, spectrum view" thumbBase={v(views.pane, "spectrum")} thumbWidth={views.paneWidth} thumbHeight={views.paneHeight} thumbAlt="Vekt Pro's spectrum view: the real-time analyser from 20 Hz to 20 kHz with its hold trace and centroid marker, and the smoothing, slope and averaging settings." fullBase={v(views.full, "spectrum")} fullWidth={views.fullWidth} fullHeight={views.fullHeight} fullAlt="The full Vekt Pro window on the spectrum view: the meter strip with the spectral tilt and low / mid / high centre meter, beside the real-time analyser from 20 Hz to 20 kHz." />}
+        <span class="label">Spectrum</span>
+        <h3>Real-time analyser</h3>
+        <p>20 Hz to 20 kHz, with smoothing, slope and averaging options, a hold trace, a spectral-centroid marker and a hover frequency and level readout. A spectral tilt readout in dB per octave, and low, mid and high balance bars.</p>
+      </div>
+    </div>
+    <p class="body centre-note"><strong>A centre meter that follows the view.</strong> The meter between the L and R ladders shows dynamic range, mid / side or tonal balance, to match the view you have open.</p>
+  </Section>
+
+  {showAccuracy && (
+  <Section idx={idx()} title="Accuracy" headingId="h-acc" id="accuracy">
+    <p class="lede">Measured to the standard. <span class="dim">The certificate is public.</span></p>
+    <Pending gate="Pro-stamped certificate generated from the Pro build, and the Pro display path verified (FACTS: Accuracy, Still needs certifying)" open={g.proCertificate}>
+      <p class="body">Vekt Pro's loudness, true-peak and dynamic-range readings come from the same measurement engine as Vekt, verified against the published standard test vectors by an automated test on every build.</p>
+      <CertificateLadder scale>Deferred means not measured, and is never counted as a pass. One deferred row is out of scope for a stereo product; four are EBU authentic-programme files whose licence forbids commercial use.</CertificateLadder>
+      <div class="tables">
+        <table class="cat">
+          <caption class="label">Standards verified</caption>
+          <thead><tr><th scope="col">Standard</th><th scope="col">Covers</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" class="u">ITU-R BS.1770-4</th><td>K-weighting, loudness</td></tr>
+            <tr><th scope="row" class="u">EBU R128 / Tech 3341</th><td>Momentary, short-term and integrated loudness</td></tr>
+            <tr><th scope="row" class="u">EBU Tech 3342</th><td>Loudness range</td></tr>
+            <tr><th scope="row" class="u">BS.1770-4 Annex 2 / BS.2217</th><td>True peak</td></tr>
+            <tr><th scope="row" class="u">TT / Pleasurize DR</th><td>Dynamic range</td></tr>
+          </tbody>
+        </table>
+        <table class="cat">
+          <caption class="label">Selected receipts</caption>
+          <thead><tr><th scope="col">Test</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">EBU Tech 3341, case 1<span class="sub"><span class="num">−23 dBFS</span>, <span class="num">1 kHz</span> stereo sine</span></th><td class="r">Reads −23.0 LUFS (measured −22.99, tolerance ±0.1 LU)</td></tr>
+            <tr><th scope="row">True-peak frequency x phase sweep</th><td class="r">384 points, all inside the +0.2 / −0.4 dBTP EBU tolerance</td></tr>
+            <tr><th scope="row">Cross-check: libebur128<span class="sub">The reference open-source implementation, on program-like material</span></th><td class="r">Integrated loudness and loudness range agree to 0.000 LU; true peak within 0.11 dB</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="body scope-note">The spectrum, the goniometer, correlation, mid / side and Dynamics Fit are analysis views computed from your audio, not certified measurements, and the certificate does not count them.</p>
+      <p class="acc-more"><a class="more" href={certHref}>Read the Vekt Pro certificate</a></p>
+    </Pending>
+  </Section>
+  )}
+
+  <Section idx={idx()} title="The gain stage" headingId="h-trim">
+    <div class="trim trim-solo">
+      <div>
+        <p class="trim-range" aria-label="TRIM range: −60 to +12 dB"><span>−60</span><span class="to">to</span><span>+12</span><span class="db">dB</span></p>
+        <div class="trim-scale" aria-hidden="true">
+          <span class="unity"></span>
+          <span class="t a">−60</span><span class="t z">0</span><span class="t b">+12</span>
+        </div>
+        <p class="lede">TRIM is real gain. Bring the master to the target where you read it.</p>
+        <dl class="spec-rows">
+          <div><dt class="label">Range</dt><dd><span class="readout">−60</span> to <span class="readout">+12</span> dB</dd></div>
+          <Pending gate="TRIM automatable and saved with the project (FACTS: Do NOT claim, plugin shell)" open={g.trimAutomation}>
+            <div><dt class="label">Automation</dt><dd>Automatable from the host, and saved with the project.</dd></div>
+          </Pending>
+        </dl>
+      </div>
+    </div>
+  </Section>
+
+  <Section idx={idx()} title="Built for the session" headingId="h-session" id="session">
+    <p class="lede">Start a pass, read it back. <span class="dim">Controls follow the way you master and deliver.</span></p>
+
+    <div class="tables session-tables">
+      <table class="cat measure-table">
+        <caption class="label">Over a pass</caption>
+        <thead><tr><th scope="col">Control</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">RESET</th><td>Starts a fresh measurement. Integrated loudness, loudness range, PLR, dynamic range, the peaks, the history and the timeline all build from the last reset.</td></tr>
+          <tr><th scope="row">RUN</th><td>Pauses the display, so you can read a moment that has passed.</td></tr>
+          <tr><th scope="row">History window</th><td>The last <span class="u">1</span>, <span class="u">2</span> or <span class="u">3</span> minutes on the loudness graph and timeline.</td></tr>
+          <tr><th scope="row">Pin a moment</th><td>Hover the timeline to inspect any moment; click to pin it.</td></tr>
+          <tr><th scope="row">Fold the pane</th><td>Keep only the strip when you don't need the analysis views.</td></tr>
+        </tbody>
+      </table>
+
+      <table class="cat measure-table">
+        <caption class="label">Set it for the delivery</caption>
+        <thead><tr><th scope="col">Setting</th><th scope="col">Options</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Target</th><td>Presets for common delivery specs, each with a loudness and a true-peak ceiling, or <span class="u">None</span>.</td></tr>
+          <tr><th scope="row">Units</th><td><span class="u">LUFS</span> (absolute) or <span class="u">LU</span> (from your target).</td></tr>
+          <tr><th scope="row">Spectrum</th><td>Smoothing, display slope and averaging, with a hold trace.</td></tr>
+          <tr><th scope="row">Preferred DR zone</th><td>Set on the dynamic range meter.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <Pending gate="Not in Pro FACTS yet: latency, channel layouts, which settings are remembered, window behaviour, closed-window recording (manual §13 TO CONFIRM)" open={g.sessionBehaviour}>
+      <table class="cat measure-table">
+        <caption class="label">In your DAW</caption>
+        <tbody>
+          <tr><th scope="row">Latency</th><td>Zero, no plugin delay compensation needed.</td></tr>
+          <tr><th scope="row">Channels</th><td>Mono or stereo.</td></tr>
+          <tr><th scope="row">With the window closed</th><td>The loudness history and the timeline keep recording.</td></tr>
+          <tr><th scope="row">Settings</th><td>Remembered between sessions.</td></tr>
+        </tbody>
+      </table>
+    </Pending>
+  </Section>
+
+  <Section idx={idx()} title="Design" headingId="h-design" id="design">
+    <p class="lede">You read it all session. <span class="dim">Set it up the way you like to look at it.</span></p>
+    <p class="body design-body">Vekt Pro wears the six Vekt themes. Choose the character of the clip lamp and the peak-marker glyph, and set your preferred dynamic-range zone right on the meter. The TRIM fader and the VEKT wordmark are rendered in 3D from physically based materials, so the face holds up in screenshots, tutorials and streams.</p>
+    <Pending gate="'Display only' for Pro's appearance options (in Vekt FACTS, not yet in Pro FACTS)" open={g.displayOnly} inline>
+      <p class="body design-body"><strong>Display only.</strong> No appearance setting can move a measurement.</p>
+    </Pending>
+
+    <div class="notes opt-groups">
+      <div>
+        <span class="label">Themes</span>
+        <ul class="chips">{themes.map((th) => <li>{th.name}</li>)}</ul>
+      </div>
+      <div>
+        <span class="label">Clip lamp</span>
+        <ul class="chips"><li>Ruby</li><li>Incandescent</li><li>Signal Red</li><li>White Hot</li></ul>
+      </div>
+      <div>
+        <span class="label">Peak marker</span>
+        <ul class="chips"><li>Line</li><li>Wedge</li><li>Diamond</li></ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section idx={idx()} title="From Vekt to Vekt Pro" headingId="h-upgrade" id="upgrade">
+    <p class="lede">Bought Vekt first? <span class="dim">Pay the difference.</span></p>
+    <div class="upgrade-grid">
+      <dl class="spec-rows upgrade-rows">
+        <div><dt class="label">From Vekt</dt><dd><span class="readout">{$}{upgradeAtList()}</span> ({$}{proPricing.list} less {$}{vektPricing.list})</dd></div>
+        <div><dt class="label">Bought Vekt at launch price</dt><dd><span class="readout">{$}{upgradeForLaunchBuyers()}</span> ({$}{proPricing.launch} less {$}{vektPricing.launch})</dd></div>
+        <div><dt class="label">How</dt><dd>Vekt buyers receive an upgrade code for the difference.{pro.upgradeHref && <> <a href={pro.upgradeHref}>Redeem an upgrade code</a></>}</dd></div>
+        <div><dt class="label">Your Vekt</dt><dd>Keep using it. A Vekt Pro licence unlocks both meters: Vekt on your buses, Vekt Pro on your master.</dd></div>
+      </dl>
+    </div>
+
+    <table class="cat compare">
+      <caption class="label">Vekt and Vekt Pro, side by side</caption>
+      <thead><tr><th scope="col"></th><th scope="col">Vekt</th><th scope="col">Vekt Pro</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">L / R peak windows</th><td data-l="Vekt">Sample peak (dBFS)</td><td data-l="Vekt Pro">True peak (dBTP)</td></tr>
+        <tr><th scope="row">RMS</th><td data-l="Vekt">Yes</td><td data-l="Vekt Pro">No</td></tr>
+        <tr><th scope="row">True peak, PLR, PSR, dynamic range</th><td data-l="Vekt">Yes</td><td data-l="Vekt Pro">Yes</td></tr>
+        <tr><th scope="row">Momentary, short-term and integrated LUFS, loudness range</th><td data-l="Vekt">No</td><td data-l="Vekt Pro">Yes</td></tr>
+        <tr><th scope="row">Delivery targets, Dynamics Fit, LU readout</th><td data-l="Vekt">No</td><td data-l="Vekt Pro">Yes</td></tr>
+        <tr><th scope="row">Loudness history and event timeline</th><td data-l="Vekt">No</td><td data-l="Vekt Pro">Yes</td></tr>
+        <tr><th scope="row">Stereo correlation</th><td data-l="Vekt">Always on the face</td><td data-l="Vekt Pro">On the Stereo view, with a goniometer</td></tr>
+        <tr><th scope="row">Mid / side, spectrum analyser, spectral tilt</th><td data-l="Vekt">No</td><td data-l="Vekt Pro">Yes</td></tr>
+        <tr><th scope="row">TRIM gain stage, six themes</th><td data-l="Vekt">Yes</td><td data-l="Vekt Pro">Yes</td></tr>
+        <tr><th scope="row">Behaviour settings</th><td data-l="Vekt">Ballistics, peak hold, clip threshold, RMS window, true-peak quality, meter tap</td><td data-l="Vekt Pro">Fixed</td></tr>
+        <tr><th scope="row">Appearance</th><td data-l="Vekt">The complete appearance menu</td><td data-l="Vekt Pro">Themes, clip lamp, peak marker</td></tr>
+        <tr><th scope="row">Price</th><td data-l="Vekt">{$}{vektPricing.list} ({$}{vektPricing.launch} launch)</td><td data-l="Vekt Pro">{$}{proPricing.list} ({$}{proPricing.launch} launch), includes Vekt</td></tr>
+      </tbody>
+    </table>
+  </Section>
+
+  <Section idx={idx()} title="How buying works" headingId="h-buy">
+    <p class="lede">One purchase, both meters. <span class="dim">Offline activation by key file. No account.</span></p>
+
+    <div class="plate" style="margin-top:clamp(44px,5vw,72px)">
+      <div class="plate-grid">
+        <dl class="terms">
+          <div><dt class="label">Licence</dt><dd><h3>Perpetual, includes Vekt</h3><p>One purchase, yours to keep. A Vekt Pro licence unlocks both Vekt and Vekt Pro.</p></dd></div>
+          <div><dt class="label">Activation</dt><dd><h3>Offline, by key file</h3><p>Vekt Pro activates with a licence key file. No account.</p></dd></div>
+          <div id="refunds"><dt class="label">Guarantee</dt><dd><h3>30 days, money back.</h3><p>Use Vekt Pro in your own sessions for 30 days. If it isn't for you, email us within those 30 days for a full refund.</p><p><a href="/refunds/">Refund policy</a></p></dd></div>
+          <div><dt class="label">Checkout</dt><dd><h3>Third-party store</h3><p>Checkout is handled by a third-party store.</p></dd></div>
+        </dl>
+
+        <ProBuyKey wrapper="purchase" id="buy-pro" priceLabel="Vekt Pro, perpetual licence" refundHref="/refunds/" />
+      </div>
+    </div>
+  </Section>
+
+  <Section idx={idx()} title="Specifications" headingId="h-formats" id="specs">
+    {pro.formats && <ul class="formats">{pro.formats.map((f) => <li>{f}</li>)}</ul>}
+    {pro.compat && <p class="compat">{pro.compat}</p>}
+    <dl class="spec-rows">
+      <div><dt class="label">Loudness</dt><dd>Momentary (400 ms), short-term (3 s) and integrated, in LUFS or LU; loudness range in LU</dd></div>
+      <div><dt class="label">Peaks</dt><dd>True peak in dBTP, overall and per channel</dd></div>
+      <div><dt class="label">Dynamics</dt><dd>PLR, PSR, DR (TT / Pleasurize) per channel</dd></div>
+      <div><dt class="label">Stereo</dt><dd>Goniometer, correlation (−1 to +1), mid / side levels, width</dd></div>
+      <div><dt class="label">Spectrum</dt><dd>20 Hz to 20 kHz, with spectral tilt and low / mid / high balance</dd></div>
+      <div><dt class="label">History</dt><dd>The last 1, 2 or 3 minutes</dd></div>
+      <div><dt class="label">TRIM</dt><dd><span class="readout">−60</span> to <span class="readout">+12</span> dB</dd></div>
+    </dl>
+    <p class="doc-links">{pro.manualHref && <a class="more" href={pro.manualHref}>Read the manual</a>}<a class="more" href="/learn/level-loudness-dynamics/">Free primer: level, loudness and dynamics</a></p>
+  </Section>
+
+  <section class="sign-off" aria-label="Maker">
+    <div class="wrap">
+      <MakersPlate size="closing" />
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  /* hero: the VEKT logotype with PRO set beside it in the mono label voice, sized to the logotype's cap height */
+  .pro-mark { display: flex; align-items: flex-end; gap: clamp(10px, 1.4vw, 18px); }
+  .pro-mark :global(.vekt-logo) { width: 64%; height: auto; flex: 0 1 auto; }
+  .pro-word { font: 500 clamp(1.25rem, 0.8rem + 2.2vw, 2.6rem)/0.8 var(--mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--ice); padding-bottom: 0.08em; }
+  .hero-buy { display: grid; gap: 18px; }
+  .hero-text .hero-buy :global(.buy) { margin-bottom: 0; }
+  .includes { font-size: var(--t-sm); color: var(--value); max-width: 46ch; }
+  .includes .label { margin-right: 8px; color: var(--ice); }
+  .hero-text :global(.pending) { margin: 0 0 clamp(28px, 3vw, 40px); }
+  .hero-solo .hero-text { grid-column: 1 / span 8; }
+  .pro-hero-fig { margin: 0; grid-column: 7 / span 6; padding-top: clamp(0px, 2vw, 32px); }
+  .hero:not(.hero-solo) .hero-text { grid-column: 1 / span 6; padding-right: clamp(0px, 2vw, 32px); }
+  .pro-hero-fig img { display: block; width: 100%; max-width: 680px; height: auto; margin-left: auto; border-radius: 6px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.9), 0 0 0 2px color-mix(in srgb, var(--ice) 6%, transparent), 0 18px 40px -12px rgba(0, 0, 0, 0.85); }
+  .views :global(.view-fig) { margin-bottom: 18px; grid-column: 1 / -1; }
+
+  /* 01 */
+  .measure-pair { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(32px, 4vw, 56px); }
+  .read-more { display: flex; gap: 18px; margin-top: 8px; font: 500 var(--t-xs)/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }
+  .read-more a { color: var(--muted); }
+  .read-more a:hover { color: var(--ice); }
+  .pane-head { margin-top: clamp(56px, 6vw, 96px); }
+  .pane-body { margin-top: 10px; }
+  .views { margin-top: 28px; }
+  .views h3 { font-size: var(--t-lg); margin-bottom: 10px; }
+  .views p { font-size: var(--t-sm); line-height: 1.6; }
+  .centre-note { margin-top: 36px; font-size: var(--t-sm); }
+
+  .scope-note { margin-top: 28px; font-size: var(--t-sm); color: var(--muted); }
+  .design-body { margin-top: 22px; }
+
+  /* 06 */
+  .upgrade-grid { margin-top: clamp(36px, 4vw, 56px); }
+  .upgrade-rows > div { grid-template-columns: 18ch minmax(0, 1fr); }
+  .compare { margin-top: clamp(56px, 6vw, 88px); }
+  .compare tbody th { font-size: var(--t-sm); width: 40%; }
+  .compare td:last-child { color: var(--ice); }
+
+  @media (max-width: 860px) {
+    .measure-pair { grid-template-columns: minmax(0, 1fr); }
+    .views { grid-template-columns: minmax(0, 1fr); }
+    .hero-solo .hero-text { grid-column: 1 / -1; }
+    .pro-hero-fig { grid-column: 1 / -1; padding-top: 0; }
+    .hero:not(.hero-solo) .hero-text { grid-column: 1 / -1; padding-right: 0; }
+    .pro-hero-fig img { margin-inline: auto; }
+    .views :global(.view-fig) { max-width: 360px; }
+  }
+  @media (max-width: 640px) {
+    .compare td[data-l] { display: flex; justify-content: space-between; gap: 16px; text-align: right; }
+    .compare td[data-l]::before { content: attr(data-l); flex: none; text-align: left; font: 500 var(--t-xs)/1.6 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .upgrade-rows > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  }
+</style>

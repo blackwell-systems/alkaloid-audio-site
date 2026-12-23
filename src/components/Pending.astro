@@ -1,0 +1,28 @@
+---
+/* Gated content. `open` (the gate in pro-launch.ts has cleared) renders the content plainly. Otherwise the content
+   is omitted, unless the review flag SHOW_PENDING is on, which shows it inside a dashed amber frame labelled with
+   its gate. With SHOW_PENDING false (as it must be when published) a closed gate renders nothing. */
+import { SHOW_PENDING } from '../lib/pro-launch';
+interface Props {
+  gate: string;
+  open: boolean;
+  inline?: boolean;
+}
+const { gate, open, inline = false } = Astro.props;
+---
+{open ? <slot /> : SHOW_PENDING && (inline ? (
+  <span class="pending-inline" title={`Pending: ${gate}`}><slot /><span class="pending-tag">pending</span></span>
+) : (
+  <div class="pending">
+    <p class="pending-gate"><span>Pending</span> {gate}</p>
+    <slot />
+  </div>
+))}
+
+<style>
+  .pending { position: relative; margin-top: clamp(28px, 3vw, 40px); padding: clamp(18px, 2.4vw, 28px); border: 1px dashed color-mix(in srgb, #ffb020 55%, transparent); border-radius: 8px; background: color-mix(in srgb, #ffb020 3%, transparent); }
+  .pending-gate { margin: 0 0 16px; font: 500 var(--t-xs)/1.45 var(--mono); letter-spacing: 0.08em; color: #e8b25a; }
+  .pending-gate span { display: inline-block; margin-right: 8px; padding: 2px 7px; border-radius: 3px; background: #e8b25a; color: #1a1205; letter-spacing: 0.14em; text-transform: uppercase; }
+  .pending-inline { border-bottom: 1px dashed #e8b25a; }
+  .pending-tag { margin-left: 6px; font: 500 0.625rem/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: #e8b25a; vertical-align: super; }
+</style>

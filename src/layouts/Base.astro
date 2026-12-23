@@ -8,6 +8,7 @@ import Emblem from '../components/Emblem.astro';
 import Signature from '../components/Signature.astro';
 import MakersPlate from '../components/MakersPlate.astro';
 import { themes, DEFAULT_THEME, STORAGE_KEY } from '../lib/themes';
+import { pro, proLinked, proBuyable } from '../lib/pro-launch';
 // each finish's gem colour (from its token block in global.css), lit on its header-picker swatch
 const GEMS: Record<string, string> = {"deep-ocean": "#55d4f5", "steel-industrial": "#ff6410", "ultraviolet": "#d98cff", "art-deco": "#f2bd52", "cyber-jade-circuit": "#2fe692", "black-white": "#e6e6ea"};
 
@@ -15,11 +16,13 @@ interface Props {
   title: string;
   description: string;
   masthead?: 'emblem' | 'signature';
-  current?: 'home' | 'vekt' | 'accuracy' | 'manual' | 'learn' | 'support';
+  current?: 'home' | 'vekt' | 'accuracy' | 'manual' | 'learn' | 'support' | 'vekt-pro';
   ogImage?: string;
   ogImageAlt?: string;
   /* false on a page that closes with its own large maker's plate, so the footer doesn't repeat it */
   footerPlate?: boolean;
+  /* true keeps this page out of search even after the site-wide pre-launch noindex is removed (an unlinked page) */
+  noindex?: boolean;
 }
 const {
   title,
@@ -29,10 +32,31 @@ const {
   ogImage = '/og-vekt.jpg',
   ogImageAlt = 'The Vekt plugin window in its midnight leather finish.',
   footerPlate = true,
+  noindex = false,
 } = Astro.props;
+/* the site-wide pre-launch noindex (placeholder price, Buy link, legal pages). Set false at launch. */
+const PRELAUNCH_NOINDEX = true;
 /* The masthead is company-level (products, the primer, support). A product's own pages (overview, accuracy,
    manual, buy) get a product bar under it, so a product's sections never sit in the company header. */
 const inVekt = current === 'vekt' || current === 'accuracy' || current === 'manual';
+const inPro = current === 'vekt-pro';
+/* One product bar per product. The last item is Buy, or for Vekt Pro until it is released (src/lib/pro-launch.ts:
+   PRO_RELEASED plus a checkout URL), a plain "Coming soon" label with no link. Pro's Accuracy and Manual items
+   appear once their pages exist (certificateHref / manualHref in pro-launch.ts). */
+const bar = inVekt
+  ? { name: 'Vekt', home: '/vekt/', items: [
+      { t: 'Overview', href: '/vekt/', on: current === 'vekt' },
+      { t: 'Accuracy', href: '/vekt/accuracy/', on: current === 'accuracy' },
+      { t: 'Manual', href: '/vekt/manual/', on: current === 'manual' },
+    ], buy: '/vekt/#buy' as string | null }
+  : inPro
+  ? { name: 'Vekt Pro', home: '/vekt-pro/', items: [
+      { t: 'Overview', href: '/vekt-pro/', on: current === 'vekt-pro' },
+      ...(pro.certificateHref ? [{ t: 'Accuracy', href: pro.certificateHref, on: false }] : []),
+      ...(pro.manualHref ? [{ t: 'Manual', href: pro.manualHref, on: false }] : []),
+      { t: 'Upgrade', href: '/vekt-pro/#upgrade', on: false },
+    ], buy: proBuyable() ? '/vekt-pro/#buy-pro' : null }
+  : null;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImageUrl = new URL(ogImage, Astro.site);
@@ -81,6 +105,12 @@ function sync(glide) {
     if (img.alt) img.alt = img.alt.split(was.finish.toLowerCase()).join(t.finish.toLowerCase());
     setFace(img, t.face, glide && !still());
   });
+  /* any themed image (a product still per finish): data-theme-src / data-theme-srcset hold a {slug} template */
+  document.querySelectorAll('[data-theme-src],[data-theme-srcset]').forEach(function (el) {
+    var s = el.getAttribute('data-theme-src'), ss = el.getAttribute('data-theme-srcset');
+    if (s) { s = s.split('{slug}').join(cur); if (el.getAttribute('src') !== s) el.setAttribute('src', s); }
+    if (ss) { ss = ss.split('{slug}').join(cur); if (el.getAttribute('srcset') !== ss) el.setAttribute('srcset', ss); }
+  });
   if (window.vektHero) window.vektHero.sync(cur, glide && !still());
   document.querySelectorAll('[data-vekt-finish]').forEach(function (el) { el.textContent = t.finish; });
   document.querySelectorAll('[data-vekt-name]').forEach(function (el) { el.textContent = t.name; });
@@ -112,8 +142,8 @@ addEventListener('pageshow', function (e) {
   sync(false);
 });
 </script>
-<!-- PRE-LAUNCH: keep search engines from indexing placeholder content (price, Buy link, legal pages). Remove at launch. -->
-<meta name="robots" content="noindex, nofollow">
+<!-- PRE-LAUNCH: keep search engines from indexing placeholder content (price, Buy link, legal pages). Set PRELAUNCH_NOINDEX false at launch; a page passing noindex stays out. -->
+{(PRELAUNCH_NOINDEX || noindex) && <meta name="robots" content="noindex, nofollow">}
 <link rel="canonical" href={canonical}>
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
@@ -147,6 +177,7 @@ addEventListener('pageshow', function (e) {
     <nav aria-label="Primary">
       <ul class="nav">
         <li><a href="/vekt/" aria-current={inVekt ? 'page' : undefined}>Vekt</a></li>
+        {proLinked() && <li><a href="/vekt-pro/" aria-current={inPro ? 'page' : undefined}>Vekt Pro</a></li>}
         <li class="opt"><a href="/learn/level-loudness-dynamics/" aria-current={current === 'learn' ? 'page' : undefined}>Learn</a></li>
         <li><a href="/support/" aria-current={current === 'support' ? 'page' : undefined}>Support</a></li>
         <li class="finish-pick">
@@ -166,15 +197,13 @@ addEventListener('pageshow', function (e) {
     </nav>
   </div>
   <div class="masthead-rule"><hr class="hair"></div>
-  {inVekt && (
-    <nav class="productbar" aria-label="Vekt">
+  {bar && (
+    <nav class="productbar" aria-label={bar.name}>
       <div class="wrap">
-        <a class="pb-name" href="/vekt/">Vekt</a>
+        <a class="pb-name" href={bar.home}>{bar.name}</a>
         <ul>
-          <li><a href="/vekt/" aria-current={current === 'vekt' ? 'page' : undefined}>Overview</a></li>
-          <li><a href="/vekt/accuracy/" aria-current={current === 'accuracy' ? 'page' : undefined}>Accuracy</a></li>
-          <li><a href="/vekt/manual/" aria-current={current === 'manual' ? 'page' : undefined}>Manual</a></li>
-          <li><a class="pb-buy" href="/vekt/#buy">Buy</a></li>
+          {bar.items.map((i) => <li><a href={i.href} aria-current={i.on ? 'page' : undefined}>{i.t}</a></li>)}
+          <li>{bar.buy ? <a class="pb-buy" href={bar.buy}>Buy</a> : <span class="pb-soon">Coming soon</span>}</li>
         </ul>
       </div>
     </nav>

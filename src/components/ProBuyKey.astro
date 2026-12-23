@@ -1,0 +1,34 @@
+---
+/* The Vekt Pro buy line: the same machined Buy key and price readout as BuyKey, with Pro's price and name.
+   Until Pro is buyable (pro-launch.ts: PRO_RELEASED and a checkout URL), the key is replaced by one restrained "Coming soon" line:
+   no button, no countdown, no email capture. The price and the guarantee stay, so the terms are known up front.
+   (Its own component so the live BuyKey is untouched; at launch BuyKey can take a `product` prop instead.) */
+interface Props {
+  wrapper?: 'buy' | 'purchase';
+  id?: string;
+  priceLabel?: string;
+  refundHref: string;
+  note?: string;
+}
+const { wrapper = 'buy', id, priceLabel = 'Perpetual licence', refundHref, note = '30-day money-back guarantee.' } = Astro.props;
+import { proPricing, proCurrentPrice } from '../lib/pricing-pro';
+import { pro, proBuyable } from '../lib/pro-launch';
+const label = proPricing.launchActive ? `Launch price · ${priceLabel}` : priceLabel;
+const now = `${proPricing.currency}${proCurrentPrice()}`;
+const was = `${proPricing.currency}${proPricing.list}`;
+const aria = proPricing.launchActive ? `Launch price ${now}, normally ${was}` : `Price ${now}`;
+const buyable = proBuyable();
+---
+<div class={wrapper} id={id}>
+  <div class="price"><span class="label">{label}</span><span class="amount" aria-label={aria}><span class="readout" aria-hidden="true">{now}</span>{proPricing.launchActive && <s class="was" aria-hidden="true">{was}</s>}</span></div>
+  {buyable
+    ? <a class="key" href={pro.checkoutUrl}>Buy Vekt Pro <span class="lamp" aria-hidden="true"></span></a>
+    : <p class="soon"><span class="soon-lamp" aria-hidden="true"></span>Coming soon</p>}
+  <p class="buy-note">{note} <a href={refundHref}>Refund policy</a></p>
+</div>
+
+<style>
+  /* the not-yet-buyable state: an unlit lamp and a mono label where the key sits, plainly not a control */
+  .soon { display: inline-flex; align-items: center; gap: 10px; margin: 0; min-height: 48px; font: 500 var(--t-sm)/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ice); }
+  .soon-lamp { width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--lamp-off-hi, #3a4448), var(--lamp-off-lo, #14191b)); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.8); }
+</style>
