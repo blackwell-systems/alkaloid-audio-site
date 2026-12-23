@@ -2,17 +2,18 @@
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
 import { certificateTally } from '../lib/certificate';
+import { pro } from '../lib/pro-launch';
 const t = certificateTally();
 ---
 <Base
   current="support"
   title="Support. Alkaloid Audio"
-  description="Support for Vekt: contact, installation, offline activation by licence key file, and answers to common questions."
+  description="Support for Vekt and Vekt Pro: contact, installation, offline activation by licence key file, and answers to common questions."
 >
 
   <section class="intro" aria-labelledby="page-title">
     <div class="wrap grid">
-      <h1 class="statement" id="page-title">Support. <span class="dim">Contact, installation, activation, and answers to common questions about Vekt.</span></h1>
+      <h1 class="statement" id="page-title">Support. <span class="dim">Contact, installation, activation, and answers to common questions about Vekt and Vekt Pro.</span></h1>
     </div>
   </section>
 
@@ -26,24 +27,26 @@ const t = certificateTally();
     <dl class="spec-rows">
       <div><dt class="label">Formats</dt><dd class="readout">VST3 / AU / Standalone</dd></div>
       <div><dt class="label">System</dt><dd>macOS 11 or later, on Apple silicon.</dd></div>
-      <div><dt class="label">Hosts</dt><dd>Tested in REAPER (VST3). Testing in other hosts is in progress.</dd></div>
-      <div><dt class="label">VST3</dt><dd><span class="readout">Library/Audio/Plug-Ins/VST3</span></dd></div>
-      <div><dt class="label">AU</dt><dd><span class="readout">Library/Audio/Plug-Ins/Components</span></dd></div>
-      <div><dt class="label">Standalone</dt><dd>The Vekt app goes in Applications.</dd></div>
+      <div><dt class="label">Hosts</dt><dd>Vekt is tested in REAPER (VST3). Testing in other hosts is in progress.</dd></div>
+      <div><dt class="label">Installer</dt><dd>Each product has a macOS installer package that lets you choose VST3, AU and Standalone. The Vekt Pro installer also installs Vekt (you can untick it).</dd></div>
+      <div><dt class="label">VST3</dt><dd><span class="readout">Library/Audio/Plug-Ins/VST3</span><br />Vekt.vst3 and Vekt Pro.vst3</dd></div>
+      <div><dt class="label">AU</dt><dd><span class="readout">Library/Audio/Plug-Ins/Components</span><br />Vekt.component and Vekt Pro.component</dd></div>
+      <div><dt class="label">Standalone</dt><dd>The Vekt and Vekt Pro apps go in Applications.</dd></div>
       <div><dt class="label">Library</dt><dd>Either Library folder works. The one at the top level of your disk serves every user; the one in your home folder serves only you.</dd></div>
-      <div><dt class="label">In your DAW</dt><dd>Vekt is listed as Vekt, by Alkaloid Audio, an audio effect for mono or stereo tracks. If it does not appear, rescan your plug-ins.</dd></div>
+      <div><dt class="label">In your DAW</dt><dd>Listed as Vekt and Vekt Pro, by Alkaloid Audio: audio effects for mono or stereo tracks. If one does not appear, rescan your plug-ins.</dd></div>
     </dl>
   </Section>
 
   <Section idx="03" title="Activation" headingId="h-activation" id="activation">
-    <p class="lede">Offline, by key file. <span class="dim">No account, and no internet connection needed in the plugin.</span></p>
+    <p class="lede">Vekt and Vekt Pro never connect to the internet. <span class="dim">Activation is offline, by key file, with no account.</span></p>
     <dl class="spec-rows">
-      <div><dt class="label">Licence</dt><dd>Perpetual. One purchase, yours to keep.</dd></div>
-      <div><dt class="label">Activation</dt><dd>Vekt activates with a licence key file.</dd></div>
+      <div><dt class="label">Licence</dt><dd>Perpetual. One purchase, yours to keep. A Vekt Pro licence unlocks both Vekt and Vekt Pro.</dd></div>
+      <div><dt class="label">Activation</dt><dd>Vekt and Vekt Pro activate with a licence key file.</dd></div>
       <div><dt class="label">Key file</dt><dd>Your key file comes with your purchase email.</dd></div>
-      <div><dt class="label">Steps</dt><dd>Open Vekt. Until it is unlocked, its window shows the unlock screen. Drop the key file anywhere on the window, or press Choose file and select it. Or copy the key text and press Paste key.</dd></div>
-      <div><dt class="label">Scope</dt><dd>One activation unlocks every copy of Vekt on that Mac, in every format.</dd></div>
-      <div><dt class="label">Stored in</dt><dd><span class="readout">~/Library/Application Support/Alkaloid Audio/Vekt.license</span>. Never in a project or preset.</dd></div>
+      <div><dt class="label">Steps</dt><dd>Open the plugin. Until it is unlocked, its window shows the unlock screen. Drop the key file anywhere on the window, or press Choose file and select it. Or copy the key text and press Paste key.</dd></div>
+      <div><dt class="label">Scope</dt><dd>One activation unlocks every copy of the plugin on that Mac, in every format.</dd></div>
+      <div><dt class="label">Vekt Pro</dt><dd>One activation unlocks both: apply your Vekt Pro key file in either Vekt or Vekt Pro. If the other plugin's window was already open, close and reopen it. A Vekt key file unlocks Vekt only.</dd></div>
+      <div><dt class="label">Stored in</dt><dd><span class="readout">~/Library/Application Support/Alkaloid Audio/Vekt.license</span><br /><span class="readout">~/Library/Application Support/Alkaloid Audio/Vekt Pro.license</span><br />Each plugin stores a key in its own file. Never in a project or preset.</dd></div>
       <div><dt class="label">Until then</dt><dd>Audio passes through untouched and nothing is metered.</dd></div>
     </dl>
   </Section>
@@ -54,12 +57,14 @@ const t = certificateTally();
       <thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead>
       <tbody>
         <tr><th scope="row">Is there a trial?</th><td>No. There is no time-limited demo. Every purchase is covered by a 30-day money-back guarantee instead. See <a href="/refunds/">Refunds</a>.</td></tr>
-        <tr><th scope="row">Does Vekt show LUFS?</th><td>No. Vekt does not display a LUFS reading. Loudness is computed internally to derive PLR and PSR, and that engine is verified against the published standards.</td></tr>
-        <tr><th scope="row">Which formats?</th><td>VST3, AU and Standalone, on macOS 11 or later with Apple silicon. Tested in REAPER (VST3); testing in other hosts is in progress. See <a href="#installation">Installation</a>.</td></tr>
+        <tr><th scope="row">Does Vekt show LUFS?</th><td>No. Vekt does not display a LUFS reading. Loudness is computed internally to derive PLR and PSR, and that engine is verified against the published standards. Vekt Pro shows momentary, short-term and integrated loudness in LUFS, and loudness range.</td></tr>
+        <tr><th scope="row">Which formats?</th><td>VST3, AU and Standalone, on macOS 11 or later with Apple silicon, for both. Vekt is tested in REAPER (VST3); testing in other hosts is in progress. See <a href="#installation">Installation</a>.</td></tr>
+        <tr><th scope="row">Does Vekt Pro include Vekt?</th><td>Yes. A Vekt Pro licence unlocks both, one activation covers both, and the Vekt Pro installer also installs Vekt.</td></tr>
+        <tr><th scope="row">I own Vekt. Can I move to Vekt Pro?</th><td>Yes, by paying the difference: Vekt buyers receive an upgrade code. Your Vekt licence stays yours. See <a href="/vekt-pro/#upgrade">From Vekt to Vekt Pro</a>.</td></tr>
         <tr><th scope="row">Is the licence perpetual?</th><td>Yes. One purchase, yours to keep.</td></tr>
-        <tr><th scope="row">Do I need an account?</th><td>No. Vekt activates offline with a licence key file. No account, and no internet connection needed in the plugin.</td></tr>
-        <tr><th scope="row">Is there a manual?</th><td>Yes. <a href="/vekt/manual/">Read the Vekt manual</a>, or <a href="/vekt/vekt-manual.pdf" download>download it as a PDF</a>. Its primer on metering also stands on its own, whether or not you own Vekt: <a href="/learn/level-loudness-dynamics/">Understanding level, loudness and dynamics</a>.</td></tr>
-        <tr><th scope="row">How accurate is it?</th><td>Every reading is verified against the published standard test vectors, by an automated test that runs on every build: {t.total} published rows, {t.pass} pass, {t.fail} fail, {t.deferred} deferred. <a href="/vekt/accuracy/">Read the full certificate</a>.</td></tr>
+        <tr><th scope="row">Do I need an account?</th><td>No. Vekt and Vekt Pro activate offline with a licence key file. No account, and the plugins never connect to the internet.</td></tr>
+        <tr><th scope="row">Is there a manual?</th><td>Yes. <a href="/vekt/manual/">Read the Vekt manual</a>, or <a href="/vekt/vekt-manual.pdf" download>download it as a PDF</a>.{pro.manualHref && <> <a href={pro.manualHref}>Read the Vekt Pro manual</a>.</>} The Vekt manual's primer on metering also stands on its own, whether or not you own Vekt: <a href="/learn/level-loudness-dynamics/">Understanding level, loudness and dynamics</a>.</td></tr>
+        <tr><th scope="row">How accurate is Vekt?</th><td>Every reading is verified against the published standard test vectors, by an automated test that runs on every build: {t.total} published rows, {t.pass} pass, {t.fail} fail, {t.deferred} deferred. <a href="/vekt/accuracy/">Read the full certificate</a>.</td></tr>
       </tbody>
     </table>
   </Section>

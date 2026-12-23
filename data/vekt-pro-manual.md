@@ -164,6 +164,7 @@ What the target drives:
 
 - **DYNAMICS FIT** and its `vs N LU WINDOW` caption (§4).
 - The dashed **target line** on the loudness history graph, and the **fit ribbon** on the timeline (§7).
+- **True-peak events** on the timeline: an event is logged when the true peak passes the target's ceiling (§7).
 - The **target window notch** on the DYNAMIC RANGE meter (§6).
 - The **LU** units option (below).
 - **AUTO**, which levels towards the target loudness without pushing the true peak past the ceiling (§8).
@@ -332,6 +333,7 @@ axis. It has two layers:
 | Event | Mark | When it is logged |
 |---|---|---|
 | **Clip** | red square | a sample on either channel reaches full scale (logged from −0.03 dBFS); clips within 0.4 s of each other merge into one event |
+| **True peak** | triangle, in the accent colour, or red when more than 1 dB over the ceiling | the true peak passes the selected target's ceiling (needs a target) |
 | **Correlation** | violet bar spanning the interval | correlation stays below zero for about 0.3 s; the interval ends once it stays above +0.05 for about 0.3 s |
 
 When marks would overlap they stack vertically, and three or more coincident events become a single diamond. Marks
@@ -380,7 +382,8 @@ The goniometer and the correlation reading update only while the STEREO view is 
 A real-time spectrum analyser from **20 Hz to 20 kHz** (logarithmic frequency axis, labelled 20, 50, 100, 200, 500,
 1k, 2k, 5k, 10k, 20k) and **+12 to −72 dB** (gridlines every 12 dB).
 
-- **The live trace** (cyan, with a faint fill) is the averaged spectrum.
+- **The live trace** (cyan, with a faint fill) is the averaged spectrum of both channels: at each frequency, the
+  power average of left and right, so anti-phase content does not cancel out of the display.
 - **The hold trace** (faint grey) holds each frequency's recent maximum and falls back at about 15 dB per second.
 - **The centroid marker**: a small triangle at the top edge, labelled with its frequency, marks the spectral centroid
   (the energy-weighted average frequency): a quick "where is the weight" read.
@@ -392,7 +395,7 @@ The footer shows the analyser settings. Click a value to change it:
 | Setting | Options (default in bold) | What it does |
 |---|---|---|
 | **FFT** | 2048 (fixed) | The analysis frame length, shown for reference. |
-| **SMOOTH** | RAW, 1/12 OCT, **1/6 OCT**, 1/3 OCT | Averages each point with its neighbours, from none (RAW) to the most (1/3 OCT), so the trace reads the tonal shape rather than every harmonic. |
+| **SMOOTH** | RAW, 1/12 OCT, **1/6 OCT**, 1/3 OCT | Averages each point over a band exactly that wide (1/12, 1/6 or 1/3 octave), from none (RAW) to the most (1/3 OCT), so the trace reads the tonal shape rather than every harmonic. At low frequencies the analyser's resolution (FFT 2048) limits how fine the narrower settings can be. |
 | **SLOPE** | 0.0, 3.0, **4.5**, 6.0 dB/oct | Tilts the display around 1 kHz so a balanced mix reads roughly flat (music falls off with frequency). The SPECTRAL TILT headline is measured before this tilt. |
 | **AVG** | FAST, **MED**, SLOW | How much the live trace is averaged over time: FAST follows the music, SLOW shows the long-term balance. |
 
@@ -431,6 +434,7 @@ The row at the bottom of the strip:
   - **STANDARD** (+6 to −60 dB, the default): the loud region gets most of the height.
   - **FOCUS** (+3 to −36 dB): zooms into the loud region.
   - **LOW** (0 to −72 dB): expands the quiet tail.
+  - **K-20 / K-14 / K-12**: Bob Katz's K-System scales, with the monitoring reference at −20, −14 or −12 dBFS.
 
   The button lights when you are off STANDARD. The MID / SIDE bars in the STEREO view use the same scale. The
   DYNAMIC RANGE meter keeps its own 0 to 24 dB scale.
@@ -449,6 +453,7 @@ and choose LOUDNESS to reach it). None of these settings change your audio.
 - **EVENTS**
   - **Clip**: tick to show clip events on the timeline, in the event list and in the EVENTS count (on by default).
     Hiding them does not delete them.
+  - **True Peak**: the same for true-peak events (on by default).
   - **Correlation**: the same for correlation events (on by default).
   - **Clear Events**: removes every event from the timeline and the list.
 - **CLIP LAMP**
@@ -646,6 +651,8 @@ Vekt Pro runs on macOS 11 or later, on Apple silicon, as a VST3 or AU plugin or 
 - **AU:** **Vekt Pro.component** goes in **Library/Audio/Plug-Ins/Components**
 - **Standalone:** the **Vekt Pro** app goes in **Applications**.
 
+The Vekt Pro installer also installs Vekt, as a separate choice you can untick.
+
 Either Library folder works. The one at the top level of your disk serves every user on the Mac; the one in your home
 folder serves only you. In your DAW, Vekt Pro is listed as **Vekt Pro** by **Alkaloid Audio**. If it does not appear,
 rescan your plug-ins.
@@ -663,9 +670,11 @@ One activation unlocks every copy of Vekt Pro on that Mac, in every format. The 
 **~/Library/Application Support/Alkaloid Audio/Vekt Pro.license**, never in a project or preset. Until Vekt Pro is
 unlocked, audio passes through untouched (TRIM is not applied) and nothing is metered.
 
-**Unlocking Vekt with the same key.** Your Vekt Pro key file also unlocks Vekt. Vekt keeps its own licence, so apply
-the same key file once in Vekt too (open Vekt and drop the file on its unlock screen); Vekt then stores it in
-**~/Library/Application Support/Alkaloid Audio/Vekt.license**. A Vekt key file does not unlock Vekt Pro.
+**One activation unlocks both.** Your Vekt Pro key file also unlocks Vekt, and you apply it only once, in either
+plugin: each one also reads the other's licence. Applied in Vekt Pro, it is stored in the file above; applied in Vekt,
+it is stored in **~/Library/Application Support/Alkaloid Audio/Vekt.license** (in place of any Vekt key stored there).
+If the other plugin's window was already open, close and reopen it to pick the licence up. A Vekt key file does not
+unlock Vekt Pro.
 
 Every purchase has a 30-day money-back guarantee.
 
@@ -678,8 +687,8 @@ Vekt key unlocks Vekt only, and Vekt Pro then reads "That key is for a different
 activated in another
 format or app that was open at the same time, close and reopen the Vekt Pro window and it picks the licence up.
 
-**Vekt still asks for a key after I bought Vekt Pro.** Vekt keeps its own licence. Apply your Vekt Pro key file in
-Vekt once (§14).
+**Vekt still asks for a key after I bought Vekt Pro.** If Vekt's window was open when you activated, close and
+reopen it. If it still asks, drop your Vekt Pro key file on Vekt's unlock screen (§14).
 
 **A reading shows `--`.** It is waiting for enough audio: short-term loudness and DYNAMICS FIT need 3 seconds,
 DR about 6 seconds, and integrated loudness, loudness range and PLR need audio above the gate. Momentary and
