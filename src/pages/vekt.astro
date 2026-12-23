@@ -76,7 +76,7 @@ const callouts = [
           {SHOW_CERT_STAMP && <span class="cert-stamp">Build <span class="readout">{stamp.version}</span>, generated <span class="readout">{stamp.generated}</span> UTC</span>}
         </a>
 
-        <BuyKey id="buy" href="#buy" refundHref="/refunds/" note="30 days to use it in your own sessions. If it isn't for you, full refund." />
+        <BuyKey id="buy" refundHref="/refunds/" note="30 days to use it in your own sessions. If it isn't for you, full refund." />
       </div>
 
       <VektHero class="hero-fig" fig="01" />
@@ -337,7 +337,7 @@ const callouts = [
           <div><dt class="label">Checkout</dt><dd><h3>Third-party store</h3><p>Checkout is handled by a third-party store.</p></dd></div>
         </dl>
 
-        <BuyKey wrapper="purchase" priceLabel="Vekt, perpetual licence" href="#buy" refundHref="/refunds/" />
+        <BuyKey wrapper="purchase" priceLabel="Vekt, perpetual licence" refundHref="/refunds/" />
       </div>
     </div>
   </Section>

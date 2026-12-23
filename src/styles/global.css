@@ -485,6 +485,9 @@ figcaption .cap { color: var(--value); font-size: var(--t-sm); text-align: right
 .price .readout { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); line-height: 1; }
 .price .amount { display: flex; align-items: baseline; gap: 12px; }
 .price .was { font-family: var(--mono, 'Geist Mono', monospace); font-size: 1rem; color: var(--muted); text-decoration-thickness: 1px; }
+/* the not-yet-buyable state (BuyKey / ProBuyKey): an unlit lamp and a mono label where the key sits, plainly not a control */
+.soon { display: inline-flex; align-items: center; gap: 10px; margin: 0; min-height: 48px; font: 500 var(--t-sm)/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ice); }
+.soon-lamp { width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--lamp-off-hi, #3a4448), var(--lamp-off-lo, #14191b)); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.8); }
 .buy-note { font-size: var(--t-sm); color: var(--value); line-height: 1.45; max-width: 17rem; }
 
 /* dictionary entry */

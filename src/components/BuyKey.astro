@@ -1,24 +1,29 @@
 ---
 /* The buy line: price readout, the machined-silver Buy key, and the guarantee note beside it.
-   wrapper="buy" is the inline line (hero, home feature); wrapper="purchase" is the stacked plate column. */
+   wrapper="buy" is the inline line (hero, home feature); wrapper="purchase" is the stacked plate column.
+   Until Vekt is buyable (src/lib/vekt-launch.ts: VEKT_RELEASED and a checkout URL), the key is replaced by the same
+   restrained "Coming soon" line as Vekt Pro's: no button, no dead link. The price and the guarantee stay. */
 interface Props {
   wrapper?: 'buy' | 'purchase';
   id?: string;
   priceLabel?: string;
-  href: string;
   refundHref: string;
   /** the guarantee sentence before the Refund policy link (default: the short form) */
   note?: string;
 }
-const { wrapper = 'buy', id, priceLabel = 'Perpetual licence', href, refundHref, note = '30-day money-back guarantee.' } = Astro.props;
+const { wrapper = 'buy', id, priceLabel = 'Perpetual licence', refundHref, note = '30-day money-back guarantee.' } = Astro.props;
 import { pricing, currentPrice } from '../lib/pricing';
+import { vekt, vektBuyable } from '../lib/vekt-launch';
 const label = pricing.launchActive ? `Launch price · ${priceLabel}` : priceLabel;
 const now = `${pricing.currency}${currentPrice()}`;
 const was = `${pricing.currency}${pricing.list}`;
 const aria = pricing.launchActive ? `Launch price ${now}, normally ${was}` : `Price ${now}`;
+const buyable = vektBuyable();
 ---
 <div class={wrapper} id={id}>
   <div class="price"><span class="label">{label}</span><span class="amount" aria-label={aria}><span class="readout" aria-hidden="true">{now}</span>{pricing.launchActive && <s class="was" aria-hidden="true">{was}</s>}</span></div>
-  <a class="key" href={href}>Buy Vekt <span class="lamp" aria-hidden="true"></span></a>
+  {buyable
+    ? <a class="key" href={vekt.checkoutUrl}>Buy Vekt <span class="lamp" aria-hidden="true"></span></a>
+    : <p class="soon"><span class="soon-lamp" aria-hidden="true"></span>Coming soon</p>}
   <p class="buy-note">{note} <a href={refundHref}>Refund policy</a></p>
 </div>

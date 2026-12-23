@@ -2,7 +2,7 @@
 /* The Vekt Pro buy line: the same machined Buy key and price readout as BuyKey, with Pro's price and name.
    Until Pro is buyable (pro-launch.ts: PRO_RELEASED and a checkout URL), the key is replaced by one restrained "Coming soon" line:
    no button, no countdown, no email capture. The price and the guarantee stay, so the terms are known up front.
-   (Its own component so the live BuyKey is untouched; at launch BuyKey can take a `product` prop instead.) */
+   (Its own component; BuyKey is Vekt's, with the same Coming soon state from src/lib/vekt-launch.ts. The .soon style is in global.css.) */
 interface Props {
   wrapper?: 'buy' | 'purchase';
   id?: string;
@@ -26,9 +26,3 @@ const buyable = proBuyable();
     : <p class="soon"><span class="soon-lamp" aria-hidden="true"></span>Coming soon</p>}
   <p class="buy-note">{note} <a href={refundHref}>Refund policy</a></p>
 </div>
-
-<style>
-  /* the not-yet-buyable state: an unlit lamp and a mono label where the key sits, plainly not a control */
-  .soon { display: inline-flex; align-items: center; gap: 10px; margin: 0; min-height: 48px; font: 500 var(--t-sm)/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ice); }
-  .soon-lamp { width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--lamp-off-hi, #3a4448), var(--lamp-off-lo, #14191b)); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.8); }
-</style>

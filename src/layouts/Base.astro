@@ -9,6 +9,7 @@ import Signature from '../components/Signature.astro';
 import MakersPlate from '../components/MakersPlate.astro';
 import { themes, DEFAULT_THEME, STORAGE_KEY } from '../lib/themes';
 import { pro, proLinked, proBuyable } from '../lib/pro-launch';
+import { vektBuyable } from '../lib/vekt-launch';
 // each finish's gem colour (from its token block in global.css), lit on its header-picker swatch
 const GEMS: Record<string, string> = {"deep-ocean": "#55d4f5", "steel-industrial": "#ff6410", "ultraviolet": "#d98cff", "art-deco": "#f2bd52", "cyber-jade-circuit": "#2fe692", "black-white": "#e6e6ea"};
 
@@ -40,15 +41,15 @@ const PRELAUNCH_NOINDEX = true;
    manual, buy) get a product bar under it, so a product's sections never sit in the company header. */
 const inVekt = current === 'vekt' || current === 'accuracy' || current === 'manual';
 const inPro = current === 'vekt-pro' || current === 'vekt-pro-manual';
-/* One product bar per product. The last item is Buy, or for Vekt Pro until it is released (src/lib/pro-launch.ts:
-   PRO_RELEASED plus a checkout URL), a plain "Coming soon" label with no link. Pro's Accuracy and Manual items
+/* One product bar per product. The last item is Buy, or until the product is released (src/lib/vekt-launch.ts /
+   src/lib/pro-launch.ts: RELEASED plus a checkout URL), a plain "Coming soon" label with no link. Pro's Accuracy and Manual items
    appear once their pages exist (certificateHref / manualHref in pro-launch.ts). */
 const bar = inVekt
   ? { name: 'Vekt', home: '/vekt/', items: [
       { t: 'Overview', href: '/vekt/', on: current === 'vekt' },
       { t: 'Accuracy', href: '/vekt/accuracy/', on: current === 'accuracy' },
       { t: 'Manual', href: '/vekt/manual/', on: current === 'manual' },
-    ], buy: '/vekt/#buy' as string | null }
+    ], buy: vektBuyable() ? '/vekt/#buy' : null }
   : inPro
   ? { name: 'Vekt Pro', home: '/vekt-pro/', items: [
       { t: 'Overview', href: '/vekt-pro/', on: current === 'vekt-pro' },
