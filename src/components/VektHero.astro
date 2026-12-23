@@ -28,7 +28,6 @@ const heroData = { resX: hero.resX, resY: hero.resY, themes: hero.themes, alts: 
     <noscript><img class="vh-still" src={`${base(def.slug)}-2x.webp`} width={hero.resX / 2} height={hero.resY / 2} alt={alt(def.finish)}></noscript>
     <div class="vh-motion" aria-hidden="true"></div>
   </div>
-  <figcaption><span class="label">Fig. {fig}</span><span class="cap"><span data-vekt-finish>{def.finish}</span>. Vekt's real interface, presented as hardware.</span></figcaption>
 </figure>
 <script is:inline define:vars={{ vh: heroData }}>
 (function () {
