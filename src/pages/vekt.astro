@@ -220,7 +220,27 @@ const callouts = [
     </div>
   </Section>
 
-  <Section idx="05" title="Industrial design" headingId="h-design" id="design">
+  <Section idx="05" title="Performance" headingId="h-perf" id="performance">
+    <p class="lede">A meter is open all session, on every track. <span class="dim">So Vekt is built to stay out of the way.</span></p>
+
+    <div class="tables">
+      <table class="cat measure-table">
+        <caption class="label">Measured</caption>
+        <thead><tr><th scope="col">Case</th><th scope="col">Cost</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">On every track<span class="sub">window closed</span></th><td>About 0.16% of one CPU core per instance. A 64-track session with Vekt on every track uses about 10% of one core for all of them.</td></tr>
+          <tr><th scope="row">The metering itself</th><td>About 0.05% of a core for true peak, loudness, dynamics and every other reading. The rest is the plugin format and the host.</td></tr>
+          <tr><th scope="row">One open window</th><td>About 12% of one core, at 75 frames per second. Vekt draws its meter face on the GPU.</td></tr>
+          <tr><th scope="row">Four open windows</th><td>About 23% of one core, at 71 frames per second each. Beyond the first window, each extra one adds about 1 to 4% of a core.</td></tr>
+          <tr><th scope="row">Kept honest</th><td>The metering engine's instruction count is checked by the same automated test suite that checks every reading, so a slowdown is caught before it ships.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="ballistics-note">Measured on a MacBook Pro (Apple M1 Pro), macOS 26, in REAPER at 48 kHz with a 512-sample buffer, playing a music track, windows on a standard-resolution display. CPU is the host's total CPU time compared with the same session without Vekt, measured back to back and repeated. Your numbers will differ with your computer, host and buffer size.</p>
+  </Section>
+
+  <Section idx="06" title="Industrial design" headingId="h-design" id="design">
     <p class="lede">Display only, by design. <span class="dim">No appearance setting can move a measurement.</span></p>
     <p class="body design-body style-lede">Level colours keep their meaning at the same dB stops in every theme and palette, Colorblind-safe included. A meter stays in view for every hour of a session, so its face is part of the instrument, not a cover over it. Vekt's face is designed the way a hardware front panel is: real materials, one consistent light, and readings that stay legible in every finish.</p>
 
@@ -242,7 +262,7 @@ const callouts = [
     </div>
   </Section>
 
-  <Section idx="06" title="Customisation" headingId="h-custom" id="appearance">
+  <Section idx="07" title="Customisation" headingId="h-custom" id="appearance">
     <p class="lede">Six curated themes. <span class="dim">Every element adjustable.</span></p>
     <p class="body yours-body">Each theme is a starting point. Every appearance element can be changed from the settings menu, and changes are remembered per theme. <strong>Reset appearance to theme</strong> returns to the curated look.</p>
 
@@ -263,7 +283,7 @@ const callouts = [
     <p class="acc-more"><a class="more" href={appearanceHref}>Every appearance option, in the manual</a></p>
   </Section>
 
-  <Section idx="07" title="How buying works" headingId="h-buy">
+  <Section idx="08" title="How buying works" headingId="h-buy">
     <p class="lede">One purchase. Yours to keep. <span class="dim">Offline activation by key file. No account.</span></p>
 
     <div class="plate" style="margin-top:clamp(44px,5vw,72px)">
@@ -280,7 +300,7 @@ const callouts = [
     </div>
   </Section>
 
-  <Section idx="08" title="Specifications" headingId="h-formats" id="specs">
+  <Section idx="09" title="Specifications" headingId="h-formats" id="specs">
     <ul class="formats"><li>VST3</li><li>AU</li><li>Standalone</li></ul>
     <p class="compat">macOS 11 or later, on Apple silicon. Tested in REAPER (VST3); testing in other hosts is in progress.</p>
     <dl class="spec-rows">
