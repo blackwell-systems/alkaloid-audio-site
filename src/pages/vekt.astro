@@ -12,7 +12,7 @@ import { certificateTally, certificateStamp } from '../lib/certificate';
 import { readManual, primerOf, splitSubsections, slug } from '../lib/manual';
 const t = certificateTally();
 // the certificate build/date under the hero tally: off until the certificate is regenerated from the release build
-const SHOW_CERT_STAMP = false;
+const SHOW_CERT_STAMP = true;
 const stamp = certificateStamp();
 
 /* Deep links from each reading into the manual and the primer, resolved from the manual's own headings at build
