@@ -7,6 +7,7 @@ import FinishSwitcher from '../components/FinishSwitcher.astro';
 import CertificateLadder from '../components/CertificateLadder.astro';
 import VektHero from '../components/VektHero.astro';
 import MakersPlate from '../components/MakersPlate.astro';
+import VektLive from '../components/VektLive.astro';
 import { certificateTally, certificateStamp } from '../lib/certificate';
 import { readManual, primerOf, splitSubsections, slug } from '../lib/manual';
 const t = certificateTally();
@@ -41,15 +42,17 @@ const links = {
 const appearanceHref = man(7, 'Appearance');
 
 /* Callouts on the face, in the face's own 938 x 1646 pixels (every theme's face shares the layout). Each sits
-   beside the element it names, never over a number. Keys match the table rows below. */
+   beside the element it names, never over a number. Keys match the table rows below. `zone` = the area(s) of the face
+   that reading occupies (x, y, w, h in the same pixels; L and R where it is per channel), lit when its row or circle is
+   hovered, focused or tapped. */
 const callouts = [
-  { k: 'a', x: 292, y: 176 },   // L PEAK readout
-  { k: 'b', x: 388, y: 1180 },  // left level ladder
-  { k: 'c', x: 559, y: 660 },   // dynamic range meter
-  { k: 'd', x: 262, y: 1298 },  // RMS
-  { k: 'e', x: 866, y: 1338 },  // TP (right channel, so it clears d)
-  { k: 'f', x: 476, y: 1318 },  // PLR / PSR
-  { k: 'g', x: 420, y: 1434 },  // correlation strip
+  { k: 'a', x: 292, y: 176,  zone: [[320, 127, 135, 94], [664, 127, 135, 94]] },     // L PEAK / R PEAK readouts
+  { k: 'b', x: 388, y: 1180, zone: [[338, 236, 98, 1026], [684, 236, 98, 1026]] },   // the L / R level ladders (+ CLIP lamps)
+  { k: 'c', x: 559, y: 660,  zone: [[462, 128, 196, 1136]] },                        // dynamic range: headline + twin rails
+  { k: 'd', x: 262, y: 1298, zone: [[290, 1281, 142, 36], [700, 1281, 138, 36]] },   // RMS, L / R
+  { k: 'e', x: 866, y: 1338, zone: [[318, 1320, 114, 38], [718, 1320, 120, 38]] },   // TP, L / R (circle on the right, so it clears d)
+  { k: 'f', x: 476, y: 1318, zone: [[498, 1281, 140, 77]] },                         // PLR / PSR
+  { k: 'g', x: 420, y: 1434, zone: [[272, 1388, 572, 104]] },                        // correlation strip
 ];
 ---
 <Base
@@ -113,15 +116,27 @@ const callouts = [
     <p class="acc-more"><a class="more" href="/vekt/accuracy/">Read the full certificate</a></p>
   </Section>
 
-  <Section idx="02" title="What it measures" headingId="h-measure">
+  <Section idx="02" title="Try it" headingId="h-live" id="live">
+    <p class="lede">Meter your own track. <span class="dim">Right here, with Vekt's own metering code.</span></p>
+    <p class="body live-body">The meter below is Vekt's metering engine, compiled to run in your browser: the same code the accuracy certificate tests. Play the demo or drop in a track of your own, and watch it measure.</p>
+    <VektLive demoName="Demo track" />
+  </Section>
+
+  <Section idx="03" title="What it measures" headingId="h-measure">
     <p class="lede">Level and dynamics on one face, laid out as a meter bridge.</p>
 
-    <div class="measure-grid">
+    <div class="measure-grid" data-measure-grid>
       <figure class="face-key">
         <div class="face-key-face">
           <img src="/img/vekt-deep-ocean.jpg" data-vekt-face width="938" height="1646" loading="lazy" decoding="async" alt="Vekt's real interface in its midnight leather finish, with letters a to g marking the readings in the table: a the L PEAK readout, b the left level ladder, c the dynamic range meter, d the left RMS readout, e the right true peak readout, f the PLR and PSR readouts, g the stereo correlation strip.">
+          <svg class="zones" viewBox="0 0 938 1646" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            {callouts.map((c) => (
+              <g data-k={c.k}>{c.zone.map(([x, y, w, h]) => <rect x={x} y={y} width={w} height={h} rx="7" />)}</g>
+            ))}
+          </svg>
           {callouts.map((c) => (
-            <span class="callout" aria-hidden="true" style={`left:${(c.x / 938 * 100).toFixed(2)}%;top:${(c.y / 1646 * 100).toFixed(2)}%`}>{c.k}</span>
+            <button type="button" class="callout" id={`mc-${c.k}`} data-k={c.k} aria-pressed="false" aria-describedby={`mn-${c.k} md-${c.k}`}
+                    style={`left:${(c.x / 938 * 100).toFixed(2)}%;top:${(c.y / 1646 * 100).toFixed(2)}%`}>{c.k}</button>
           ))}
         </div>
       </figure>
@@ -130,16 +145,43 @@ const callouts = [
         <caption class="label">The face, reading by reading</caption>
         <thead><tr><th scope="col" class="k">#</th><th scope="col">Reading</th><th scope="col">What it does</th></tr></thead>
         <tbody>
-          <tr><td class="k">a</td><th scope="row">Sample peak <span class="sub">L / R</span></th><td>Latched maximum per channel, with a per-channel CLIP latch. The clip threshold is configurable; the latch holds or clears itself.<span class="read-more"><a href={links.peak.m} aria-label="Sample peak in the manual">Manual</a><a href={links.peak.p} aria-label="Sample peak in the primer">Primer</a></span></td></tr>
-          <tr><td class="k">b</td><th scope="row">Level ladders <span class="sub">L / R</span></th><td>Peak-follower ballistics in three speeds, <span class="u">Fast</span>, <span class="u">Standard</span> and <span class="u">Slow</span>, with peak-hold markers. Measured timings below.<span class="read-more"><a href={links.ladder.m} aria-label="Level ladders in the manual">Manual</a><a href={links.ladder.p} aria-label="Level ladders in the primer">Primer</a></span></td></tr>
-          <tr><td class="k">c</td><th scope="row">Dynamic range <span class="sub">DR</span></th><td>The TT / Pleasurize DR14-style crest meter, per channel, with a preferred-DR region you set.<span class="read-more"><a href={links.dr.m} aria-label="Dynamic range in the manual">Manual</a><a href={links.dr.p} aria-label="Dynamic range in the primer">Primer</a></span></td></tr>
-          <tr><td class="k">d</td><th scope="row">RMS <span class="sub">Per channel</span></th><td>Mathematical RMS (a full-scale sine reads −3.01 dBFS), with a selectable integration window.<span class="read-more"><a href={links.rms.m} aria-label="RMS in the manual">Manual</a><a href={links.rms.p} aria-label="RMS in the primer">Primer</a></span></td></tr>
-          <tr><td class="k">e</td><th scope="row">True peak <span class="sub">dBTP, per channel</span></th><td>At <span class="u">4x</span> (Standard) or <span class="u">8x</span> (High) oversampling. Never below the BS.1770-4 minimum.<span class="read-more"><a href={links.tp.m} aria-label="True peak in the manual">Manual</a><a href={links.tp.p} aria-label="True peak in the primer">Primer</a></span></td></tr>
-          <tr><td class="k">f</td><th scope="row">PLR and PSR</th><td>Peak-to-loudness ratio and peak-to-short-term-loudness ratio.<span class="read-more"><a href={links.plr.m} aria-label="PLR and PSR in the manual">Manual</a><a href={links.plr.p} aria-label="PLR and PSR in the primer">Primer</a></span></td></tr>
-          <tr><td class="k">g</td><th scope="row">Stereo correlation</th><td>With an optional marker for the session minimum.<span class="read-more"><a href={links.corr.m} aria-label="Stereo correlation in the manual">Manual</a><a href={links.corr.p} aria-label="Stereo correlation in the primer">Primer</a></span></td></tr>
+          <tr id="mr-a" data-k="a"><td class="k">a</td><th scope="row" id="mn-a" aria-describedby="mc-a">Sample peak <span class="sub">L / R</span></th><td><span id="md-a">Latched maximum per channel, with a per-channel CLIP latch. The clip threshold is configurable; the latch holds or clears itself.</span><span class="read-more"><a href={links.peak.m} aria-label="Sample peak in the manual">Manual</a><a href={links.peak.p} aria-label="Sample peak in the primer">Primer</a></span></td></tr>
+          <tr id="mr-b" data-k="b"><td class="k">b</td><th scope="row" id="mn-b" aria-describedby="mc-b">Level ladders <span class="sub">L / R</span></th><td><span id="md-b">Peak-follower ballistics in three speeds, <span class="u">Fast</span>, <span class="u">Standard</span> and <span class="u">Slow</span>, with peak-hold markers. Measured timings below.</span><span class="read-more"><a href={links.ladder.m} aria-label="Level ladders in the manual">Manual</a><a href={links.ladder.p} aria-label="Level ladders in the primer">Primer</a></span></td></tr>
+          <tr id="mr-c" data-k="c"><td class="k">c</td><th scope="row" id="mn-c" aria-describedby="mc-c">Dynamic range <span class="sub">DR</span></th><td><span id="md-c">The TT / Pleasurize DR14-style crest meter, per channel, with a preferred-DR region you set.</span><span class="read-more"><a href={links.dr.m} aria-label="Dynamic range in the manual">Manual</a><a href={links.dr.p} aria-label="Dynamic range in the primer">Primer</a></span></td></tr>
+          <tr id="mr-d" data-k="d"><td class="k">d</td><th scope="row" id="mn-d" aria-describedby="mc-d">RMS <span class="sub">Per channel</span></th><td><span id="md-d">Mathematical RMS (a full-scale sine reads −3.01 dBFS), with a selectable integration window.</span><span class="read-more"><a href={links.rms.m} aria-label="RMS in the manual">Manual</a><a href={links.rms.p} aria-label="RMS in the primer">Primer</a></span></td></tr>
+          <tr id="mr-e" data-k="e"><td class="k">e</td><th scope="row" id="mn-e" aria-describedby="mc-e">True peak <span class="sub">dBTP, per channel</span></th><td><span id="md-e">At <span class="u">4x</span> (Standard) or <span class="u">8x</span> (High) oversampling. Never below the BS.1770-4 minimum.</span><span class="read-more"><a href={links.tp.m} aria-label="True peak in the manual">Manual</a><a href={links.tp.p} aria-label="True peak in the primer">Primer</a></span></td></tr>
+          <tr id="mr-f" data-k="f"><td class="k">f</td><th scope="row" id="mn-f" aria-describedby="mc-f">PLR and PSR</th><td><span id="md-f">Peak-to-loudness ratio and peak-to-short-term-loudness ratio.</span><span class="read-more"><a href={links.plr.m} aria-label="PLR and PSR in the manual">Manual</a><a href={links.plr.p} aria-label="PLR and PSR in the primer">Primer</a></span></td></tr>
+          <tr id="mr-g" data-k="g"><td class="k">g</td><th scope="row" id="mn-g" aria-describedby="mc-g">Stereo correlation</th><td><span id="md-g">With an optional marker for the session minimum.</span><span class="read-more"><a href={links.corr.m} aria-label="Stereo correlation in the manual">Manual</a><a href={links.corr.p} aria-label="Stereo correlation in the primer">Primer</a></span></td></tr>
         </tbody>
       </table>
     </div>
+    <script is:inline>
+    /* The face key: hovering a circle or a row (mouse), focusing one (keyboard), or tapping one (touch, toggles) lights the
+       matching circle, row and face zone. One lit reading at a time: the most recent of mouse hover and keyboard focus, else
+       the tapped one. */
+    (function () {
+      var grid = document.querySelector('[data-measure-grid]');
+      if (!grid) return;
+      var hoverK = null, focusK = null, pinK = null;
+      var pick = function (el) { var t = el && el.closest ? el.closest('.callout[data-k], tr[data-k]') : null; return t && grid.contains(t) ? t : null; };
+      function render() {
+        var k = hoverK || focusK || pinK;
+        grid.querySelectorAll('[data-k]').forEach(function (el) { el.classList.toggle('is-on', el.getAttribute('data-k') === k); });
+        grid.querySelectorAll('button.callout').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-k') === pinK ? 'true' : 'false'); });
+      }
+      grid.addEventListener('pointerover', function (e) { if (e.pointerType !== 'mouse') return; var t = pick(e.target); var k = t ? t.getAttribute('data-k') : null; if (k !== hoverK) { hoverK = k; if (k) focusK = null; render(); } });
+      grid.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && hoverK) { hoverK = null; render(); } });
+      grid.addEventListener('focusin', function (e) { var t = pick(e.target); var vis = false; try { vis = e.target.matches(':focus-visible'); } catch (err) { vis = true; } focusK = t && vis ? t.getAttribute('data-k') : null; if (focusK) hoverK = null; render(); });
+      grid.addEventListener('focusout', function () { if (focusK) { focusK = null; render(); } });
+      grid.addEventListener('click', function (e) {
+        if (e.target.closest('a')) return;                 // the Manual / Primer links just navigate
+        var t = pick(e.target); if (!t) return;
+        var k = t.getAttribute('data-k'); pinK = pinK === k ? null : k; render();
+      });
+      document.addEventListener('click', function (e) { if (pinK && !grid.contains(e.target)) { pinK = null; render(); } });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pinK) { pinK = null; render(); } });
+    })();
+    </script>
 
     <div class="tables ballistics">
       <table class="cat measure-table">
@@ -166,7 +208,7 @@ const callouts = [
     <p class="ballistics-note">The ladder rises instantly. After its hold, the peak marker falls at the rate set by Ballistics. Every timing here is generated from the plugin's own metering code.</p>
   </Section>
 
-  <Section idx="03" title="The gain stage" headingId="h-trim">
+  <Section idx="04" title="The gain stage" headingId="h-trim">
     <div class="trim trim-solo">
       <div>
         <p class="trim-range" aria-label="TRIM range: −60 to +12 dB"><span>−60</span><span class="to">to</span><span>+12</span><span class="db">dB</span></p>
@@ -184,7 +226,7 @@ const callouts = [
     </div>
   </Section>
 
-  <Section idx="04" title="Built for the session" headingId="h-session" id="session">
+  <Section idx="05" title="Built for the session" headingId="h-session" id="session">
     <p class="lede">Readings hold for the whole session. <span class="dim">Controls follow the way you mix and master.</span></p>
 
     <div class="tables session-tables">
@@ -220,7 +262,7 @@ const callouts = [
     </div>
   </Section>
 
-  <Section idx="05" title="Performance" headingId="h-perf" id="performance">
+  <Section idx="06" title="Performance" headingId="h-perf" id="performance">
     <p class="lede">A meter is open all session, on every track. <span class="dim">So Vekt is built to stay out of the way.</span></p>
 
     <div class="tables">
@@ -240,7 +282,7 @@ const callouts = [
     <p class="ballistics-note">Measured on a MacBook Pro (Apple M1 Pro), macOS 26, in REAPER at 48 kHz with a 512-sample buffer, playing a music track, windows on a standard-resolution display. CPU is the host's total CPU time compared with the same session without Vekt, measured back to back and repeated. Your numbers will differ with your computer, host and buffer size.</p>
   </Section>
 
-  <Section idx="06" title="Industrial design" headingId="h-design" id="design">
+  <Section idx="07" title="Industrial design" headingId="h-design" id="design">
     <p class="lede">Display only, by design. <span class="dim">No appearance setting can move a measurement.</span></p>
     <p class="body design-body style-lede">Level colours keep their meaning at the same dB stops in every theme and palette, Colorblind-safe included. A meter stays in view for every hour of a session, so its face is part of the instrument, not a cover over it. Vekt's face is designed the way a hardware front panel is: real materials, one consistent light, and readings that stay legible in every finish.</p>
 
@@ -262,7 +304,7 @@ const callouts = [
     </div>
   </Section>
 
-  <Section idx="07" title="Customisation" headingId="h-custom" id="appearance">
+  <Section idx="08" title="Customisation" headingId="h-custom" id="appearance">
     <p class="lede">Six curated themes. <span class="dim">Every element adjustable.</span></p>
     <p class="body yours-body">Each theme is a starting point. Every appearance element can be changed from the settings menu, and changes are remembered per theme. <strong>Reset appearance to theme</strong> returns to the curated look.</p>
 
@@ -283,7 +325,7 @@ const callouts = [
     <p class="acc-more"><a class="more" href={appearanceHref}>Every appearance option, in the manual</a></p>
   </Section>
 
-  <Section idx="08" title="How buying works" headingId="h-buy">
+  <Section idx="09" title="How buying works" headingId="h-buy">
     <p class="lede">One purchase. Yours to keep. <span class="dim">Offline activation by key file. No account.</span></p>
 
     <div class="plate" style="margin-top:clamp(44px,5vw,72px)">
@@ -300,7 +342,7 @@ const callouts = [
     </div>
   </Section>
 
-  <Section idx="09" title="Specifications" headingId="h-formats" id="specs">
+  <Section idx="10" title="Specifications" headingId="h-formats" id="specs">
     <ul class="formats"><li>VST3</li><li>AU</li><li>Standalone</li></ul>
     <p class="compat">macOS 11 or later, on Apple silicon. Tested in REAPER (VST3); testing in other hosts is in progress.</p>
     <dl class="spec-rows">
@@ -339,6 +381,18 @@ const callouts = [
     background: #eef4f6; box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.75), 0 2px 6px rgba(0, 0, 0, 0.6);
   }
   .measure-keyed .k { color: var(--ice); }
+  /* the face key, lit: the circle, the row and the face zone of one reading (theme gem accent; no layout shift) */
+  button.callout { border: 0; padding: 0; cursor: pointer; transition: background-color 0.18s ease-out, color 0.18s ease-out, box-shadow 0.18s ease-out; }
+  button.callout:focus-visible { outline: 2px solid var(--gem); outline-offset: 3px; }
+  .callout.is-on { background: var(--gem); color: #05090c; box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.75), 0 0 0 4px color-mix(in srgb, var(--gem) 45%, transparent), 0 0 14px var(--gem-glow); }
+  .zones { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .zones g { opacity: 0; transition: opacity 0.18s ease-out; }
+  .zones g.is-on { opacity: 1; filter: drop-shadow(0 0 6px var(--gem-glow)); }
+  .zones rect { fill: color-mix(in srgb, var(--gem) 10%, transparent); stroke: var(--gem); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .measure-keyed tbody tr[data-k] { cursor: default; transition: background-color 0.18s ease-out; }
+  .measure-keyed tbody tr.is-on { background: color-mix(in srgb, var(--gem) 8%, transparent); }
+  .measure-keyed tbody tr.is-on > .k { color: var(--gem); box-shadow: -10px 0 0 -8px var(--gem); }   /* a 2 px accent just left of the row: never over the key letter */
+  @media (prefers-reduced-motion: reduce) { button.callout, .zones g, .measure-keyed tbody tr[data-k] { transition: none; } }
   .read-more { display: flex; gap: 18px; margin-top: 8px; font: 500 var(--t-xs)/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }
   .read-more a { color: var(--muted); }
   .read-more a:hover { color: var(--ice); }
@@ -348,6 +402,7 @@ const callouts = [
   .ballistics-note { margin-top: 20px; color: var(--muted); font-size: var(--t-sm); max-width: 62ch; }
 
   .design-body { margin-top: 22px; }
+  .live-body { margin-top: 22px; max-width: 62ch; }
 
   /* 06: one short summary per group instead of an option-by-option list */
   .opt-groups .opt-sum { font-size: var(--t-sm); line-height: 1.55; }
@@ -360,6 +415,7 @@ const callouts = [
   @media (max-width: 640px) {
     /* the phone restack hides table keys; this table's keys point at the face, so keep them inline */
     .measure-keyed .k { display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin: 2px 10px 0 0; border-radius: 50%; background: #eef4f6; color: #0b1014; font-weight: 600; float: left; }
+    .measure-keyed tbody tr.is-on > .k { background: var(--gem); color: #05090c; box-shadow: 0 0 0 3px color-mix(in srgb, var(--gem) 35%, transparent); }
     .ballistics td[data-l] { display: flex; justify-content: space-between; gap: 16px; }
     .ballistics td[data-l]::before { content: attr(data-l); font: 500 var(--t-xs)/1.6 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
   }

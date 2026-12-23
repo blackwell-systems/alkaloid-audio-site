@@ -1,0 +1,123 @@
+---
+/* Vekt, live in the page: the real metering engine (WebAssembly, in an AudioWorklet) measuring audio the visitor
+   plays, drawn as a simplified copy of the Vekt face. Everything is local: the demo clip is a static file, a dropped
+   file is played from a local object URL, and only the meter's readings move between the audio thread and the page.
+
+   Lazy by design: the HTML and CSS ship with the page; the controller script (/vekt-live/vekt-live.js, ~25 KB) loads
+   when this section nears the screen (its ?v= matches VERSION inside it), and the engine (vekt.wasm, ~54 KB), the worklet and the audio load only when
+   the visitor presses Play or picks a file. The current finish's fader head (~2-13 KB) loads with the controller. */
+interface Props { demoName?: string }
+const { demoName = 'Demo track' } = Astro.props;
+---
+<div class="vl" data-vl data-demo-name={demoName}>
+  <div class="vl-face">
+    <div class="vl-canvas">
+      <canvas width="452" height="620" role="img"
+              aria-label="Vekt's meter, drawn live in this page: the TRIM fader, left and right level ladders with peak readouts and clip lamps, the dynamic range meter, RMS, true peak, PLR and PSR readouts, and the stereo correlation strip."></canvas>
+      <div class="vl-trim-hit" data-vl-trim aria-hidden="true"></div>
+      <input class="vl-sr vl-trim-input" type="range" min="-60" max="12" step="0.1" value="0" aria-label="TRIM, in dB" aria-valuetext="0.0 dB" data-vl-trim-input>
+    </div>
+    <p class="vl-sr" data-vl-sr>Press Play the demo, or choose an audio file, to start the meter.</p>
+  </div>
+
+  <div class="vl-side">
+    <div class="vl-keys">
+      <button type="button" class="key vl-demo" data-vl-demo><span class="lamp" aria-hidden="true"></span>Play the demo</button>
+      <button type="button" class="vl-btn" data-vl-pause disabled>Play</button>
+      <button type="button" class="vl-btn" data-vl-reset>Reset</button>
+    </div>
+
+    <label class="vl-drop" data-vl-drop>
+      <input type="file" accept="audio/*,.wav,.aif,.aiff,.flac,.mp3,.m4a,.aac,.ogg,.opus" data-vl-file>
+      <span class="label">Your track</span>
+      <span class="vl-drop-main">Drop an audio file here, or <span class="vl-choose">choose a file</span>.</span>
+      <span class="vl-drop-sub">It stays on your device. Nothing is uploaded.</span>
+    </label>
+
+    <p class="vl-status label" data-vl-status aria-live="polite">Press play to start the meter.</p>
+
+    <dl class="spec-rows vl-specs">
+      <div><dt class="label">Your audio</dt><dd>Played and measured inside your browser. Nothing is uploaded, and no part of it is sent anywhere.</dd></div>
+      <div><dt class="label">The engine</dt><dd>Vekt's own metering code, compiled to WebAssembly: the code the accuracy certificate tests, with Vekt's default settings (Fast ballistics, Short peak hold, 600 ms RMS window, true peak at 4x).</dd></div>
+      <div><dt class="label">TRIM</dt><dd>The real gain stage, as in the plugin: −60 to +12 dB, and it changes what you hear. Drag the fader, or drag its value for fine steps. Double-click returns it to 0.</dd></div>
+      <div><dt class="label">In a browser</dt><dd>The meter reads the audio as your browser decodes and plays it, so a reading can differ slightly from the same file in your DAW. This view is simplified: The scale modes and the appearance options are in the plugin.</dd></div>
+    </dl>
+  </div>
+
+  <audio preload="none" playsinline></audio>
+  <noscript><p class="vl-noscript">The live meter needs JavaScript.</p></noscript>
+</div>
+
+<script is:inline>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  if (!root || !('AudioWorkletNode' in window) || !('WebAssembly' in window)) {
+    if (root) { root.classList.add('vl-unsupported'); var s = root.querySelector('[data-vl-status]'); if (s) s.textContent = 'This browser cannot run the live meter.'; }
+    return;
+  }
+  var started = false;
+  function start() {
+    if (started) return; started = true;
+    import('/vekt-live/vekt-live.js?v=3').then(function (m) { m.mount(root, { base: '/vekt-live/', demoName: root.getAttribute('data-demo-name') }); })
+      .catch(function () { var s = root.querySelector('[data-vl-status]'); if (s) s.textContent = 'The live meter could not load.'; });
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); start(); } }, { rootMargin: '300px 0px' });
+    io.observe(root);
+  } else start();
+  root.addEventListener('pointerdown', start, { once: true, capture: true });
+  root.addEventListener('focusin', start, { once: true });
+})();
+</script>
+
+<style>
+  .vl { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 56px); align-items: start; margin-top: clamp(44px, 5vw, 72px); }
+  /* the chassis: the theme's own finish around the black meter enclosure (follows the finish picker via --well-img) */
+  .vl-face {
+    position: relative; padding: clamp(8px, 1.6vw, 18px); border-radius: 12px; max-width: 540px; width: 100%;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--well-tint) 20%, transparent), color-mix(in srgb, var(--well-tint) 45%, transparent)), var(--well-img) center / cover no-repeat, var(--well-floor);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.85), 0 18px 40px -12px rgba(0, 0, 0, 0.85), inset 0 1px 0 color-mix(in srgb, var(--ice) 7%, transparent);
+  }
+  .vl-canvas { position: relative; }
+  .vl-trim-hit { position: absolute; touch-action: none; cursor: ns-resize; }   /* over the TRIM column only, so the page still scrolls over the meters */
+  .vl-face canvas { display: block; width: 100%; height: auto; aspect-ratio: 452 / 620; border-radius: 8px; background: #050608; box-shadow: 0 0 0 1px #000, 0 6px 18px -6px rgba(0, 0, 0, 0.9); }
+  .vl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .vl-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 440px; }
+  .vl-keys .vl-demo { grid-column: 1 / -1; }
+  .vl-btn {
+    min-height: 50px; padding: 0 22px; border-radius: 6px; cursor: pointer;
+    font: 600 var(--t-sm)/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ice);
+    background: linear-gradient(180deg, var(--card-2), var(--card)); border: 1px solid var(--border);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ice) 6%, transparent), 0 6px 14px -8px rgba(0, 0, 0, 0.9);
+  }
+  .vl-btn:hover:not(:disabled) { border-color: color-mix(in srgb, var(--ice) 30%, var(--border)); }
+  .vl-btn:disabled { color: var(--faint); cursor: default; }
+  .vl-demo { border: 0; cursor: pointer; }
+  .vl-btn:focus-visible, .vl-demo:focus-visible, .vl-drop:focus-within { outline: 2px solid var(--gem); outline-offset: 3px; }
+
+  .vl-drop {
+    position: relative; display: grid; gap: 6px; margin-top: 24px; padding: 22px 22px 20px; cursor: pointer;
+    border: 1px dashed color-mix(in srgb, var(--tick) 45%, transparent); border-radius: 6px;
+    background: linear-gradient(180deg, var(--card-2), var(--card));
+  }
+  .vl-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+  .vl-drop.vl-over { border-style: solid; border-color: var(--gem); box-shadow: 0 0 0 1px var(--gem), 0 0 18px var(--gem-glow); }
+  .vl-drop-main { color: var(--ice); font-size: var(--t-md); }
+  .vl-choose { color: var(--gem); text-decoration: underline; text-underline-offset: 3px; }
+  .vl-drop-sub { color: var(--muted); font-size: var(--t-sm); }
+
+  .vl-status { margin-top: 18px; min-height: 1.45em; color: var(--value); }
+  .vl-specs { margin-top: 26px; }
+  .vl-noscript { color: var(--muted); }
+  .vl-unsupported .vl-keys, .vl-unsupported .vl-drop { opacity: 0.4; pointer-events: none; }
+
+  @media (max-width: 860px) {
+    .vl { grid-template-columns: minmax(0, 1fr); }
+    .vl-face { justify-self: center; max-width: 480px; }
+  }
+  @media (max-width: 640px) {
+    .vl-keys { max-width: none; }
+    .vl-keys .vl-btn { padding: 0 12px; }
+  }
+</style>
