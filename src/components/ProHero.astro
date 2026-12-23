@@ -1,0 +1,99 @@
+---
+/* The Vekt Pro hero: the real Pro face (a flat still per finish) with the face's own motion layered over it.
+
+   Layers, in one stage sized to the still:
+     1. the still (AVIF / WebP, 1x / 2x), the only thing fetched at load; it follows the finish picker through
+        Base.astro's {slug} image sync;
+     2. the meters: a muted, looping H.264 clip of the same real face metering the same moment, cropped to the region
+        that moves and placed over that region of the still. Its first frame IS the still, so it fades in on a matching
+        state. Inserted by script after the page has loaded, only while the hero is on screen (paused off screen), and
+        never under prefers-reduced-motion. The animated WebP is the fallback if the video cannot play. 1x or 2x is
+        chosen by drawn size. Finishes without a clip (motion.themes) show the still only.
+   The clips come from tools/gen/vekt-pro-motion.sh (labs/VektProShots.h --motion), the stills from vekt-pro-shots.sh. */
+interface Props {
+  hero: { base: string; width: number; height: number; alt: string };
+  motion?: { base: string; themes: string[]; x: number; y: number; w: number; h: number; faceW: number; faceH: number } | null;
+  defaultSlug?: string;
+  class?: string;
+}
+const { hero, motion = null, defaultSlug = 'deep-ocean', class: cls = '' } = Astro.props;
+const at = (tpl: string, slug = defaultSlug) => tpl.split('{slug}').join(slug);
+const set = (b: string, ext: string) => `${b}-1x.${ext} 1x, ${b}-2x.${ext} 2x`;
+const box = motion
+  ? `left:${(motion.x / motion.faceW * 100).toFixed(4)}%;top:${(motion.y / motion.faceH * 100).toFixed(4)}%;width:${(motion.w / motion.faceW * 100).toFixed(4)}%;height:${(motion.h / motion.faceH * 100).toFixed(4)}%`
+  : '';
+---
+<figure class:list={['pro-hero', cls]}>
+  <div class="ph-stage" style={`aspect-ratio:${hero.width} / ${hero.height}`}>
+    <picture>
+      <source type="image/avif" srcset={set(at(hero.base), 'avif')} data-theme-srcset={set(hero.base, 'avif')}>
+      <img class="ph-still" src={`${at(hero.base)}-2x.webp`} srcset={set(at(hero.base), 'webp')} data-theme-src={`${hero.base}-2x.webp`} data-theme-srcset={set(hero.base, 'webp')}
+           width={hero.width} height={hero.height} alt={hero.alt} fetchpriority="high" decoding="async">
+    </picture>
+    {motion && <div class="ph-motion" style={box} aria-hidden="true"></div>}
+  </div>
+</figure>
+{motion && (
+<script is:inline define:vars={{ pm: motion }}>
+(function () {
+  var fig = document.currentScript.previousElementSibling;
+  var stage = fig.querySelector('.ph-stage'), still = fig.querySelector('.ph-still'), box = fig.querySelector('.ph-motion');
+  if (!stage || !still || !box) return;
+  var reduced = function () { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return true; } };
+  var loaded = document.readyState === 'complete', visible = false, cur = (window.vektTheme && window.vektTheme.get()) || 'deep-ocean', vid = null;
+  var url = function (slug, sfx) { return pm.base.split('{slug}').join(slug) + sfx; };
+  function stop() { box.classList.remove('on'); box.textContent = ''; box.dataset.slug = ''; vid = null; }
+  function show(slug) {
+    cur = slug;
+    if (box.dataset.slug === slug) return;
+    stop();
+    if (reduced() || !loaded || !visible || pm.themes.indexOf(slug) < 0) return;
+    box.dataset.slug = slug;
+    // pick the clip resolution for the drawn size: 2x once the face is drawn wider than the 1x clip's own pixels (retina desktop)
+    var lo = (window.devicePixelRatio || 1) * stage.clientWidth / pm.faceW <= 0.5, sfx = lo ? '-1x' : '';
+    var v = document.createElement('video'), done = false;
+    v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.preload = 'auto';
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+    var on = function () {
+      if (done || box.dataset.slug !== slug) return;
+      done = true;
+      var go = function () { if (box.dataset.slug === slug) requestAnimationFrame(function () { box.classList.add('on'); }); };
+      if (still.complete && still.naturalWidth) go(); else still.addEventListener('load', go, { once: true });
+    };
+    var fallback = function () {
+      if (done || box.dataset.slug !== slug) return;
+      var im = new Image(); im.alt = ''; im.decoding = 'async';
+      im.onload = on; im.src = url(slug, '-1x.webp');   // one fallback size (the 2x WebP is ~5 MB)
+      if (v.parentNode) v.parentNode.replaceChild(im, v);
+      vid = null;
+    };
+    v.addEventListener('playing', on, { once: true });
+    v.addEventListener('error', fallback, { once: true });
+    v.src = url(slug, sfx + '.mp4');
+    box.appendChild(v); vid = v;
+    var pr = v.play && v.play();
+    if (pr && pr.catch) pr.catch(function (e) { if (!e || e.name !== 'AbortError') fallback(); });
+  }
+  // play only on screen: the first sighting loads the clip, later ones resume it
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      visible = es[es.length - 1].isIntersecting;
+      if (visible) { if (vid) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); } else show(cur); }
+      else if (vid) vid.pause();
+    }, { threshold: 0.15 }).observe(stage);
+  } else visible = true;
+  addEventListener('load', function () { loaded = true; show(cur); });
+  window.proHero = { sync: function (slug) { show(slug); } };
+})();
+</script>
+)}
+
+<style>
+  .pro-hero { margin: 0; }
+  .ph-stage { position: relative; width: 100%; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.9), 0 0 0 2px color-mix(in srgb, var(--ice) 6%, transparent), 0 18px 40px -12px rgba(0, 0, 0, 0.85); }
+  .ph-still { display: block; width: 100%; height: auto; }
+  .ph-motion { position: absolute; opacity: 0; pointer-events: none; }
+  .ph-motion.on { opacity: 1; transition: opacity 0.6s ease-out; }
+  .ph-motion :global(video), .ph-motion :global(img) { display: block; width: 100%; height: 100%; }
+  @media (prefers-reduced-motion: reduce) { .ph-motion { display: none; } }
+</style>

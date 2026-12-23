@@ -112,6 +112,7 @@ function sync(glide) {
     if (ss) { ss = ss.split('{slug}').join(cur); if (el.getAttribute('srcset') !== ss) el.setAttribute('srcset', ss); }
   });
   if (window.vektHero) window.vektHero.sync(cur, glide && !still());
+  if (window.proHero) window.proHero.sync(cur);
   document.querySelectorAll('[data-vekt-finish]').forEach(function (el) { el.textContent = t.finish; });
   document.querySelectorAll('[data-vekt-name]').forEach(function (el) { el.textContent = t.name; });
   document.querySelectorAll('[data-vekt-pos]').forEach(function (el) { el.textContent = (t.i + 1) + ' / ' + vtThemes.length; });

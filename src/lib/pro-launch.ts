@@ -27,21 +27,21 @@ export const pro = {
     /** a Pro-stamped accuracy certificate generated from the Pro build (enables the Accuracy section + hero line) */
     proCertificate: false,
     /** TRIM automatable from the host and saved with the project */
-    trimAutomation: false,
+    trimAutomation: true,    // Pro FACTS 2026-12-23 (owner-approved)
     /** latency, channel layouts, closed-window recording, remembered settings (Pro manual §13) */
-    sessionBehaviour: false,
+    sessionBehaviour: true,  // as trimmed to Pro FACTS 2026-12-23 (no general 'settings remembered')
     /** "Display only: no appearance setting can move a measurement" added to Pro FACTS */
-    displayOnly: false,
+    displayOnly: true,       // Pro FACTS 2026-12-23
   },
 
   /** e.g. ['VST3', 'AU', 'Standalone'] once confirmed for Pro */
-  formats: null as string[] | null,
+  formats: ['VST3', 'AU', 'Standalone'] as string[] | null,
   /** e.g. 'macOS 11 or later, on Apple silicon.' once confirmed for Pro */
-  compat: null as string | null,
+  compat: 'macOS 11 or later, on Apple silicon.' as string | null,   // no tested host for Pro yet (FACTS)
   /** where Vekt owners redeem the upgrade, if the store has a page for it */
   upgradeHref: null as string | null,
   /** the public Vekt Pro manual and certificate pages, once they exist (they also join the product bar) */
-  manualHref: '/vekt-pro/manual/' as string | null,
+  manualHref: '/vekt-pro/manual/' as string | null,   // the Pro manual page (pro-manual's site patch)
   certificateHref: null as string | null,
   /** Real stills of the Pro face (tools/gen/vekt-pro-shots.sh: the real face fed programme audio, never a mock-up).
       `{slug}` is the theme slug: the hero follows the site's finish picker. Files: <base>-1x/-2x .avif/.webp.
@@ -50,6 +50,13 @@ export const pro = {
     base: '/img/pro/vektpro-{slug}-loudness', width: 1272, height: 1150,
     alt: "Vekt Pro's real interface with the analysis pane open on the loudness view: Dynamics Fit and integrated loudness against the Generic Streaming target, the TRIM fader, the left and right level ladders around the dynamic range meter, the momentary, short-term, loudness range, true peak, PLR and PSR readouts, and the loudness history graph against the target line.",
   } as { base: string; width: number; height: number; alt: string } | null,
+  /** The hero's motion: a muted loop of the same real face metering the same moment (tools/gen/vekt-pro-motion.sh),
+      cropped to the region that moves (x/y/w/h in the 2x still's pixels). Finishes not listed show the still only.
+      Files: <base>.mp4 (2x), <base>-1x.mp4, <base>-1x.webp (fallback). null = no motion. */
+  heroMotion: {
+    base: '/img/pro/vektpro-{slug}-meters', themes: ['deep-ocean'],
+    x: 168, y: 192, w: 2276, h: 1920, faceW: 2544, faceH: 2300,
+  } as { base: string; themes: string[]; x: number; y: number; w: number; h: number; faceW: number; faceH: number } | null,
   /** the analysis pane of each view (default theme), cropped from the same real stills; each opens the full window
       for that view in a lightbox. null = no figures */
   viewImages: {
