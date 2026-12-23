@@ -25,8 +25,13 @@ const t = certificateTally();
   <Section idx="02" title="Installation" headingId="h-install" id="installation">
     <dl class="spec-rows">
       <div><dt class="label">Formats</dt><dd class="readout">VST3 / AU / Standalone</dd></div>
-      <div><dt class="label">Compatibility</dt><dd><span class="ph">[OS / DAW compatibility: to be confirmed]</span></dd></div>
-      <div><dt class="label">Guide</dt><dd><span class="ph">[Installation guide: to be written]</span></dd></div>
+      <div><dt class="label">System</dt><dd>macOS 11 or later, on Apple silicon.</dd></div>
+      <div><dt class="label">Hosts</dt><dd>Tested in REAPER (VST3). Testing in other hosts is in progress.</dd></div>
+      <div><dt class="label">VST3</dt><dd><span class="readout">Library/Audio/Plug-Ins/VST3</span></dd></div>
+      <div><dt class="label">AU</dt><dd><span class="readout">Library/Audio/Plug-Ins/Components</span></dd></div>
+      <div><dt class="label">Standalone</dt><dd>The Vekt app goes in Applications.</dd></div>
+      <div><dt class="label">Library</dt><dd>Either Library folder works. The one at the top level of your disk serves every user; the one in your home folder serves only you.</dd></div>
+      <div><dt class="label">In your DAW</dt><dd>Vekt is listed as Vekt, by Alkaloid Audio, an audio effect for mono or stereo tracks. If it does not appear, rescan your plug-ins.</dd></div>
     </dl>
   </Section>
 
@@ -35,7 +40,11 @@ const t = certificateTally();
     <dl class="spec-rows">
       <div><dt class="label">Licence</dt><dd>Perpetual. One purchase, yours to keep.</dd></div>
       <div><dt class="label">Activation</dt><dd>Vekt activates with a licence key file.</dd></div>
-      <div><dt class="label">Steps</dt><dd><span class="ph">[Activation steps: to be written]</span></dd></div>
+      <div><dt class="label">Key file</dt><dd>Your key file comes with your purchase email.</dd></div>
+      <div><dt class="label">Steps</dt><dd>Open Vekt. Until it is unlocked, its window shows the unlock screen. Drop the key file anywhere on the window, or press Choose file and select it. Or copy the key text and press Paste key.</dd></div>
+      <div><dt class="label">Scope</dt><dd>One activation unlocks every copy of Vekt on that Mac, in every format.</dd></div>
+      <div><dt class="label">Stored in</dt><dd><span class="readout">~/Library/Application Support/Alkaloid Audio/Vekt.license</span>. Never in a project or preset.</dd></div>
+      <div><dt class="label">Until then</dt><dd>Audio passes through untouched and nothing is metered.</dd></div>
     </dl>
   </Section>
 
@@ -46,7 +55,7 @@ const t = certificateTally();
       <tbody>
         <tr><th scope="row">Is there a trial?</th><td>No. There is no time-limited demo. Every purchase is covered by a 30-day money-back guarantee instead. See <a href="/refunds/">Refunds</a>.</td></tr>
         <tr><th scope="row">Does Vekt show LUFS?</th><td>No. Vekt does not display a LUFS reading. Loudness is computed internally to derive PLR and PSR, and that engine is verified against the published standards.</td></tr>
-        <tr><th scope="row">Which formats?</th><td>VST3, AU and Standalone. <span class="ph">[OS / DAW compatibility: to be confirmed]</span></td></tr>
+        <tr><th scope="row">Which formats?</th><td>VST3, AU and Standalone, on macOS 11 or later with Apple silicon. Tested in REAPER (VST3); testing in other hosts is in progress. See <a href="#installation">Installation</a>.</td></tr>
         <tr><th scope="row">Is the licence perpetual?</th><td>Yes. One purchase, yours to keep.</td></tr>
         <tr><th scope="row">Do I need an account?</th><td>No. Vekt activates offline with a licence key file. No account, and no internet connection needed in the plugin.</td></tr>
         <tr><th scope="row">Is there a manual?</th><td>Yes. <a href="/vekt/manual/">Read the Vekt manual</a>, or <a href="/vekt/vekt-manual.pdf" download>download it as a PDF</a>. Its primer on metering also stands on its own, whether or not you own Vekt: <a href="/learn/level-loudness-dynamics/">Understanding level, loudness and dynamics</a>.</td></tr>
