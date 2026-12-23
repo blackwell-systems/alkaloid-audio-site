@@ -24,6 +24,7 @@ const DIST = path.join(ROOT, 'dist');
 const SITE = 'https://alkaloidaudio.com';
 const DOCS = [
   { page: '/vekt/manual/', out: 'vekt/vekt-manual.pdf' },
+  { page: '/vekt-pro/manual/', out: 'vekt-pro/vekt-pro-manual.pdf' },
   { page: '/learn/level-loudness-dynamics/', out: 'learn/level-loudness-dynamics.pdf' },
 ];
 const FONTS = ['/fonts/Geist-Regular.ttf', '/fonts/Geist-Medium.ttf', '/fonts/GeistMono-Medium.ttf'];

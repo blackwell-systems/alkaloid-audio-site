@@ -922,6 +922,7 @@ figcaption .cap { color: var(--value); font-size: var(--t-sm); text-align: right
 /* Manual figures (generated from the plugin's code; light-background charts, shown as cards) */
 img.manual-fig { display: block; width: 100%; max-width: 760px; height: auto; margin: 1.5rem auto 0.75rem; border-radius: 6px; background: #fff; }
 img.manual-fig[src*="vekt-face-annotated"] { max-width: 560px; }
+img.manual-fig[src*="vektpro-strip"] { max-width: 340px; }   /* the Vekt Pro strip, pane folded: a tall portrait still */
 
 /* the gain-stage section without its figure crop (owner 2026-12-23): one column */
 .trim.trim-solo { grid-template-columns: minmax(0, 1fr); max-width: 760px; }

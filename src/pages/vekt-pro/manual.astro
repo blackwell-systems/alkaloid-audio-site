@@ -1,0 +1,20 @@
+---
+/* The Vekt Pro user manual: data/vekt-pro-manual.md, rendered by the shared ManualPage. That file is written by the
+   product repo's manual sync, which publishes only the passages Pro FACTS allows (never edit it here). Unlisted with
+   the Pro page while it is (proNoindex). */
+import ManualPage from '../../components/ManualPage.astro';
+import { readManual } from '../../lib/manual';
+import { proNoindex } from '../../lib/pro-launch';
+
+const manual = readManual('vekt-pro');
+---
+<ManualPage
+  manual="vekt-pro"
+  current="vekt-pro-manual"
+  title="Vekt Pro user manual. Alkaloid Audio"
+  description={`${manual.title}. ${manual.tagline} Quick start, every reading on the face, delivery targets and Dynamics Fit, the loudness history and event timeline, the stereo and spectrum views, settings, and activation.`}
+  product={{ name: 'Vekt Pro', href: '/vekt-pro/' }}
+  pdfUrl="/vekt-pro/vekt-pro-manual.pdf"
+  edition="Vekt Pro 1.0"
+  noindex={proNoindex()}
+/>

@@ -125,4 +125,5 @@
 @media print {
   img.manual-fig { max-width: 150mm; break-inside: avoid; page-break-inside: avoid; }
   img.manual-fig[src*="vekt-face-annotated"] { max-width: 105mm; }
+  img.manual-fig[src*="vektpro-strip"] { max-width: 52mm; }
 }

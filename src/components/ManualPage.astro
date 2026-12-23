@@ -1,0 +1,76 @@
+---
+/* A product user manual page: every word is read at build time from the product's manual file (src/lib/manual.ts,
+   the audited manual that ships with the product) and rendered section by section, so a refreshed manual needs no
+   hand edits. Vekt's and Vekt Pro's manual pages are thin wrappers over this. The printable edition is generated
+   from the built page by scripts/build-pdf.mjs. */
+import Base from '../layouts/Base.astro';
+import Section from './Section.astro';
+import PrintCover from './PrintCover.astro';
+import { readManual, primerOf, renderMarkdown, type ManualId } from '../lib/manual';
+
+interface Props {
+  manual: ManualId;
+  /** Base.astro's `current` for this page (selects the product bar) */
+  current: 'manual' | 'vekt-pro-manual';
+  title: string;
+  description: string;
+  /** the product: its name (eyebrow, print cover) and its overview page */
+  product: { name: string; href: string };
+  /** the PDF this page prints to (scripts/build-pdf.mjs DOCS) */
+  pdfUrl: string;
+  /** e.g. "Vekt 1.0": the print cover and the PDF footer */
+  edition: string;
+  /** Vekt's manual carries the primer as its section 6 and says so there */
+  primerAside?: boolean;
+  noindex?: boolean;
+}
+const { manual: id, current, title, description, product, pdfUrl, edition, primerAside = false, noindex = false } = Astro.props;
+
+const manual = readManual(id);
+const primerN = primerAside ? primerOf(manual).n : -1;
+const byN = new Map(manual.sections.map((s) => [s.n, s]));
+const sectionHref = (n: number) => (byN.has(n) ? `#${byN.get(n)!.id}` : undefined);
+const rendered = manual.sections.map((s) => ({
+  ...s,
+  html: renderMarkdown(s.md, { idPrefix: `s${s.n}`, sectionHref, figureBase: manual.figures }),
+}));
+const PRIMER_URL = '/learn/level-loudness-dynamics/';
+---
+<Base current={current} title={title} description={description} noindex={noindex}>
+
+  <style is:inline set:html={`@page { @bottom-left { content: "${edition} user manual"; } }`} />
+  <PrintCover kicker={product.name} title="User manual" sub={manual.tagline} version={edition} />
+
+  <section class="doc-intro" aria-labelledby="page-title">
+    <div class="wrap grid">
+      <div class="doc-intro-body">
+        <p class="label doc-eyebrow"><a href={product.href}>{product.name}</a><span aria-hidden="true"> / </span>Manual</p>
+        <h1 id="page-title" class="lede">{manual.title}. <span class="dim">{manual.tagline}</span></h1>
+        <p class="doc-pdf"><a class="more" href={pdfUrl} download>Download PDF</a></p>
+
+        <nav class="doc-toc" aria-label="Manual contents">
+          <p class="label">Contents</p>
+          <ol>
+            {manual.sections.map((s) => (
+              <li><a href={`#${s.id}`}><span class="n">{s.idx}</span><span class="t">{s.title}</span><span class="lead" aria-hidden="true"></span><span class="pg" data-toc-page={s.id}></span></a></li>
+            ))}
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  {rendered.map((s) => (
+    <Section idx={s.idx} title={s.title} headingId={`h-${s.id}`} id={s.id}>
+      {s.n === primerN && (
+        <p class="aside doc-aside"><span class="lamp off" aria-hidden="true"></span><span>This primer also lives on its own page, for anyone who does not own Vekt: <a href={PRIMER_URL}>Understanding level, loudness and dynamics</a>.</span></p>
+      )}
+      <div class="prose" set:html={s.html} />
+    </Section>
+  ))}
+
+  <div class="wrap grid">
+    <p class="doc-more"><a class="more" href={product.href}>Back to {product.name}</a></p>
+  </div>
+
+</Base>

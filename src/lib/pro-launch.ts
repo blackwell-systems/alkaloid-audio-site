@@ -41,7 +41,7 @@ export const pro = {
   /** where Vekt owners redeem the upgrade, if the store has a page for it */
   upgradeHref: null as string | null,
   /** the public Vekt Pro manual and certificate pages, once they exist (they also join the product bar) */
-  manualHref: null as string | null,
+  manualHref: '/vekt-pro/manual/' as string | null,
   certificateHref: null as string | null,
   /** Real stills of the Pro face (tools/gen/vekt-pro-shots.sh: the real face fed programme audio, never a mock-up).
       `{slug}` is the theme slug: the hero follows the site's finish picker. Files: <base>-1x/-2x .avif/.webp.
