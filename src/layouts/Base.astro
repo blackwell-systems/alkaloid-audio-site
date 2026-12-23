@@ -15,7 +15,7 @@ interface Props {
   title: string;
   description: string;
   masthead?: 'emblem' | 'signature';
-  current?: 'home' | 'vekt' | 'manual' | 'support';
+  current?: 'home' | 'vekt' | 'accuracy' | 'manual' | 'learn' | 'support';
   ogImage?: string;
   ogImageAlt?: string;
   /* false on a page that closes with its own large maker's plate, so the footer doesn't repeat it */
@@ -30,6 +30,9 @@ const {
   ogImageAlt = 'The Vekt plugin window in its midnight leather finish.',
   footerPlate = true,
 } = Astro.props;
+/* The masthead is company-level (products, the primer, support). A product's own pages (overview, accuracy,
+   manual, buy) get a product bar under it, so a product's sections never sit in the company header. */
+const inVekt = current === 'vekt' || current === 'accuracy' || current === 'manual';
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImageUrl = new URL(ogImage, Astro.site);
@@ -143,9 +146,8 @@ addEventListener('pageshow', function (e) {
     )}
     <nav aria-label="Primary">
       <ul class="nav">
-        <li><a href="/vekt/" aria-current={current === 'vekt' ? 'page' : undefined}>Vekt</a></li>
-        <li class="opt"><a href="/vekt/#accuracy">Accuracy</a></li>
-        <li><a href="/vekt/manual/" aria-current={current === 'manual' ? 'page' : undefined}>Manual</a></li>
+        <li><a href="/vekt/" aria-current={inVekt ? 'page' : undefined}>Vekt</a></li>
+        <li class="opt"><a href="/learn/level-loudness-dynamics/" aria-current={current === 'learn' ? 'page' : undefined}>Learn</a></li>
         <li><a href="/support/" aria-current={current === 'support' ? 'page' : undefined}>Support</a></li>
         <li class="finish-pick">
           <button type="button" class="finish-btn" aria-haspopup="true" aria-expanded="false" aria-controls="finish-menu" aria-label="Choose a finish">
@@ -164,6 +166,19 @@ addEventListener('pageshow', function (e) {
     </nav>
   </div>
   <div class="masthead-rule"><hr class="hair"></div>
+  {inVekt && (
+    <nav class="productbar" aria-label="Vekt">
+      <div class="wrap">
+        <a class="pb-name" href="/vekt/">Vekt</a>
+        <ul>
+          <li><a href="/vekt/" aria-current={current === 'vekt' ? 'page' : undefined}>Overview</a></li>
+          <li><a href="/vekt/accuracy/" aria-current={current === 'accuracy' ? 'page' : undefined}>Accuracy</a></li>
+          <li><a href="/vekt/manual/" aria-current={current === 'manual' ? 'page' : undefined}>Manual</a></li>
+          <li><a class="pb-buy" href="/vekt/#buy">Buy</a></li>
+        </ul>
+      </div>
+    </nav>
+  )}
 </header>
 
 <main id="main">
