@@ -91,6 +91,7 @@ const { demoName = 'Demo track' } = Astro.props;
     background: linear-gradient(180deg, var(--card-2), var(--card)); border: 1px solid var(--border);
     box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ice) 6%, transparent), 0 6px 14px -8px rgba(0, 0, 0, 0.9);
   }
+  .vl-btn { transition: border-color 0.15s, color 0.15s; }
   .vl-btn:hover:not(:disabled) { border-color: color-mix(in srgb, var(--ice) 30%, var(--border)); }
   .vl-btn:disabled { color: var(--faint); cursor: default; }
   .vl-demo { border: 0; cursor: pointer; }

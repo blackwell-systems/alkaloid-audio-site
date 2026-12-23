@@ -4,11 +4,11 @@
    lamp (the sapphire gem), well (the one recessed leather well), key (machined silver).
    Every borrowed element below is composed from these, never styled on its own terms. */
 
-@font-face { font-family: "Geist"; src: url("/fonts/Geist-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Geist"; src: url("/fonts/Geist-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
-@font-face { font-family: "Geist Mono"; src: url("/fonts/GeistMono-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Geist Mono"; src: url("/fonts/GeistMono-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
-@font-face { font-family: "Geist Mono"; src: url("/fonts/GeistMono-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("/fonts/Geist-Regular.woff2") format("woff2"), url("/fonts/Geist-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("/fonts/Geist-Medium.woff2") format("woff2"), url("/fonts/Geist-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("/fonts/GeistMono-Regular.woff2") format("woff2"), url("/fonts/GeistMono-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("/fonts/GeistMono-Medium.woff2") format("woff2"), url("/fonts/GeistMono-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("/fonts/GeistMono-SemiBold.woff2") format("woff2"), url("/fonts/GeistMono-SemiBold.ttf") format("truetype"); font-weight: 600; font-style: normal; font-display: swap; }
 
 /* ------------------------------------------------------------------
    Tokens: the Deep Ocean theme, read off the product
@@ -929,3 +929,60 @@ img.manual-fig[src*="vektpro-strip"] { max-width: 340px; }   /* the Vekt Pro str
 
 /* the gain-stage section without its figure crop (owner 2026-12-23): one column */
 .trim.trim-solo { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
+
+/* ==================================================================
+   Polish pass (2026-12-23): small corrections, grouped here so each is easy to find and to revert.
+   ================================================================== */
+/* the page ground reaches the overscroll area in every finish; scrollbars and text selection take the finish too */
+html { background-color: var(--ground); scrollbar-color: var(--faint) var(--ground); -webkit-tap-highlight-color: color-mix(in srgb, var(--gem) 14%, transparent); }
+::selection { background: color-mix(in srgb, var(--gem) 32%, transparent); color: var(--ink); }
+
+/* paragraphs avoid a stranded last word; small headings balance their lines */
+.body, .prose p, .prose li, .cat td, .notes p, .terms dd p, .spec-rows dd, .facts dd, .cert-foot, .acc-note, .buy-note { text-wrap: pretty; }
+.prose h3, .terms dd h3, .selector-wrap h3 { text-wrap: balance; }
+/* the refund link never splits across two lines */
+.buy-note a { white-space: nowrap; }
+
+/* tables set side by side keep their own row heights (the shorter one no longer stretches its rows to match) */
+.tables { align-items: start; }
+/* a table that follows a table group keeps the group's spacing */
+.tables + .cat, .tables + .pending { margin-top: clamp(56px, 6vw, 88px); }
+/* a chip that wraps keeps readable line spacing (same height on one line) */
+.chips li { line-height: 1.3; padding-block: 6px; }
+
+/* small text links: a 44 px hit area without changing how they look */
+.nav a, .productbar ul a, .productbar .pb-name, .colophon nav a, .more, .read-more a, .doc-eyebrow a, .finish-btn { position: relative; }
+.nav a::after, .productbar ul a::after, .productbar .pb-name::after, .colophon nav a::after, .more::after, .read-more a::after, .doc-eyebrow a::after, .finish-btn::after { content: ""; position: absolute; inset: -8px -4px; }
+.nav a::after { inset-block: -4px; }
+.finish-menu a::after { content: none; }
+
+/* the finish button: the same focus ring as every other control, and a hover that glides like the links */
+.finish-btn { transition: color 0.15s, border-color 0.15s; }
+.finish-btn:focus-visible { outline: 2px solid var(--gem); outline-offset: 3px; }
+.finish-menu a { transition: background-color 0.15s, color 0.15s; }
+@media (prefers-reduced-motion: no-preference) {
+  .finish-menu:not([hidden]) { animation: fm-in 0.14s ease-out; transform-origin: top right; }
+}
+@keyframes fm-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+/* home: the product figure stays in view beside its (taller) text column, like the section index does */
+@media (min-width: 861px) {
+  .feature > figure { position: sticky; top: 32px; }
+}
+
+@media (max-width: 640px) {
+  /* the product bar stays on one line: tighter tracking, and it scrolls sideways on the narrowest phones */
+  .productbar ul { gap: 12px; overflow-x: auto; scrollbar-width: none; flex: 1 1 auto; min-width: 0; }
+  .productbar ul::-webkit-scrollbar { display: none; }
+  .productbar ul a, .productbar .pb-soon { white-space: nowrap; letter-spacing: 0.06em; }
+  .productbar .pb-name { white-space: nowrap; flex: none; }
+  .masthead .productbar .wrap { gap: 14px; }
+  /* the hero certificate line: the link sits under the tally and the stamp, on the left edge, not stranded right */
+  .cert-line .more { margin-left: 0; order: 1; flex: 1 1 100%; }
+}
+@media (max-width: 380px) {
+  /* the narrowest phones: the masthead fits without a sideways scroll */
+  .masthead .signature { width: 96px; }
+  .nav { gap: 9px; }
+  .nav a { letter-spacing: 0.06em; }
+}

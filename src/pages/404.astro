@@ -1,0 +1,30 @@
+---
+/* The not-found page (GitHub Pages serves /404.html for any unknown address). The site's own shell, in the
+   visitor's finish; the masthead signature links home. */
+import Base from '../layouts/Base.astro';
+import { proLinked } from '../lib/pro-launch';
+---
+<Base
+  title="Page not found. Alkaloid Audio"
+  description="That address doesn't lead anywhere on this site."
+  noindex
+>
+
+  <section class="intro nf" aria-labelledby="page-title">
+    <div class="wrap grid">
+      <h1 class="statement" id="page-title">Page not found. <span class="dim">That address doesn't lead anywhere on this site.</span></h1>
+      <p class="nf-links doc-links">
+        <a class="more" href="/">Home</a>
+        <a class="more" href="/vekt/">Vekt</a>
+        {proLinked() && <a class="more" href="/vekt-pro/">Vekt Pro</a>}
+        <a class="more" href="/support/">Support</a>
+      </p>
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  .nf { min-height: 46vh; }
+  .nf-links { grid-column: 1 / -1; grid-row: 3; }
+</style>

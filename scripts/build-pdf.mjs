@@ -27,7 +27,7 @@ const DOCS = [
   { page: '/vekt-pro/manual/', out: 'vekt-pro/vekt-pro-manual.pdf' },
   { page: '/learn/level-loudness-dynamics/', out: 'learn/level-loudness-dynamics.pdf' },
 ];
-const FONTS = ['/fonts/Geist-Regular.ttf', '/fonts/Geist-Medium.ttf', '/fonts/GeistMono-Medium.ttf'];
+const FONTS = ['/fonts/Geist-Regular.woff2', '/fonts/Geist-Medium.woff2', '/fonts/GeistMono-Medium.woff2'];
 const PRINT_TIMEOUT_MS = 120_000;
 
 const log = (...a) => console.log('[build-pdf]', ...a);
