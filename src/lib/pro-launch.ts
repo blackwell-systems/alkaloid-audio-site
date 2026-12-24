@@ -25,7 +25,7 @@ export const pro = {
 
   gates: {
     /** a Pro-stamped accuracy certificate generated from the Pro build (enables the Accuracy section + hero line) */
-    proCertificate: false,
+    proCertificate: true,    // Pro FACTS: Vekt Pro's own certificate (build 1.0.0, 124 rows, 117 pass, 0 fail, 7 deferred)
     /** TRIM automatable from the host and saved with the project */
     trimAutomation: true,    // Pro FACTS 2026-12-23 (owner-approved)
     /** latency, channel layouts, closed-window recording, remembered settings (Pro manual §13) */
@@ -42,7 +42,7 @@ export const pro = {
   upgradeHref: null as string | null,
   /** the public Vekt Pro manual and certificate pages, once they exist (they also join the product bar) */
   manualHref: '/vekt-pro/manual/' as string | null,   // the Pro manual page (pro-manual's site patch)
-  certificateHref: null as string | null,
+  certificateHref: '/vekt-pro/accuracy/' as string | null,   // the Pro certificate page (data/accuracy-certificate-pro.md)
   /** Real stills of the Pro face (tools/gen/vekt-pro-shots.sh: the real face fed programme audio, never a mock-up).
       `{slug}` is the theme slug: the hero follows the site's finish picker. Files: <base>-1x/-2x .avif/.webp.
       null = no image slot. */

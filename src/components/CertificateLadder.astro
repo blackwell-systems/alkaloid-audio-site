@@ -4,10 +4,12 @@
    (src/lib/certificate.ts), never typed in. */
 interface Props {
   scale?: boolean;
+  /** the certificate to read (default: Vekt's, data/accuracy-certificate.md) */
+  src?: string;
 }
-const { scale = false } = Astro.props;
+const { scale = false, src } = Astro.props;
 import { certificateTally } from '../lib/certificate';
-const t = certificateTally();
+const t = certificateTally(src);
 const rows = [...Array(t.pass).fill('p'), ...Array(t.fail).fill('f'), ...Array(t.deferred).fill('d')];
 ---
 <div class="cert surface">

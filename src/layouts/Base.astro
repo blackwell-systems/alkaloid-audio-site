@@ -17,7 +17,7 @@ interface Props {
   title: string;
   description: string;
   masthead?: 'emblem' | 'signature';
-  current?: 'home' | 'vekt' | 'accuracy' | 'manual' | 'learn' | 'support' | 'vekt-pro' | 'vekt-pro-manual';
+  current?: 'home' | 'vekt' | 'accuracy' | 'manual' | 'learn' | 'support' | 'vekt-pro' | 'vekt-pro-manual' | 'vekt-pro-accuracy';
   ogImage?: string;
   ogImageAlt?: string;
   /* false on a page that closes with its own large maker's plate, so the footer doesn't repeat it */
@@ -40,7 +40,7 @@ const PRELAUNCH_NOINDEX = true;
 /* The masthead is company-level (products, the primer, support). A product's own pages (overview, accuracy,
    manual, buy) get a product bar under it, so a product's sections never sit in the company header. */
 const inVekt = current === 'vekt' || current === 'accuracy' || current === 'manual';
-const inPro = current === 'vekt-pro' || current === 'vekt-pro-manual';
+const inPro = current === 'vekt-pro' || current === 'vekt-pro-manual' || current === 'vekt-pro-accuracy';
 /* One product bar per product. The last item is Buy, or until the product is released (src/lib/vekt-launch.ts /
    src/lib/pro-launch.ts: RELEASED plus a checkout URL), a plain "Coming soon" label with no link. Pro's Accuracy and Manual items
    appear once their pages exist (certificateHref / manualHref in pro-launch.ts). */
@@ -53,7 +53,7 @@ const bar = inVekt
   : inPro
   ? { name: 'Vekt Pro', home: '/vekt-pro/', items: [
       { t: 'Overview', href: '/vekt-pro/', on: current === 'vekt-pro' },
-      ...(pro.certificateHref ? [{ t: 'Accuracy', href: pro.certificateHref, on: false }] : []),
+      ...(pro.certificateHref ? [{ t: 'Accuracy', href: pro.certificateHref, on: current === 'vekt-pro-accuracy' }] : []),
       ...(pro.manualHref ? [{ t: 'Manual', href: pro.manualHref, on: current === 'vekt-pro-manual' }] : []),
       { t: 'Upgrade', href: '/vekt-pro/#upgrade', on: false },
     ], buy: proBuyable() ? '/vekt-pro/#buy-pro' : null }

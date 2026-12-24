@@ -1,0 +1,17 @@
+---
+/* The full Vekt Pro accuracy certificate: the shared certificate page (src/components/CertificatePage.astro) over
+   data/accuracy-certificate-pro.md, the public certificate Vekt Pro's automated test generates from the Pro build. */
+import CertificatePage from '../../components/CertificatePage.astro';
+import { CERT_PRO_PATH } from '../../lib/certificate';
+---
+<CertificatePage
+  src={CERT_PRO_PATH}
+  productName="Vekt Pro"
+  productHref="/vekt-pro/"
+  pageTitle="Vekt Pro accuracy certificate. Alkaloid Audio"
+  describe={(c) => `The full Vekt Pro compliance certificate: ${c.total} test cases, from EBU Tech 3341, EBU Tech 3342, ITU-R BS.2217 and TT/Pleasurize DR for loudness, loudness range, true peak and dynamic range, and from mathematics on constructed signals for the targets, PLR, PSR, Dynamics Fit, session events, stereo and spectrum readings, each with its expected value, measured value, tolerance and verdict. ${c.pass} pass, ${c.fail} fail, ${c.deferred} deferred.`}
+  current="vekt-pro-accuracy"
+  headline="Every reading tested."
+  ladderScale={false}
+  ladderNote="Deferred means not measured, and is never counted as a pass. One deferred row is out of scope for a stereo meter; four are EBU authentic-programme files whose licence forbids commercial use; two are EBU's file-based cases, which apply to file-based meters, and Vekt Pro, a live meter, passes the live-meter cases instead."
+/>
