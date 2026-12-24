@@ -103,7 +103,7 @@ const p = { lufs: pri('LUFS'), tp: pri('True peak'), dyn: pri('Dynamics'), stere
           <tr><th scope="row">Integrated loudness <span class="sub">LUFS or LU</span></th><td>The programme's loudness since the last reset, shown large. Read it in LUFS, or in LU from your target.<span class="read-more"><a href={p.lufs} aria-label="LUFS in the primer">Primer</a></span></td></tr>
           <tr><th scope="row">Momentary and short-term <span class="sub">400 ms / 3 s, LUFS</span></th><td>Loudness now, and over the last few seconds.<span class="read-more"><a href={p.lufs} aria-label="Momentary and short-term loudness in the primer">Primer</a></span></td></tr>
           <tr><th scope="row">Loudness range <span class="sub">LRA, LU</span></th><td>How much the programme's loudness varies across the measurement.</td></tr>
-          <tr><th scope="row">Delivery targets</th><td>Target presets for common delivery specs, each with a loudness and a true-peak ceiling, or no target at all. It starts on <span class="u">Generic Streaming</span>: <span class="u">−14 LUFS</span>, ceiling <span class="u">−1.0 dBTP</span>.</td></tr>
+          <tr><th scope="row">Delivery targets</th><td>Target presets for common delivery specs, each with a loudness and a true-peak ceiling, or no target at all. It starts on <span class="u">Streaming</span>: <span class="u">−14 LUFS</span>, ceiling <span class="u">−1.0 dBTP</span>.</td></tr>
           <tr><th scope="row">Dynamics Fit</th><td>Whether your peaks and your loudness sit in the window the target leaves you, between its ceiling and its loudness: <span class="u">Aligned</span>, <span class="u">Dense</span> or <span class="u">Open</span>, with the value in LU.</td></tr>
         </tbody>
       </table>
@@ -115,6 +115,7 @@ const p = { lufs: pri('LUFS'), tp: pri('True peak'), dyn: pri('Dynamics'), stere
           <tr><th scope="row">True peak <span class="sub">dBTP, overall and per channel</span></th><td>The L and R peak windows read true peak, not sample peak, and each ladder carries a true-peak line.<span class="read-more"><a href={p.tp} aria-label="True peak in the primer">Primer</a></span></td></tr>
           <tr><th scope="row">PLR and PSR</th><td>Peak-to-loudness ratio and peak-to-short-term-loudness ratio.<span class="read-more"><a href={p.dyn} aria-label="PLR and PSR in the primer">Primer</a></span></td></tr>
           <tr><th scope="row">Dynamic range <span class="sub">DR, per channel</span></th><td>The TT / Pleasurize DR meter, with a preferred-DR zone you set.<span class="read-more"><a href={p.dyn} aria-label="Dynamic range in the primer">Primer</a></span></td></tr>
+          <tr><th scope="row">Scales <span class="sub">SCALE</span></th><td>Standard, Focus, Low, and the K-System scales K-20, K-14 and K-12. K-20, K-14 and K-12 renumber the level ladders so 0 sits at the monitoring reference (−20, −14 or −12 dBFS), with "+" above it and a reference line across each ladder, and the L / R PEAK and TRUE PEAK readouts are renumbered the same way. The measurements themselves stay dBFS / dBTP. Display only, like every SCALE mode.</td></tr>
         </tbody>
       </table>
     </div>
@@ -138,7 +139,7 @@ const p = { lufs: pri('LUFS'), tp: pri('True peak'), dyn: pri('Dynamics'), stere
         {views && <Lightbox class="view-fig" label="Open the full Vekt Pro window, spectrum view" thumbBase={v(views.pane, "spectrum")} thumbWidth={views.paneWidth} thumbHeight={views.paneHeight} thumbAlt="Vekt Pro's spectrum view: the real-time analyser from 20 Hz to 20 kHz with its hold trace and centroid marker, and the smoothing, slope and averaging settings." fullBase={v(views.full, "spectrum")} fullWidth={views.fullWidth} fullHeight={views.fullHeight} fullAlt="The full Vekt Pro window on the spectrum view: the meter strip with the spectral tilt and low / mid / high centre meter, beside the real-time analyser from 20 Hz to 20 kHz." />}
         <span class="label">Spectrum</span>
         <h3>Real-time analyser</h3>
-        <p>20 Hz to 20 kHz, with smoothing, slope and averaging options, a hold trace, a spectral-centroid marker and a hover frequency and level readout. A spectral tilt readout in dB per octave, and low, mid and high balance bars.</p>
+        <p>20 Hz to 20 kHz, with smoothing, slope and averaging options, a hold trace, a spectral-centroid marker and a hover frequency and level readout. The analyser reads both channels (the power average of left and right), with 1/12, 1/6 or 1/3 octave smoothing. A spectral tilt readout in dB per octave, and low, mid and high balance bars.</p>
       </div>
     </div>
     <p class="body centre-note"><strong>A centre meter that follows the view.</strong> The meter between the L and R ladders shows dynamic range, mid / side or tonal balance, to match the view you have open.</p>
@@ -193,6 +194,7 @@ const p = { lufs: pri('LUFS'), tp: pri('True peak'), dyn: pri('Dynamics'), stere
           <Pending gate="TRIM automatable and saved with the project (FACTS: Do NOT claim, plugin shell)" open={g.trimAutomation}>
             <div><dt class="label">Automation</dt><dd>Automatable from the host, and saved with the project.</dd></div>
           </Pending>
+          <div><dt class="label">AUTO</dt><dd>AUTO rides TRIM towards your target loudness: it steers on short-term loudness, moves at most 1 dB per second, holds through silence and quiet passages, and never raises TRIM past the point where the true peak would cross the target's ceiling. Its moves are recorded as TRIM automation. AUTO changes your audio (it moves TRIM), and it works only while the Vekt Pro window is open. Off by default; it needs a target and RUN on.</dd></div>
         </dl>
       </div>
     </div>
@@ -207,7 +209,8 @@ const p = { lufs: pri('LUFS'), tp: pri('True peak'), dyn: pri('Dynamics'), stere
         <thead><tr><th scope="col">Control</th><th scope="col">What it does</th></tr></thead>
         <tbody>
           <tr><th scope="row">RESET</th><td>Starts a fresh measurement. Integrated loudness, loudness range, PLR, dynamic range, the peaks, the history and the timeline all build from the last reset.</td></tr>
-          <tr><th scope="row">RUN</th><td>Pauses the display, so you can read a moment that has passed.</td></tr>
+          <tr><th scope="row">RUN</th><td>Pauses the display, so you can read a moment that has passed. Measuring continues.</td></tr>
+          <tr><th scope="row">Transport stopped</th><td>The loudness history and the timeline hold while the host transport is stopped, and resume on playback with no gap. Every readout keeps metering.</td></tr>
           <tr><th scope="row">History window</th><td>The last <span class="u">1</span>, <span class="u">2</span> or <span class="u">3</span> minutes on the loudness graph and timeline.</td></tr>
           <tr><th scope="row">Pin a moment</th><td>Hover the timeline to inspect any moment; click to pin it.</td></tr>
           <tr><th scope="row">Fold the pane</th><td>Keep only the strip when you don't need the analysis views.</td></tr>
@@ -218,9 +221,9 @@ const p = { lufs: pri('LUFS'), tp: pri('True peak'), dyn: pri('Dynamics'), stere
         <caption class="label">Set it for the delivery</caption>
         <thead><tr><th scope="col">Setting</th><th scope="col">Options</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Target</th><td>Presets for common delivery specs, each with a loudness and a true-peak ceiling, or <span class="u">None</span>.</td></tr>
+          <tr><th scope="row">Target</th><td>Target presets for common delivery specs, each with a loudness and a true-peak ceiling: <span class="u">Streaming</span>, −14 LUFS / −1.0 dBTP (the default); <span class="u">Streaming</span>, −16 LUFS / −1.0; <span class="u">Broadcast (EBU R128)</span>, −23 / −1.0; <span class="u">Club / CD</span>, −9 / −0.3; or <span class="u">None</span>.</td></tr>
           <tr><th scope="row">Units</th><td><span class="u">LUFS</span> (absolute) or <span class="u">LU</span> (from your target).</td></tr>
-          <tr><th scope="row">Spectrum</th><td>Smoothing, display slope and averaging, with a hold trace.</td></tr>
+          <tr><th scope="row">Spectrum</th><td>Smoothing (<span class="u">1/12</span>, <span class="u">1/6</span> or <span class="u">1/3</span> octave, or <span class="u">RAW</span>), display slope and averaging, with a hold trace.</td></tr>
           <tr><th scope="row">Preferred DR zone</th><td>Set on the dynamic range meter.</td></tr>
         </tbody>
       </table>
@@ -241,7 +244,7 @@ const p = { lufs: pri('LUFS'), tp: pri('True peak'), dyn: pri('Dynamics'), stere
 
   <Section idx={idx()} title="Design" headingId="h-design" id="design">
     <p class="lede">You read it all session. <span class="dim">Set it up the way you like to look at it.</span></p>
-    <p class="body design-body">Vekt Pro wears the six Vekt themes. Choose the character of the clip lamp and the peak-marker glyph, and set your preferred dynamic-range zone right on the meter. The TRIM fader and the VEKT wordmark are rendered in 3D from physically based materials. A meter stays on screen all session, so its face is designed and finished like hardware.</p>
+    <p class="body design-body">Vekt Pro wears the six Vekt themes. Choose the character of the clip lamp and the peak-marker glyph, and set your preferred dynamic-range zone right on the meter. The TRIM fader and the VEKT wordmark are rendered in 3D with physically based (PBR) materials. A meter stays on screen all session, so its face is designed and finished like hardware.</p>
     <Pending gate="'Display only' for Pro's appearance options (in Vekt FACTS, not yet in Pro FACTS)" open={g.displayOnly} inline>
       <p class="body design-body"><strong>Display only.</strong> No appearance setting can move a measurement.</p>
     </Pending>
@@ -286,6 +289,7 @@ const p = { lufs: pri('LUFS'), tp: pri('True peak'), dyn: pri('Dynamics'), stere
         <tr><th scope="row">Stereo correlation</th><td data-l="Vekt">Always on the face</td><td data-l="Vekt Pro">On the Stereo view, with a goniometer</td></tr>
         <tr><th scope="row">Mid / side, spectrum analyser, spectral tilt</th><td data-l="Vekt">No</td><td data-l="Vekt Pro">Yes</td></tr>
         <tr><th scope="row">TRIM gain stage, six themes</th><td data-l="Vekt">Yes</td><td data-l="Vekt Pro">Yes</td></tr>
+        <tr><th scope="row">Scales</th><td data-l="Vekt">Standard, Focus, Low, K-20, K-14, K-12</td><td data-l="Vekt Pro">Standard, Focus, Low, K-20, K-14, K-12</td></tr>
         <tr><th scope="row">Behaviour settings</th><td data-l="Vekt">Ballistics, peak hold, clip threshold, RMS window, true-peak quality, meter tap</td><td data-l="Vekt Pro">Fixed</td></tr>
         <tr><th scope="row">Appearance</th><td data-l="Vekt">The complete appearance menu</td><td data-l="Vekt Pro">Themes, clip lamp, peak marker</td></tr>
         <tr><th scope="row">Price</th><td data-l="Vekt">{$}{vektPricing.list} ({$}{vektPricing.launch} launch)</td><td data-l="Vekt Pro">{$}{proPricing.list} ({$}{proPricing.launch} launch), includes Vekt</td></tr>
@@ -304,7 +308,7 @@ const p = { lufs: pri('LUFS'), tp: pri('True peak'), dyn: pri('Dynamics'), stere
         <tbody>
           <tr><th scope="row">On every track<span class="sub">window closed</span></th><td>Vekt Pro uses the same metering engine as Vekt; with its window closed it measured the same as Vekt within the run-to-run noise (Vekt: about 0.15% of one CPU core per instance).</td></tr>
           <tr><th scope="row">One open window<span class="sub">Loudness view, default size</span></th><td>About 13% of one core, at about 27 frames per second: the face redraws 30 times a second by design.</td></tr>
-          <tr><th scope="row">Four open windows</th><td>About 26% of one core (runs ranged 20 to 29%), at about 27 frames per second each. Beyond the first window, each extra one adds about 4% of a core.</td></tr>
+          <tr><th scope="row">Four open windows</th><td>About 26% of one core (runs ranged 20 to 29%), at about 27 frames per second each. Beyond the first window, each extra one adds about 4% of one core.</td></tr>
         </tbody>
       </table>
     </div>
@@ -320,7 +324,7 @@ const p = { lufs: pri('LUFS'), tp: pri('True peak'), dyn: pri('Dynamics'), stere
       <div class="plate-grid">
         <dl class="terms">
           <div><dt class="label">Licence</dt><dd><h3>Perpetual, includes Vekt</h3><p>One purchase, yours to keep. A Vekt Pro licence unlocks both Vekt and Vekt Pro.</p></dd></div>
-          <div><dt class="label">Activation</dt><dd><h3>Offline, by key file</h3><p>Vekt Pro activates with a licence key file. No account.</p></dd></div>
+          <div><dt class="label">Activation</dt><dd><h3>Offline, by key file</h3><p>Vekt Pro activates with a licence key file. No account. Vekt Pro never connects to the internet.</p><p>One activation unlocks both: apply your Vekt Pro key file in either plugin.</p></dd></div>
           <div id="refunds"><dt class="label">Guarantee</dt><dd><h3>30 days, money back.</h3><p>Use Vekt Pro in your own sessions for 30 days. If it isn't for you, email us within those 30 days for a full refund.</p><p><a href="/refunds/">Refund policy</a></p></dd></div>
           <div><dt class="label">Checkout</dt><dd><h3>Third-party store</h3><p>Checkout is handled by a third-party store.</p></dd></div>
         </dl>

@@ -39,6 +39,7 @@ const links = {
   tp:     { m: man(3, 'True Peak'),        p: pri('True peak') },
   plr:    { m: man(3, 'PLR and PSR'),      p: pri('Dynamics') },
   corr:   { m: man(5),                     p: pri('Stereo and phase') },
+  scale:  { m: man(8) },
 };
 const appearanceHref = man(7, 'Appearance');
 
@@ -154,6 +155,7 @@ const callouts = [
           <tr id="mr-e" data-k="e"><td class="k">e</td><th scope="row" id="mn-e" aria-describedby="mc-e">True peak <span class="sub">dBTP, per channel</span></th><td><span id="md-e">At <span class="u">4x</span> (Standard) or <span class="u">8x</span> (High) oversampling. Never below the BS.1770-4 minimum.</span><span class="read-more"><a href={links.tp.m} aria-label="True peak in the manual">Manual</a><a href={links.tp.p} aria-label="True peak in the primer">Primer</a></span></td></tr>
           <tr id="mr-f" data-k="f"><td class="k">f</td><th scope="row" id="mn-f" aria-describedby="mc-f">PLR and PSR</th><td><span id="md-f">Peak-to-loudness ratio and peak-to-short-term-loudness ratio.</span><span class="read-more"><a href={links.plr.m} aria-label="PLR and PSR in the manual">Manual</a><a href={links.plr.p} aria-label="PLR and PSR in the primer">Primer</a></span></td></tr>
           <tr id="mr-g" data-k="g"><td class="k">g</td><th scope="row" id="mn-g" aria-describedby="mc-g">Stereo correlation</th><td><span id="md-g">With an optional marker for the session minimum.</span><span class="read-more"><a href={links.corr.m} aria-label="Stereo correlation in the manual">Manual</a><a href={links.corr.p} aria-label="Stereo correlation in the primer">Primer</a></span></td></tr>
+          <tr class="unkeyed"><td class="k" aria-hidden="true"></td><th scope="row">Meter scales</th><td>Standard, Focus, Low, K-20, K-14 and K-12. K-20, K-14 and K-12 renumber the level ladders so 0 sits at the monitoring reference (−20, −14 or −12 dBFS), with "+" above it and a reference line across each ladder, and the L / R PEAK and TP readouts are renumbered the same way. The measurements themselves stay dBFS / dBTP. Display only, like every scale.<span class="read-more"><a href={links.scale.m} aria-label="Meter scales in the manual">Manual</a></span></td></tr>
         </tbody>
       </table>
     </div>
@@ -273,9 +275,9 @@ const callouts = [
         <thead><tr><th scope="col">Case</th><th scope="col">Cost</th></tr></thead>
         <tbody>
           <tr><th scope="row">On every track<span class="sub">window closed</span></th><td>About 0.15% of one CPU core per instance. A 64-track session with Vekt on every track uses about 9% of one core for all of them.</td></tr>
-          <tr><th scope="row">The metering itself</th><td>About 0.05% of a core for true peak, loudness, dynamics and every other reading. The rest is the plugin format and the host.</td></tr>
+          <tr><th scope="row">The metering itself</th><td>About 0.05% of one core for true peak, loudness, dynamics and every other reading. The rest is the plugin format and the host.</td></tr>
           <tr><th scope="row">One open window</th><td>About 14% of one core, at 76 frames per second. Vekt draws its meter face on the GPU.</td></tr>
-          <tr><th scope="row">Four open windows</th><td>About 22% of one core (runs ranged 20 to 30%), at 74 frames per second each. Beyond the first window, each extra one adds about 3% of a core.</td></tr>
+          <tr><th scope="row">Four open windows</th><td>About 22% of one core (runs ranged 20 to 30%), at 74 frames per second each. Beyond the first window, each extra one adds about 3% of one core.</td></tr>
           <tr><th scope="row">Guarded</th><td>The metering engine's instruction count is checked by the same automated test suite that checks every reading, so a slowdown is caught before it ships.</td></tr>
         </tbody>
       </table>
@@ -334,7 +336,7 @@ const callouts = [
       <div class="plate-grid">
         <dl class="terms">
           <div><dt class="label">Licence</dt><dd><h3>Perpetual</h3><p>One purchase, yours to keep.</p></dd></div>
-          <div><dt class="label">Activation</dt><dd><h3>Offline, by key file</h3><p>Vekt activates with a licence key file. No account, and no internet connection needed in the plugin.</p></dd></div>
+          <div><dt class="label">Activation</dt><dd><h3>Offline, by key file</h3><p>Vekt activates with a licence key file. No account, and no internet connection needed in the plugin. Vekt never connects to the internet.</p></dd></div>
           <div id="refunds"><dt class="label">Guarantee</dt><dd><h3>30 days, money back.</h3><p>Use Vekt in your own sessions for 30 days. If it isn't for you, email us within those 30 days for a full refund.</p><p><a href="/refunds/">Refund policy</a></p></dd></div>
           <div><dt class="label">Checkout</dt><dd><h3>Third-party store</h3><p>Checkout is handled by a third-party store.</p></dd></div>
         </dl>
@@ -383,6 +385,7 @@ const callouts = [
     background: #eef4f6; box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.75), 0 2px 6px rgba(0, 0, 0, 0.6);
   }
   .measure-keyed .k { color: var(--ice); }
+  .measure-keyed tr.unkeyed > .k { visibility: hidden; }   /* a row with no callout on the face */
   /* the face key, lit: the circle, the row and the face zone of one reading (theme gem accent; no layout shift) */
   button.callout { border: 0; padding: 0; cursor: pointer; transition: background-color 0.18s ease-out, color 0.18s ease-out, box-shadow 0.18s ease-out; }
   button.callout:focus-visible { outline: 2px solid var(--gem); outline-offset: 3px; }
@@ -417,6 +420,7 @@ const callouts = [
   @media (max-width: 640px) {
     /* the phone restack hides table keys; this table's keys point at the face, so keep them inline */
     .measure-keyed .k { display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin: 2px 10px 0 0; border-radius: 50%; background: #eef4f6; color: #0b1014; font-weight: 600; float: left; }
+    .measure-keyed tr.unkeyed > .k { display: none; }
     .measure-keyed tbody tr.is-on > .k { background: var(--gem); color: #05090c; box-shadow: 0 0 0 3px color-mix(in srgb, var(--gem) 35%, transparent); }
     .ballistics td[data-l] { display: flex; justify-content: space-between; gap: 16px; }
     .ballistics td[data-l]::before { content: attr(data-l); font: 500 var(--t-xs)/1.6 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }

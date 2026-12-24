@@ -48,7 +48,7 @@ export const pro = {
       null = no image slot. */
   heroImage: {
     base: '/img/pro/vektpro-{slug}-loudness', width: 1272, height: 1150,
-    alt: "Vekt Pro's real interface with the analysis pane open on the loudness view: Dynamics Fit and integrated loudness against the Generic Streaming target, the TRIM fader, the left and right level ladders around the dynamic range meter, the momentary, short-term, loudness range, true peak, PLR and PSR readouts, and the loudness history graph against the target line.",
+    alt: "Vekt Pro's real interface with the analysis pane open on the loudness view: Dynamics Fit and integrated loudness against the Streaming target, the TRIM fader, the left and right level ladders around the dynamic range meter, the momentary, short-term, loudness range, true peak, PLR and PSR readouts, and the loudness history graph against the target line.",
   } as { base: string; width: number; height: number; alt: string } | null,
   /** The hero's motion: a muted loop of the same real face metering the same moment (tools/gen/vekt-pro-motion.sh),
       cropped to the region that moves (x/y/w/h in the 2x still's pixels). Finishes not listed show the still only.
