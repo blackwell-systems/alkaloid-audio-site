@@ -49,12 +49,14 @@ const bar = inVekt
       { t: 'Overview', href: '/vekt/', on: current === 'vekt' },
       { t: 'Accuracy', href: '/vekt/accuracy/', on: current === 'accuracy' },
       { t: 'Manual', href: '/vekt/manual/', on: current === 'manual' },
+      { t: 'Spec sheet', href: '/vekt/vekt-spec-sheet.pdf', on: false },
     ], buy: vektBuyable() ? '/vekt/#buy' : null }
   : inPro
   ? { name: 'Vekt Pro', home: '/vekt-pro/', items: [
       { t: 'Overview', href: '/vekt-pro/', on: current === 'vekt-pro' },
       ...(pro.certificateHref ? [{ t: 'Accuracy', href: pro.certificateHref, on: current === 'vekt-pro-accuracy' }] : []),
       ...(pro.manualHref ? [{ t: 'Manual', href: pro.manualHref, on: current === 'vekt-pro-manual' }] : []),
+      { t: 'Spec sheet', href: '/vekt-pro/vekt-pro-spec-sheet.pdf', on: false },
       { t: 'Upgrade', href: '/vekt-pro/#upgrade', on: false },
     ], buy: proBuyable() ? '/vekt-pro/#buy-pro' : null }
   : null;
