@@ -6,6 +6,7 @@ import BuyKey from '../components/BuyKey.astro';
 import FinishSwitcher from '../components/FinishSwitcher.astro';
 import CertificateLadder from '../components/CertificateLadder.astro';
 import VektHero from '../components/VektHero.astro';
+import HeroMark from '../components/HeroMark.astro';
 import MakersPlate from '../components/MakersPlate.astro';
 import VektLive from '../components/VektLive.astro';
 import { certificateTally, certificateStamp } from '../lib/certificate';
@@ -63,6 +64,7 @@ const callouts = [
 >
 
   <section class="hero" aria-labelledby="vekt-title">
+    <HeroMark />
     <div class="wrap grid">
       <div class="hero-text">
         <h1 id="vekt-title"><VektLogo /></h1>

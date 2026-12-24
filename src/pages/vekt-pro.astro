@@ -11,6 +11,7 @@ import ProBuyKey from '../components/ProBuyKey.astro';
 import Pending from '../components/Pending.astro';
 import Lightbox from '../components/Lightbox.astro';
 import ProHero from '../components/ProHero.astro';
+import HeroMark from '../components/HeroMark.astro';
 import CertificateLadder from '../components/CertificateLadder.astro';
 import MakersPlate from '../components/MakersPlate.astro';
 import { certificateTally, certificateStamp, certificateRow, CERT_PRO_PATH } from '../lib/certificate';
@@ -65,6 +66,7 @@ const p = { lufs: pri('LUFS'), tp: pri('True peak'), dyn: pri('Dynamics'), stere
 >
 
   <section class:list={["hero", { "hero-solo": !hero }]} aria-labelledby="pro-title">
+    <HeroMark />
     <div class="wrap grid">
       <div class="hero-text">
         <h1 id="pro-title" class="pro-mark" aria-label="Vekt Pro"><VektLogo /><span class="pro-word" aria-hidden="true">Pro</span></h1>
