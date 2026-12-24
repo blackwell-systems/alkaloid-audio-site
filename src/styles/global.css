@@ -536,6 +536,20 @@ figcaption .cap { color: var(--value); font-size: var(--t-sm); text-align: right
 .vh-motion.on { opacity: 1; }
 .vh-plane { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; backface-visibility: hidden; }
 .vh-sheen { position: absolute; max-width: none; mix-blend-mode: screen; }
+/* the turntable: the turned frames on a canvas over the stage; while it shows, the still and live layers hide under it */
+.vh-stage.vh-turnable { touch-action: pan-y pinch-zoom; cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.vh-turning .vh-stage.vh-turnable { cursor: grabbing; }
+.vh-stage .vh-still { -webkit-user-drag: none; }
+.vh-turn { position: absolute; z-index: 3; pointer-events: none; opacity: 0; transition: opacity 0.22s ease; }
+.vh-turn.on { opacity: 1; transition: none; }
+.vh-turning .vh-still, .vh-turning .vh-motion { visibility: hidden; }
+.vh-hint {
+  position: absolute; left: 0; right: 0; bottom: 1.5%; z-index: 4; pointer-events: none; text-align: center;
+  font: 500 var(--t-xs)/1 var(--mono); letter-spacing: 0.08em; color: var(--muted); opacity: 0; transition: opacity 0.8s ease;
+}
+.vh-hint.on { opacity: 0.8; }
+.vh-hint-touch { display: none; }
+@media (pointer: coarse) { .vh-hint-fine { display: none; } .vh-hint-touch { display: inline; } }
 .hero-fig .vh-stage { max-width: 580px; margin-left: auto; }
 .hero-fig.vhero figcaption { max-width: 580px; margin-left: auto; }
 .feature-fig .vh-stage { max-width: 488px; }
