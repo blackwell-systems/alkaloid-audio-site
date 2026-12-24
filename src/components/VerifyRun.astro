@@ -1,0 +1,122 @@
+---
+/* "Verify it yourself" on a certificate page: a button that runs the certificate's own test in the visitor's browser
+   (WebAssembly, in a Web Worker) and fills in each certificate row with this run's measured value and verdict.
+
+   Lazy and private by design: the HTML and CSS ship with the page; nothing loads until the visitor presses Run. Then the
+   controller (/vekt-verify/verify.js), the worker and the compiled test (~/vekt-verify/<product>-compliance.{js,wasm})
+   load from this site. No other request, no audio. The rows it fills are stamped by CertificatePage.astro
+   (tr[data-vr-g]); one ladder cell here per certificate row, in certificate order. */
+interface Props {
+  product: 'vekt' | 'vekt-pro';
+  rows: number;          // certificate rows on the page, incl. notes (one ladder cell each)
+  lede: string;
+  how: string[];         // "How this works": 3 or 4 short lines
+  note?: string;
+}
+const { product, rows, lede, how, note } = Astro.props;
+const cols = Math.ceil(rows / Math.ceil(rows / 66));   // one ladder line up to 66 rows, else even lines
+---
+<div class="vr surface" data-vr data-product={product} style={`--vr-cols:${cols}`}>
+  <div class="vr-head">
+    <span class="label">Verify it yourself</span>
+    <span class="label vr-where">In your browser</span>
+  </div>
+  <div class="vr-top">
+    <div class="vr-main">
+      <p class="body vr-lede">{lede}</p>
+      <div class="vr-keys">
+        <button type="button" class="key" data-vr-run disabled><span class="lamp" aria-hidden="true"></span>Run the tests in your browser</button>
+        <button type="button" class="vr-btn" data-vr-stop hidden>Stop</button>
+      </div>
+    </div>
+    <div class="vr-how">
+      <p class="label">How this works</p>
+      <ul>{how.map((l) => <li>{l}</li>)}</ul>
+    </div>
+  </div>
+
+  <ol class="ladder vr-ladder" aria-hidden="true">
+    {Array.from({ length: rows }, () => <li class="w"></li>)}
+  </ol>
+
+  <dl class="vr-read" aria-label="This run">
+    <div><dt class="label">Rows</dt><dd class="readout" data-vr-rows>0 / {rows}</dd></div>
+    <div><dt class="label">Pass</dt><dd class="readout lit" data-vr-pass>0</dd></div>
+    <div><dt class="label">Fail</dt><dd class="readout" data-vr-fail>0</dd></div>
+    <div><dt class="label">Deferred</dt><dd class="readout dim" data-vr-deferred>0</dd></div>
+    <div><dt class="label">Elapsed</dt><dd class="readout" data-vr-time>0.0 s</dd></div>
+  </dl>
+
+  <p class="vr-status" data-vr-status aria-live="polite">Ready.</p>
+  {note && <p class="vr-note">{note}</p>}
+  <noscript><p class="vr-note">The tests need JavaScript.</p></noscript>
+</div>
+
+<script is:inline>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  if (!root) return;
+  var btn = root.querySelector('[data-vr-run]'), status = root.querySelector('[data-vr-status]');
+  if (!('Worker' in window) || !('WebAssembly' in window)) { status.textContent = 'This browser cannot run the tests.'; return; }
+  btn.disabled = false;
+  btn.addEventListener('click', function first() {
+    btn.removeEventListener('click', first);
+    btn.disabled = true; status.textContent = 'Loading the tests…';
+    import('/vekt-verify/verify.js?v=1').then(function (m) { m.mount(root, { base: '/vekt-verify/' }).run(); })
+      .catch(function () { btn.disabled = false; btn.addEventListener('click', first); status.textContent = 'The tests could not load.'; });
+  });
+})();
+</script>
+
+<style>
+  .vr { margin-top: clamp(28px, 3vw, 40px); padding: clamp(18px, 2.6vw, 36px); }
+  .vr-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-bottom: 14px; }
+  .vr-where { color: var(--muted); }
+  .vr-top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(20px, 3vw, 48px); align-items: start; }
+  .vr-lede { max-width: 62ch; font-size: var(--t-sm); }
+  .vr-how { border-left: 1px solid var(--border); padding-left: clamp(14px, 1.8vw, 24px); }
+  .vr-how .label { margin-bottom: 10px; }
+  .vr-how ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .vr-how li { position: relative; padding-left: 16px; font-size: var(--t-sm); color: var(--value); }
+  .vr-how li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 5px; height: 5px; border-radius: 50%; background: var(--gem-dark); box-shadow: 0 0 0 1px var(--gem); }
+  .vr-keys { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .vr-keys .key:disabled { filter: saturate(0.4) brightness(0.8); cursor: default; }
+  .vr-keys .key:focus-visible, .vr-btn:focus-visible { outline: 2px solid var(--gem); outline-offset: 3px; }
+  .vr-btn {
+    min-height: 50px; padding: 0 22px; border-radius: 6px; cursor: pointer;
+    font: 600 var(--t-sm)/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ice);
+    background: linear-gradient(180deg, var(--card-2), var(--card)); border: 1px solid var(--border);
+  }
+  .vr-btn:hover { border-color: color-mix(in srgb, var(--ice) 30%, var(--border)); }
+  .vr-btn[hidden], .vr-keys .key[hidden] { display: none; }
+  .vr-btn { min-width: 12rem; }
+
+  /* the run's own ladder: one cell per certificate row, in certificate order, lit as each row comes back */
+  .vr-ladder { margin-top: 26px; grid-template-columns: repeat(var(--vr-cols), minmax(0, 1fr)); height: auto; }
+  .vr-ladder li { height: 26px; }
+  .vr-ladder .w { box-shadow: inset 0 0 0 1px var(--divider); }
+  /* a note (a characterisation, never counted): an unlit ring, as in the certificate's Note verdict; distinct from an empty waiting cell */
+  .vr-ladder .n { background: radial-gradient(circle at 50% 50%, transparent 0 2px, var(--value) 2.5px 3.5px, transparent 4px); box-shadow: inset 0 0 0 1px var(--border); }
+  .vr-ladder .x { background: var(--fail-bg); box-shadow: inset 0 0 0 1px var(--ice); }
+
+  .vr-read { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: var(--col-gap); margin-top: 22px; }
+  .vr-read > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; border-left: 1px solid var(--border); padding-left: clamp(10px, 1.4vw, 20px); }
+  .vr-read dd { font: 400 var(--t-lg)/1 var(--mono); white-space: nowrap; }
+  .vr-read dt { margin-top: 8px; }
+
+  .vr-status { margin-top: 22px; min-height: 1.45em; color: var(--value); font-size: var(--t-sm); max-width: 72ch; }
+  .vr-note { margin-top: 10px; color: var(--muted); font-size: var(--t-sm); max-width: 72ch; }
+
+  @media (max-width: 860px) {
+    .vr-top { grid-template-columns: minmax(0, 1fr); }
+    .vr-how { border-left: 0; padding-left: 0; border-top: 1px solid var(--divider); padding-top: 16px; }
+  }
+  @media (max-width: 640px) {
+    .vr-ladder { grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 4px; }
+    .vr-ladder li { height: 18px; }
+    .vr-read { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; }
+    .vr-read > div:first-child { grid-column: 1 / -1; }
+    .vr-keys .key { width: 100%; padding: 0 12px; gap: 10px; font-size: 0.8125rem; letter-spacing: 0.06em; white-space: nowrap; }
+    .vr-keys .vr-btn { width: 100%; }
+  }
+</style>

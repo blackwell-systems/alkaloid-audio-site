@@ -11,5 +11,15 @@ import { CERT_PATH } from '../../lib/certificate';
   pageTitle="Vekt accuracy certificate. Alkaloid Audio"
   describe={(c) => `The full Vekt compliance certificate: ${c.total} published test cases from EBU Tech 3341, EBU Tech 3342, ITU-R BS.1770-4 / BS.2217 and TT/Pleasurize DR, plus mathematical RMS calibration, each with its expected value, measured value, tolerance and verdict. ${c.pass} pass, ${c.fail} fail, ${c.deferred} deferred.`}
   current="accuracy"
+  verify={{
+    product: 'vekt',
+    lede: "Run the certificate's test on your own computer. Each row below fills in with this run's measured value and verdict, next to the certificate's.",
+    how: [
+      'The same metering code the plugin uses, compiled to WebAssembly.',
+      'The published test signals are generated and measured here, in your browser.',
+      'Each result is compared with the certificate on this page.',
+      'Nothing is uploaded, and nothing plays aloud.',
+    ],
+  }}
   ladderNote="Deferred means not measured, and is never counted as a pass. One deferred row is out of scope for a stereo product; four are EBU authentic-programme files whose licence forbids commercial use."
 />

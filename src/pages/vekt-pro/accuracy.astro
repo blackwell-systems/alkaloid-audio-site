@@ -13,5 +13,16 @@ import { CERT_PRO_PATH } from '../../lib/certificate';
   current="vekt-pro-accuracy"
   headline="Every reading tested."
   ladderScale={false}
+  verify={{
+    product: 'vekt-pro',
+    lede: "Run the certificate's test on your own computer. Each row below fills in with this run's measured value and verdict, next to the certificate's.",
+    how: [
+      'The same test the certificate uses, through Vekt Pro’s measurement path, compiled to WebAssembly.',
+      'The test signals are generated and measured here, in your browser.',
+      'Each result is compared with the certificate on this page.',
+      'Nothing is uploaded, and nothing plays aloud.',
+    ],
+    note: "One build-time check is not part of this run: the comparison of the test against Vekt Pro's source code, which is not published.",
+  }}
   ladderNote="Deferred means not measured, and is never counted as a pass. One deferred row is out of scope for a stereo meter; four are EBU authentic-programme files whose licence forbids commercial use; two are EBU's file-based cases, which apply to file-based meters, and Vekt Pro, a live meter, passes the live-meter cases instead."
 />
