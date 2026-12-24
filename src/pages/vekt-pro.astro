@@ -10,7 +10,7 @@ import VektLogo from '../components/VektLogo.astro';
 import ProBuyKey from '../components/ProBuyKey.astro';
 import Pending from '../components/Pending.astro';
 import Lightbox from '../components/Lightbox.astro';
-import ProHero from '../components/ProHero.astro';
+import ProHardwareHero from '../components/ProHardwareHero.astro';
 import HeroMark from '../components/HeroMark.astro';
 import CertificateLadder from '../components/CertificateLadder.astro';
 import MakersPlate from '../components/MakersPlate.astro';
@@ -88,7 +88,7 @@ const p = { lufs: pri('LUFS'), tp: pri('True peak'), dyn: pri('Dynamics'), stere
         </div>
       </div>
 
-      {hero && <ProHero class="hero-fig pro-hero-fig" hero={hero} motion={pro.heroMotion} defaultSlug={DEFAULT_SLUG} />}
+      {hero && <ProHardwareHero class="hero-fig pro-hero-fig" />}
     </div>
   </section>
 
@@ -373,7 +373,7 @@ const p = { lufs: pri('LUFS'), tp: pri('True peak'), dyn: pri('Dynamics'), stere
   .hero-text :global(.pending) { margin: 0 0 clamp(28px, 3vw, 40px); }
   .hero-solo .hero-text { grid-column: 1 / span 8; }
   :global(.pro-hero-fig) { grid-column: 7 / span 6; padding-top: clamp(0px, 2vw, 32px); }
-  :global(.pro-hero-fig) :global(.ph-stage) { max-width: 680px; margin-left: auto; }
+  :global(.pro-hero-fig) :global(.vh-stage) { max-width: 680px; margin-left: auto; }
   .hero:not(.hero-solo) .hero-text { grid-column: 1 / span 6; padding-right: clamp(0px, 2vw, 32px); }
   .views :global(.view-fig) { margin-bottom: 18px; grid-column: 1 / -1; }
 
@@ -405,7 +405,7 @@ const p = { lufs: pri('LUFS'), tp: pri('True peak'), dyn: pri('Dynamics'), stere
     .hero-solo .hero-text { grid-column: 1 / -1; }
     :global(.pro-hero-fig) { grid-column: 1 / -1; padding-top: 0; }
     .hero:not(.hero-solo) .hero-text { grid-column: 1 / -1; padding-right: 0; }
-    :global(.pro-hero-fig) :global(.ph-stage) { margin-inline: auto; }
+    :global(.pro-hero-fig) :global(.vh-stage) { margin-inline: auto; max-width: 680px; }
     .views :global(.view-fig) { max-width: 360px; }
   }
   @media (max-width: 640px) {

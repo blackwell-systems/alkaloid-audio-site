@@ -1,0 +1,139 @@
+---
+/* The Vekt Pro hero: the Pro face rendered as a hardware unit, the wide sibling of Vekt's (VektHero.astro: same
+   Blender scene language, lights, camera and finishes; tools/gen/vektpro-hero/ in the product repo), with the face's
+   own meters playing over it.
+
+   Layers, all in one stage sized to the render (resX x resY px) and scaled to the column (the vh-* styles are Vekt's):
+     1. the still render (AVIF/WebP, alpha), the only thing fetched at load;
+     2. the meter clip (the real face in motion, cropped to the region that moves), placed with the matrix3d that maps
+        the clip's pixels onto the face plane under the Blender camera (src/lib/vektpro-hero.json); inserted by script
+        after load, only on screen, never under reduced motion. Finishes without a clip show the still only;
+     3. the face's clear-coat reflections, screened over the clip so the light still reads.
+   The Pro face is 2544 px wide but drawn about 1100 device px wide, so the half-size (1x) layers are the default: the
+   page draws them through a perspective transform without mipmaps and a larger source would alias. The 2x layers are
+   used only once they would be drawn at 0.75 of their own pixels or more.
+   Only the current finish's files are requested; the finish picker swaps them (Base.astro calls proHero.sync). */
+import hero from '../lib/vektpro-hero.json';
+import { themes, DEFAULT_THEME } from '../lib/themes';
+interface Props { sizes?: string; class?: string }
+const { sizes = '(max-width: 860px) calc(100vw - 32px), 680px', class: cls = '' } = Astro.props;
+const def = themes.find((t) => t.slug === DEFAULT_THEME)!;
+const base = (slug: string) => `/img/hero/vektpro-${slug}`;
+const alt = (finish: string) => `Vekt Pro's real interface in its ${finish.toLowerCase()} finish, presented as hardware, with the analysis pane open on the loudness view: Dynamics Fit and integrated loudness against the Generic Streaming target, the TRIM fader, the left and right level ladders around the dynamic range meter, the momentary, short-term, loudness range, true peak, PLR and PSR readouts, and the one-minute loudness history against the target line.`;
+// face layer drawn size per stage px (the face's projected width over its own pixels), for the 1x / 2x choice
+const q = (hero as any).faceDraw as number;
+const heroData = { resX: hero.resX, resY: hero.resY, faceDraw: q, themes: hero.themes, alts: Object.fromEntries(themes.map((t) => [t.slug, alt(t.finish)])) };
+---
+<figure class:list={['vhero', 'prohw', cls]} data-pro-hero>
+  <div class="vh-stage" style={`aspect-ratio: ${hero.resX} / ${hero.resY}`}>
+    <span class="vh-floor" aria-hidden="true"></span>
+    <picture>
+      <source type="image/avif" data-vh-avif sizes={sizes}>
+      <img class="vh-still" data-vh-still width={hero.resX / 2} height={hero.resY / 2} sizes={sizes} alt={alt(def.finish)} fetchpriority="high" decoding="async">
+    </picture>
+    <noscript><img class="vh-still" src={`${base(def.slug)}-2x.webp`} width={hero.resX / 2} height={hero.resY / 2} alt={alt(def.finish)}></noscript>
+    <div class="vh-motion" aria-hidden="true"></div>
+  </div>
+</figure>
+<script is:inline define:vars={{ vh: heroData }}>
+(function () {
+  var fig = document.currentScript.previousElementSibling;
+  var reduced = function () { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return true; } };
+  var loaded = document.readyState === 'complete', visible = !('IntersectionObserver' in window), vid = null;
+  var url = function (s, k) { return '/img/hero/vektpro-' + s + '-' + k; };
+  function m3d(H) {
+    // CSS matrix3d is column-major; the 2D homography sits in the x, y and w rows/cols
+    return 'matrix3d(' + [H[0][0], H[1][0], 0, H[2][0], H[0][1], H[1][1], 0, H[2][1], 0, 0, 1, 0, H[0][2], H[1][2], 0, H[2][2]].join(',') + ')';
+  }
+  function still(slug) {
+    var img = fig.querySelector('[data-vh-still]'), av = fig.querySelector('[data-vh-avif]');
+    var set = function (ext) { return url(slug, '1x.' + ext) + ' ' + (vh.resX / 2) + 'w, ' + url(slug, '2x.' + ext) + ' ' + vh.resX + 'w'; };
+    av.srcset = set('avif');
+    img.srcset = set('webp');
+    img.src = url(slug, '2x.webp');
+    img.alt = vh.alts[slug];
+    var fl = fig.querySelector('.vh-floor'), m = vh.themes[slug] && vh.themes[slug].floor ? 'url(' + url(slug, 'floor.webp') + ')' : 'none';
+    fl.style.webkitMaskImage = fl.style.maskImage = m;
+    return img;
+  }
+  function stop() { var box = fig.querySelector('.vh-motion'); box.classList.remove('on'); box.textContent = ''; box.dataset.vhTheme = ''; vid = null; }
+  function motion() {
+    var slug = fig.dataset.vhTheme, t = vh.themes[slug], box = fig.querySelector('.vh-motion');
+    if (!t || !t.clip || reduced() || !loaded || !visible || box.dataset.vhTheme === slug) return;
+    var img = fig.querySelector('[data-vh-still]');
+    var go = function () {
+      if (fig.dataset.vhTheme !== slug) return;           // the finish changed while this one was loading
+      box.dataset.vhTheme = slug;
+      box.textContent = '';
+      box.classList.remove('on');
+      var place = function (el, L) {
+        el.className = 'vh-plane';
+        el.width = L.w; el.height = L.h;
+        el.style.width = L.w + 'px'; el.style.height = L.h + 'px';
+        el.style.transform = 'scale(var(--vh-s, 1)) ' + m3d(L.H);
+        return el;
+      };
+      var warped = function (L, file) {
+        var im = place(new Image(), L);
+        im.alt = ''; im.decoding = 'async';
+        im.src = url(slug, file);
+        return im;
+      };
+      // 1x layers unless the 2x ones would be drawn at 0.75 of their own pixels or more (no mipmaps under matrix3d)
+      var st = fig.querySelector('.vh-stage'), k = (window.devicePixelRatio || 1) * st.clientWidth / vh.resX;
+      var lo = k * vh.faceDraw < 0.75, CL = lo ? t.clip1 : t.clip, sfx = lo ? '-1x' : '';
+      var face = lo ? warped(t.face1, 'face-1x.webp') : warped(t.face, 'face.webp');
+      var sh = new Image();
+      sh.className = 'vh-sheen'; sh.alt = '';
+      var r = t.sheen;
+      sh.style.left = (r[0] / vh.resX * 100) + '%'; sh.style.top = (r[1] / vh.resY * 100) + '%';
+      sh.style.width = (r[2] / vh.resX * 100) + '%'; sh.style.height = (r[3] / vh.resY * 100) + '%';
+      sh.src = url(slug, 'sheen.webp');
+      var n = 0, all = function () { if (++n === 3 && fig.dataset.vhTheme === slug) requestAnimationFrame(function () { box.classList.add('on'); }); };
+      face.onload = sh.onload = all;
+      // the meters: a muted, looping H.264 clip whose first frame IS the still face; the animated WebP is the fallback
+      var v = place(document.createElement('video'), CL), done = false;
+      v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.preload = 'auto';
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+      var ready = function () { if (!done) { done = true; all(); } };
+      var fallback = function () {
+        if (done || fig.dataset.vhTheme !== slug) return;
+        var im = warped(CL, 'meters-1x.webp');                // one fallback size (the 2x WebP is ~4.5 MB)
+        im.onload = ready;
+        if (v.parentNode) v.parentNode.replaceChild(im, v);
+        vid = null;
+      };
+      v.addEventListener('playing', ready, { once: true });
+      v.addEventListener('error', fallback, { once: true });
+      v.src = url(slug, 'meters' + sfx + '.mp4');
+      box.appendChild(face); box.appendChild(v); box.appendChild(sh); vid = v;
+      var pr = v.play && v.play();
+      if (pr && pr.catch) pr.catch(function (e) { if (!e || e.name !== 'AbortError') fallback(); });
+    };
+    if (img.complete && img.naturalWidth) (img.decode ? img.decode().catch(function () {}) : Promise.resolve()).then(go);
+    else img.addEventListener('load', go, { once: true });
+  }
+  function show(slug) {
+    if (fig.dataset.vhTheme === slug) return;
+    fig.dataset.vhTheme = slug;
+    stop();
+    still(slug);
+    motion();
+  }
+  var st = fig.querySelector('.vh-stage');
+  var fit = function () { st.style.setProperty('--vh-s', st.clientWidth / vh.resX); };
+  fit();
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(st);
+  // play only on screen: the first sighting loads the clip, later ones resume it
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      visible = es[es.length - 1].isIntersecting;
+      if (visible) { if (vid) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); } else motion(); }
+      else if (vid) vid.pause();
+    }, { threshold: 0.15 }).observe(st);
+  }
+  addEventListener('load', function () { loaded = true; motion(); });
+  show((window.vektTheme && window.vektTheme.get()) || 'deep-ocean');
+  window.proHero = { sync: function (slug) { show(slug); } };
+})();
+</script>
