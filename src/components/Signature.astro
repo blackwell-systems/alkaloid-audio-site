@@ -9,17 +9,23 @@ interface Props {
 }
 const { as = 'a', lazy = false, draw = false } = Astro.props;
 const loading = lazy ? 'lazy' : undefined;
+/* the owner's script signature. The masthead mark carries a silver weight boost (a non-scaling stroke, so it is
+   exact CSS px at any width): +0.2 px at the 185 px desktop/tablet size, +0.35 px at the smaller phone sizes
+   (<= 640 px). The larger intro signature needs none. */
 ---
 {as === 'a' ? (
   <a class="signature" href="/" aria-label="Alkaloid Audio, home">
-    <img class="engrave" src="/brand/wordmark_alkaloid_audio_black.svg" width="1085" height="206" alt="" aria-hidden="true" loading={loading}>
-    <img class="silver" src="/brand/wordmark_alkaloid_audio.svg" width="1085" height="206" alt="Alkaloid Audio" loading={loading}>
+    <img class="engrave" src="/brand/wordmark_alkaloid_audio_script_black.svg" width="1938" height="272" alt="" aria-hidden="true" loading={loading}>
+    <picture>
+      <source media="(max-width: 640px)" srcset="/brand/wordmark_alkaloid_audio_script_boost035.svg">
+      <img class="silver" src="/brand/wordmark_alkaloid_audio_script_boost020.svg" width="1938" height="272" alt="Alkaloid Audio" loading={loading}>
+    </picture>
   </a>
 ) : (
   <>
   <p class="signature">
-    <img class="engrave" src="/brand/wordmark_alkaloid_audio_black.svg" width="1085" height="206" alt="" aria-hidden="true" loading={loading}>
-    <img class="silver" src="/brand/wordmark_alkaloid_audio.svg" width="1085" height="206" alt="Alkaloid Audio" loading={loading}>
+    <img class="engrave" src="/brand/wordmark_alkaloid_audio_script_black.svg" width="1938" height="272" alt="" aria-hidden="true" loading={loading}>
+    <img class="silver" src="/brand/wordmark_alkaloid_audio_script.svg" width="1938" height="272" alt="Alkaloid Audio" loading={loading}>
   </p>
   {draw && <script is:inline>(function () { var el = document.currentScript.previousElementSibling; try { if (matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('aa-sig-drawn')) return; sessionStorage.setItem('aa-sig-drawn', '1'); } catch (e) { return; } el.classList.add('drawing'); })();</script>}
   </>

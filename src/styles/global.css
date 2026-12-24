@@ -380,7 +380,7 @@ a.makers-plate:hover { filter: brightness(1.12); }
    Masthead
    ------------------------------------------------------------------ */
 .masthead .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 84px; }
-.masthead .signature { width: 150px; }
+.masthead .signature { width: 185px; }   /* 26 px tall (script signature, 1938:272) */
 .nav { display: flex; align-items: center; gap: clamp(16px, 3vw, 36px); }
 .nav a { font: 500 var(--t-xs)/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--value); text-decoration: none; padding: 10px 0; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--ice); }
