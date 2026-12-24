@@ -1,4 +1,5 @@
 ---
+import HeroMark from '../components/HeroMark.astro';
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
 import { certificateTally } from '../lib/certificate';
@@ -12,6 +13,7 @@ const t = certificateTally();
 >
 
   <section class="intro" aria-labelledby="page-title">
+    <HeroMark />
     <div class="wrap grid">
       <h1 class="statement" id="page-title">Support. <span class="dim">Contact, installation, activation, and answers to common questions about Vekt and Vekt Pro.</span></h1>
     </div>

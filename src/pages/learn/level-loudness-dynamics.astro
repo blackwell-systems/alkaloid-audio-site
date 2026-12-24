@@ -1,4 +1,5 @@
 ---
+import HeroMark from '../../components/HeroMark.astro';
 /* The primer: section 6 of the Vekt user manual, on its own page for readers who don't own Vekt. Extracted
    at build time from data/vekt-manual.md (everything between "## 6." and "## 7."), so it always matches
    the manual. Each "###" subsection becomes a numbered site section. */
@@ -31,6 +32,7 @@ const EDITION = 'From the Vekt 1.0 manual';
   <PrintCover kicker="Primer" title={heading} sub="A practical primer on metering: what the numbers mean, why they exist, and how to act on them." version={EDITION} />
 
   <section class="doc-intro" aria-labelledby="page-title">
+    <HeroMark />
     <div class="wrap grid">
       <div class="doc-intro-body">
         <p class="label doc-eyebrow">Primer<span aria-hidden="true"> / </span>From the <a href="/vekt/manual/">Vekt manual</a></p>
