@@ -272,16 +272,16 @@ const callouts = [
         <caption class="label">Measured</caption>
         <thead><tr><th scope="col">Case</th><th scope="col">Cost</th></tr></thead>
         <tbody>
-          <tr><th scope="row">On every track<span class="sub">window closed</span></th><td>About 0.16% of one CPU core per instance. A 64-track session with Vekt on every track uses about 10% of one core for all of them.</td></tr>
+          <tr><th scope="row">On every track<span class="sub">window closed</span></th><td>About 0.15% of one CPU core per instance. A 64-track session with Vekt on every track uses about 9% of one core for all of them.</td></tr>
           <tr><th scope="row">The metering itself</th><td>About 0.05% of a core for true peak, loudness, dynamics and every other reading. The rest is the plugin format and the host.</td></tr>
-          <tr><th scope="row">One open window</th><td>About 12% of one core, at 75 frames per second. Vekt draws its meter face on the GPU.</td></tr>
-          <tr><th scope="row">Four open windows</th><td>About 23% of one core, at 71 frames per second each. Beyond the first window, each extra one adds about 1 to 4% of a core.</td></tr>
+          <tr><th scope="row">One open window</th><td>About 14% of one core, at 76 frames per second. Vekt draws its meter face on the GPU.</td></tr>
+          <tr><th scope="row">Four open windows</th><td>About 22% of one core (runs ranged 20 to 30%), at 74 frames per second each. Beyond the first window, each extra one adds about 3% of a core.</td></tr>
           <tr><th scope="row">Guarded</th><td>The metering engine's instruction count is checked by the same automated test suite that checks every reading, so a slowdown is caught before it ships.</td></tr>
         </tbody>
       </table>
     </div>
 
-    <p class="ballistics-note">Measured on a MacBook Pro (Apple M1 Pro), macOS 26, in REAPER at 48 kHz with a 512-sample buffer, playing a music track, windows on a standard-resolution display. CPU is the host's total CPU time. Per-instance figures compare the same session with and without Vekt, in paired runs measured back to back and repeated. Open-window figures compare against the same session with every window closed, measured in the same series of runs but not paired. Your numbers will differ with your computer, host and buffer size.</p>
+    <p class="ballistics-note">Measured on a MacBook Pro (Apple M1 Pro), macOS 26, in REAPER at 48 kHz with a 512-sample buffer, playing a music track, windows on a standard-resolution display. CPU is the host's total CPU time. Per-instance figures compare the same session with and without Vekt, in paired runs measured back to back and repeated. Open-window figures compare against the same session with every window closed, measured in the same series of runs but not paired. Measured while the Mac was in other use (background load about 75% of one core), so the figures may read slightly high. Your numbers will differ with your computer, host and buffer size.</p>
   </Section>
 
   <Section idx="07" title="Industrial design" headingId="h-design" id="design">
