@@ -145,17 +145,39 @@ addEventListener('pageshow', function (e) {
 });
 </script>
 <script is:inline>
-/* The unit glide (global.css, "Page-to-page unit glide"): at each end of a navigation, a hero unit that is off
-   screen gives up its transition name, so the glide only joins two units the visitor can see; the rest crossfades. */
+/* The unit glide (global.css, "Page-to-page unit glide"): a unit keeps its transition name only when the SAME unit is
+   at the other end, i.e. home <-> /vekt/ (the Vekt unit) and home <-> /vekt-pro/ (the Pro unit). Every other pair
+   (product to product, product to Support / Learn / accuracy, home to anything else) names nothing, so no unit is
+   left fading on its own as a ghost; the page just crossfades. A unit off screen at either end also gives up its name. */
 (function () {
-  function names() {
+  function prodOf(u) {
+    if (!u) return null;
+    var p; try { p = new URL(u, location.href).pathname; } catch (err) { return null; }
+    if (p === '/') return 'home';
+    if (p === '/vekt/' || p === '/vekt') return 'vekt';
+    if (p === '/vekt-pro/' || p === '/vekt-pro') return 'pro';
+    return null;
+  }
+  function names(otherUrl) {
+    var a = prodOf(location.href), b = prodOf(otherUrl);
+    var want = a === 'home' && (b === 'vekt' || b === 'pro') ? b
+             : b === 'home' && (a === 'vekt' || a === 'pro') ? a : null;
     document.querySelectorAll('.vhero > .vh-stage').forEach(function (st) {
+      var kind = st.parentElement.hasAttribute('data-pro-hero') ? 'pro' : 'vekt';
       var r = st.getBoundingClientRect();
-      st.classList.toggle('vt-off', !(r.bottom > 0 && r.top < innerHeight && r.width > 0));
+      var vis = r.bottom > 0 && r.top < innerHeight && r.width > 0;
+      st.classList.toggle('vt-off', !(vis && kind === want));
     });
   }
-  addEventListener('pageswap', function (e) { if (e.viewTransition) names(); });
-  addEventListener('pagereveal', function (e) { if (e.viewTransition) names(); });
+  addEventListener('pageswap', function (e) {
+    if (!e.viewTransition) return;
+    names(e.activation && e.activation.entry && e.activation.entry.url);
+  });
+  addEventListener('pagereveal', function (e) {
+    if (!e.viewTransition) return;
+    var act = window.navigation && navigation.activation;
+    names(act && act.from && act.from.url);
+  });
 })();
 </script>
 <!-- PRE-LAUNCH: keep search engines from indexing placeholder content (price, Buy link, legal pages). Set PRELAUNCH_NOINDEX false at launch; a page passing noindex stays out. -->
