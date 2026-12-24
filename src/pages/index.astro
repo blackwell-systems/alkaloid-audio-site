@@ -8,6 +8,7 @@ import CertificateLadder from '../components/CertificateLadder.astro';
 import VektHero from '../components/VektHero.astro';
 import EmblemMoment from '../components/EmblemMoment.astro';
 import ProBuyKey from '../components/ProBuyKey.astro';
+import ProHardwareHero from '../components/ProHardwareHero.astro';
 import { pro, proLinked } from '../lib/pro-launch';
 
 /* Vekt Pro sits beside Vekt as a peer (one family: Vekt the level meter, Vekt Pro the delivery meter, whose licence
@@ -15,10 +16,7 @@ import { pro, proLinked } from '../lib/pro-launch';
    checkout URL. The still is the Pro page's hero still (the real face), lazy-loaded, following the finish picker through
    Base.astro's {slug} image sync; no motion here. Hidden while the Pro page is unlinked (a quiet review URL). */
 const showPro = proLinked();
-const proImg = pro.heroImage;
-const proSet = (b: string, ext: string) => proImg ? `${b}-1x.${ext} ${proImg.width}w, ${b}-2x.${ext} ${proImg.width * 2}w` : '';
 const proSizes = '(max-width: 860px) min(calc(100vw - 32px), 440px), 488px';
-const proAt = (tpl: string, slug = 'deep-ocean') => tpl.split('{slug}').join(slug);
 let n = 1;
 const idx = () => String(++n).padStart(2, '0');
 ---
@@ -63,18 +61,7 @@ const idx = () => String(++n).padStart(2, '0');
   {showPro && (
   <Section idx={idx()} title="Vekt Pro" headingId="h-vekt-pro" class="home-pro">
     <div class="feature">
-      {proImg && (
-      <figure class="feature-fig pro-fig">
-        <div class="pf-stage" style={`aspect-ratio:${proImg.width} / ${proImg.height}`}>
-          <picture>
-            <source type="image/avif" srcset={proSet(proAt(proImg.base), 'avif')} data-theme-srcset={proSet(proImg.base, 'avif')} sizes={proSizes}>
-            <img src={`${proAt(proImg.base)}-1x.webp`} srcset={proSet(proAt(proImg.base), 'webp')} sizes={proSizes} data-theme-src={`${proImg.base}-1x.webp`} data-theme-srcset={proSet(proImg.base, 'webp')}
-                 width={proImg.width} height={proImg.height} alt={proImg.alt} loading="lazy" decoding="async">
-          </picture>
-          <a class="fig-link" href="/vekt-pro/" aria-label="Vekt Pro: see the product page"></a>
-        </div>
-      </figure>
-      )}
+      <ProHardwareHero class="feature-fig pro-fig" sizes={proSizes} href="/vekt-pro/" label="Vekt Pro: see the product page" lazy />
 
       <div class="feature-text">
         <p class="pro-mark"><VektLogo /><span class="pro-word">Pro</span></p>
@@ -108,10 +95,8 @@ const idx = () => String(++n).padStart(2, '0');
   /* Vekt Pro: the real Pro face, framed like the Pro page's hero; the VEKT logotype with PRO beside it */
   /* the Pro face is landscape (meter + analysis pane): it takes the gutter column too, so it reads at the weight of Vekt's portrait unit */
   .pro-fig { margin: 0; grid-column: 1 / span 5; }
-  .pf-stage { position: relative; width: 100%; max-width: 600px; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.9), 0 0 0 2px color-mix(in srgb, var(--ice) 6%, transparent), 0 18px 40px -12px rgba(0, 0, 0, 0.85); }
-  .pf-stage img { display: block; width: 100%; height: auto; }
   .pro-mark { display: flex; align-items: flex-end; gap: clamp(10px, 1.4vw, 18px); max-width: 420px; margin-bottom: clamp(36px, 4vw, 56px); }
   .pro-mark :global(.vekt-logo) { width: 72%; height: auto; flex: 0 1 auto; margin-bottom: 0; }
   .pro-word { font: 500 clamp(1.25rem, 0.8rem + 1.6vw, 2.2rem)/0.8 var(--mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--ice); padding-bottom: 0.08em; }
-  @media (max-width: 860px) { .pro-fig { grid-column: 1 / -1; } .pf-stage { margin-inline: auto; max-width: 440px; } }
+  @media (max-width: 860px) { .pro-fig { grid-column: 1 / -1; } }
 </style>

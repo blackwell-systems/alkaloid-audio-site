@@ -15,8 +15,9 @@
    Only the current finish's files are requested; the finish picker swaps them (Base.astro calls proHero.sync). */
 import hero from '../lib/vektpro-hero.json';
 import { themes, DEFAULT_THEME } from '../lib/themes';
-interface Props { sizes?: string; class?: string }
-const { sizes = '(max-width: 860px) calc(100vw - 32px), 680px', class: cls = '' } = Astro.props;
+interface Props { sizes?: string; class?: string; href?: string; label?: string; lazy?: boolean }
+// href/label: the home card links to the product page (as VektHero); lazy: below the fold (no high fetch priority)
+const { sizes = '(max-width: 860px) calc(100vw - 32px), 680px', class: cls = '', href = '', label = '', lazy = false } = Astro.props;
 const def = themes.find((t) => t.slug === DEFAULT_THEME)!;
 const base = (slug: string) => `/img/hero/vektpro-${slug}`;
 const alt = (finish: string) => `Vekt Pro's real interface in its ${finish.toLowerCase()} finish, presented as hardware, with the analysis pane open on the loudness view: Dynamics Fit and integrated loudness against the Generic Streaming target, the TRIM fader, the left and right level ladders around the dynamic range meter, the momentary, short-term, loudness range, true peak, PLR and PSR readouts, and the one-minute loudness history against the target line.`;
@@ -29,10 +30,11 @@ const heroData = { resX: hero.resX, resY: hero.resY, faceDraw: q, themes: hero.t
     <span class="vh-floor" aria-hidden="true"></span>
     <picture>
       <source type="image/avif" data-vh-avif sizes={sizes}>
-      <img class="vh-still" data-vh-still width={hero.resX / 2} height={hero.resY / 2} sizes={sizes} alt={alt(def.finish)} fetchpriority="high" decoding="async">
+      <img class="vh-still" data-vh-still width={hero.resX / 2} height={hero.resY / 2} sizes={sizes} alt={alt(def.finish)} fetchpriority={lazy ? undefined : "high"} loading={lazy ? "lazy" : undefined} decoding="async">
     </picture>
     <noscript><img class="vh-still" src={`${base(def.slug)}-2x.webp`} width={hero.resX / 2} height={hero.resY / 2} alt={alt(def.finish)}></noscript>
     <div class="vh-motion" aria-hidden="true"></div>
+    {href && <a class="fig-link" href={href} aria-label={label}></a>}
   </div>
 </figure>
 <script is:inline define:vars={{ vh: heroData }}>
