@@ -306,9 +306,12 @@ digital silence. The horizontal axis shows the last **1, 2 (the default) or 3 mi
 button** at the top right of the pane (it reads `2 MINUTES`), with the time ago marked along the bottom (`−2:00` at
 the left to `0:00` at the right). The graph holds up to 3 minutes of history; RESET clears it.
 
-The history is recorded by the plugin itself, in audio time (one point for every 1/30 second of audio processed), so
+The history is recorded by the plugin itself, in audio time (one point for every 1/30 second of audio played), so
 it keeps recording while the Vekt Pro window is closed: when you reopen the window, the last 3 minutes are drawn as
 they happened.
+It also keeps recording while RUN is off (the graph catches up when you resume). While your DAW's transport is stopped,
+the history pauses rather than scrolling on, and carries on when playback starts again; the readings stay live (§13,
+"When playback stops").
 
 **The status row** under the graph shows:
 
@@ -414,6 +417,9 @@ The row at the bottom of the strip:
   "latched stats only" option.)
 - **RUN** (lit while running) pauses and resumes the display. While RUN is off, the readings, ladders, centre meter,
   history graph and timeline hold still. Click RUN again to resume.
+  Vekt Pro keeps measuring while RUN is off: when you resume, the readings, the graph and the timeline catch up,
+  including what played while the display was paused. (The history records only while your DAW's transport runs, so
+  stopped time adds nothing to it, whether RUN is on or off.)
 - **AUTO** (its lamp lights when on; off by default) moves TRIM, which changes your audio: leave it off unless you
   want Vekt Pro to adjust your level towards the target.
   AUTO rides TRIM towards the target loudness, and its moves are written to your DAW as TRIM automation. How it
@@ -614,8 +620,14 @@ peak-hold markers start fresh on reopening, and the STEREO and SPECTRUM views st
 ### When playback stops, bypass, and sample-rate changes
 
 - **When playback stops**, the latched readouts (L/R PEAK, TRUE PEAK, clip lamps) and DR hold. Many DAWs keep passing
-  silence through plugins while stopped: Vekt Pro treats that like any silence (momentary and short-term loudness
-  read `--`, and the history keeps scrolling with broken traces).
+  silence through plugins while stopped: Vekt Pro's readings treat that like any silence (momentary and short-term
+  loudness read `--`).
+  While your DAW's transport is stopped, the loudness history and the event timeline pause: the graph and the
+  timeline hold still, then carry on from where they stopped when playback starts again, with no gap for the stopped
+  time. The readings stay live the whole time, so you can still watch an input with the transport stopped. In a host
+  that reports no transport, such as the standalone app, the history always runs; Vekt Pro also lets it run until your
+  DAW first starts playback after Vekt Pro loads. A DAW that stops sending audio altogether leaves the readings holding
+  too.
 - **Bypass.** While your DAW bypasses Vekt Pro, the audio passes through untouched (TRIM is not applied) and nothing is
   measured.
 - **Sample-rate and buffer-size changes.** Changing the sample rate starts every measurement over together, the
@@ -727,3 +739,7 @@ input device and channels under **Options**, **Audio/MIDI Settings…**.
 **I want the theme back to its out-of-box state.** Quit every copy of Vekt Pro (your DAW and the standalone app),
 delete the **Vekt Pro** folder inside **~/Library/Alkaloid Audio/** (the Library folder in your home folder), and open
 Vekt Pro again: it opens on Deep Ocean. Your licence and the TRIM and target saved in your projects are not affected.
+
+**The history graph stopped scrolling when I stopped playback.** That is by design: the history and the event
+timeline pause while your DAW's transport is stopped and carry on when playback starts again. The readings keep
+updating while stopped.
