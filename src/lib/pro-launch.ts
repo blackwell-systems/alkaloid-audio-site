@@ -39,7 +39,7 @@ export const pro = {
   /** e.g. ['VST3', 'AU', 'Standalone'] once confirmed for Pro */
   formats: ['VST3', 'AU', 'Standalone'] as string[] | null,
   /** e.g. 'macOS 11 or later, on Apple silicon.' once confirmed for Pro */
-  compat: 'macOS 11 or later, on Apple silicon.' as string | null,   // no tested host for Pro yet (FACTS)
+  compat: 'macOS 11 or later, on Apple silicon. Tested in REAPER (VST3); testing in other hosts is in progress.' as string | null,   // Pro FACTS Platform: tested in REAPER (VST3), other hosts in progress (owner, 2026-12-24); same wording as Vekt
   /** where Vekt owners redeem the upgrade, if the store has a page for it */
   upgradeHref: null as string | null,
   /** the public Vekt Pro manual and certificate pages, once they exist (they also join the product bar) */
