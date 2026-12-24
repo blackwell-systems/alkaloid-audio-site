@@ -12,6 +12,10 @@ const sections = [
   'Changes to these terms',
   'Contact',
 ];
+/* owner-approved lines (FACTS, 2026-12-24), shown above the section's placeholder */
+const approved: Record<string, string> = {
+  'Acceptable use': 'The live demo code on this site is provided to run on this site only. It may not be copied, extracted or reused elsewhere.',
+};
 ---
 <Base
   title="Terms of Service. Alkaloid Audio"
@@ -31,7 +35,7 @@ const sections = [
       {sections.map((s, i) => (
         <div>
           <dt class="label">{String(i + 1).padStart(2, '0')}</dt>
-          <dd><h3>{s}</h3><p><span class="ph">[{s}: to be written]</span></p></dd>
+          <dd><h3>{s}</h3>{approved[s] && <p>{approved[s]}</p>}<p><span class="ph">[{s}: to be written]</span></p></dd>
         </div>
       ))}
     </dl>

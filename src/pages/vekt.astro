@@ -9,6 +9,7 @@ import VektHero from '../components/VektHero.astro';
 import HeroMark from '../components/HeroMark.astro';
 import MakersPlate from '../components/MakersPlate.astro';
 import VektLive from '../components/VektLive.astro';
+import DemoHow from '../components/DemoHow.astro';
 import { certificateTally, certificateStamp } from '../lib/certificate';
 import { readManual, primerOf, splitSubsections, slug } from '../lib/manual';
 const t = certificateTally();
@@ -123,6 +124,7 @@ const callouts = [
     <p class="lede">Meter your own track. <span class="dim">Right here, with Vekt's own metering code.</span></p>
     <p class="body live-body">The meter below is Vekt's metering engine, compiled to run in your browser: the same code the accuracy certificate tests. Play the demo or drop in a track of your own, and watch it measure.</p>
     <VektLive demoName="Demo track" />
+    <DemoHow product="Vekt" />
   </Section>
 
   <Section idx="03" title="What it measures" headingId="h-measure">

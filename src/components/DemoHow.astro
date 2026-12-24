@@ -1,0 +1,38 @@
+---
+/* "How this works": the plain-English note beside each live demo (VektLive on /vekt/, VektProLive on /vekt-pro/).
+   Every line is a PROPOSAL that must trace to the product's FACTS (Vekt: products/vekt/marketing/FACTS.md; Vekt Pro:
+   products/vekt/marketing/pro/FACTS.md). `product` names the meter; `pro` adds the one Pro-specific sentence. */
+interface Props { product: string; pro?: boolean }
+const { product, pro = false } = Astro.props;
+/* FACTS "Live demo" (Vekt + Vekt Pro, owner-approved 2026-12-24). false = not rendered. */
+const DEMO_HOW_NOTE = true;
+---
+{DEMO_HOW_NOTE && <aside class="how" aria-labelledby={`how-${pro ? 'pro' : 'vekt'}`}>
+  <h3 class="label" id={`how-${pro ? 'pro' : 'vekt'}`}>How this works</h3>
+  <ul class="how-lines">
+    <li><strong>The code.</strong> {product}'s own C++ metering code, compiled to WebAssembly for this page.</li>
+    <li><strong>What runs.</strong> Your browser runs that same code. There is nothing to install.</li>
+    <li><strong>Your audio.</strong> Your file is decoded and measured on your own computer, and never uploaded.</li>
+    {pro
+      ? <li><strong>The proof.</strong> Every reading is checked against a native build of the same code and matches it bit for bit. The spectrum curve matches to within 0.001 dB.</li>
+      : <li><strong>The proof.</strong> Every reading is checked against a native build of the same code, and must match it bit for bit.</li>}
+  </ul>
+  <details class="how-more">
+    <summary>More</summary>
+    <p>The meter runs on your browser's audio thread and sends this page only its readings, 30 times a second. The page loads its files from this site and makes no other requests.</p>
+    <p>The check runs test signals, real recordings and a scripted session through the browser build and a native build of the same code, then compares every reading, to the last bit. The browser build does the arithmetic exactly as written, with no shortcuts, so the two can match exactly.</p>
+    {pro && <p>The one exception is the spectrum curve: the browser computes two of the analyser's setup tables (its window shape and a few band edges) with its own maths library, so a few values in the last decimal places differ. The largest difference is a few ten-thousandths of a dB, far below the 0.1 dB the page shows.</p>}
+    {pro && <p>A few parts of the plugin depend on its audio framework and cannot run in a browser as they are: how it feeds the history and the stereo and spectrum views. Those are restated line for line, and a check fails if the plugin's version of any of those lines changes.</p>}
+  </details>
+</aside>}
+
+<style>
+  .how { margin-top: clamp(28px, 3vw, 44px); max-width: 760px; padding: 18px 20px; border: 1px solid var(--border); border-radius: 6px; background: linear-gradient(180deg, var(--card-2), var(--card)); }
+  .how h3 { color: var(--ice); margin-bottom: 10px; }
+  .how-lines { display: grid; gap: 6px; font-size: var(--t-sm); color: var(--value); }
+  .how-lines strong { color: var(--ice); font-weight: 600; }
+  .how-more { margin-top: 12px; font-size: var(--t-sm); color: var(--value); }
+  .how-more summary { cursor: pointer; font: 500 var(--t-xs)/1.45 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--gem); }
+  .how-more summary:focus-visible { outline: 2px solid var(--gem); outline-offset: 3px; }
+  .how-more p { margin-top: 10px; max-width: 68ch; }
+</style>

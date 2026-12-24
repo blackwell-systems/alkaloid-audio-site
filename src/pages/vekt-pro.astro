@@ -14,6 +14,8 @@ import ProHardwareHero from '../components/ProHardwareHero.astro';
 import HeroMark from '../components/HeroMark.astro';
 import CertificateLadder from '../components/CertificateLadder.astro';
 import MakersPlate from '../components/MakersPlate.astro';
+import VektProLive from '../components/VektProLive.astro';
+import DemoHow from '../components/DemoHow.astro';
 import { certificateTally, certificateStamp, certificateRow, CERT_PRO_PATH } from '../lib/certificate';
 import { readManual, primerOf, splitSubsections } from '../lib/manual';
 import { themes } from '../lib/themes';
@@ -144,6 +146,14 @@ const p = { lufs: pri('LUFS'), tp: pri('True peak'), dyn: pri('Dynamics'), stere
     </div>
     <p class="body centre-note"><strong>A centre meter that follows the view.</strong> The meter between the L and R ladders shows dynamic range, mid / side or tonal balance, to match the view you have open.</p>
   </Section>
+
+  {g.liveDemo && (
+  <Section idx={idx()} title="Try it" headingId="h-live" id="live">
+    <p class="lede">Vekt Pro's measurements, live. <span class="dim">Play the demo, or drop in your own track.</span></p>
+    <VektProLive demoName="Demo track" />
+    <DemoHow product="Vekt Pro" pro />
+  </Section>
+  )}
 
   {showAccuracy && (
   <Section idx={idx()} title="Accuracy" headingId="h-acc" id="accuracy">

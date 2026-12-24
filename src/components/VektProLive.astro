@@ -1,0 +1,117 @@
+---
+/* Vekt Pro, live in the page, on its REAL face: stills of the plugin's own face (rendered by the plugin's face code),
+   with Vekt Pro's measurements (WebAssembly, in an AudioWorklet) drawn onto them at the face's recorded positions, in
+   its fonts and colours. Everything is local: the demo clip is a static file, a dropped file is played from a local
+   object URL, and only the readings move between the audio thread and the page. No request leaves this site.
+
+   Lazy by design: the HTML and CSS ship with the page; the controller (/vekt-pro-live/vektpro-live.js) and the face
+   (/vekt-pro-live/face/: about 190 KB of WebP + its layout) load when this section nears the screen; the engine
+   (vektpro.wasm), the worklet and the audio load only when the visitor presses Play or picks a file. The demo clip is
+   the Vekt demo's (/vekt-live/demo.m4a).
+
+   On the face: the view tabs, the history window, the target (generic names: owner 2026-12-23, never platform names),
+   RESET and TRIM work as in the plugin. The plugin-only controls are dimmed and inert. */
+interface Props { demoName?: string }
+const { demoName = 'Demo track' } = Astro.props;
+---
+<div class="vp" data-vp data-demo-name={demoName}>
+  <div class="vp-controls">
+    <div class="vp-keys">
+      <button type="button" class="key vp-demo" data-vp-demo><span class="lamp" aria-hidden="true"></span>Play the demo</button>
+      <button type="button" class="vp-btn" data-vp-pause disabled>Play</button>
+    </div>
+    <label class="vp-drop" data-vp-drop>
+      <input type="file" accept="audio/*,.wav,.aif,.aiff,.flac,.mp3,.m4a,.aac,.ogg,.opus" data-vp-file>
+      <span class="label">Your track</span>
+      <span class="vp-drop-main">Drop an audio file here, or <span class="vp-choose">choose a file</span>.</span>
+      <span class="vp-drop-sub">It stays on your device. Nothing is uploaded.</span>
+    </label>
+    <p class="vp-status label" data-vp-status aria-live="polite">Press play to start measuring.</p>
+  </div>
+
+  <figure class="vp-figure">
+    <div class="vp-face" data-vp-face>
+      <canvas class="vp-c0" role="img" aria-label="Vekt Pro's face, live: Dynamics Fit and integrated loudness against the target, the TRIM fader, the left and right level ladders around the centre meter, the momentary, short-term, loudness range, true peak, PLR and PSR readouts, and the analysis pane with the loudness history, stereo or spectrum view."></canvas>
+      <canvas class="vp-c1" aria-hidden="true"></canvas>
+      <input class="vp-sr" type="range" min="-60" max="12" step="0.1" value="0" aria-label="TRIM, in dB" aria-valuetext="0.0 dB" data-vp-trim>
+    </div>
+    <figcaption class="vp-note label">Live on the face: the views, the history window, the target, RESET and TRIM. RUN, AUTO, SCALE, the units and the analyser settings are available in the plugin.</figcaption>
+  </figure>
+  <p class="vp-sr" data-vp-sr>Press Play the demo, or choose an audio file, to start measuring.</p>
+
+  <dl class="spec-rows vp-specs">
+    <div><dt class="label">The face</dt><dd>Vekt Pro's own face: the panel is rendered by the plugin's own drawing code, and the live readings are drawn to match it, at its exact positions. The target names here are generic.</dd></div>
+    <div><dt class="label">Settings</dt><dd>Vekt Pro's own: true peak at 4x, measured after TRIM, 30 history points per second of audio, the spectrum at 1/6-octave smoothing.</dd></div>
+    <div><dt class="label">TRIM</dt><dd>The real gain stage, as in the plugin: −60 to +12 dB, and it changes what you hear. Drag the fader, or Shift-drag for fine steps; double-click returns it to 0. True-peak events need a target: raise TRIM past the ceiling to see one.</dd></div>
+    <div><dt class="label">In a browser</dt><dd>The meter reads the audio as your browser decodes and plays it, so a reading can differ slightly from the same file in your DAW.</dd></div>
+  </dl>
+
+  <audio preload="none" playsinline></audio>
+  <noscript><p class="vp-noscript">The live meter needs JavaScript.</p></noscript>
+</div>
+
+<script is:inline>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  if (!root || !('AudioWorkletNode' in window) || !('WebAssembly' in window)) {
+    if (root) { root.classList.add('vp-unsupported'); var s = root.querySelector('[data-vp-status]'); if (s) s.textContent = 'This browser cannot run the live meter.'; }
+    return;
+  }
+  var started = false;
+  function start() {
+    if (started) return; started = true;
+    import('/vekt-pro-live/vektpro-live.js?v=2').then(function (m) { m.mount(root, { base: '/vekt-pro-live/', demoUrl: '/vekt-live/demo.m4a?v=4', demoName: root.getAttribute('data-demo-name') }); })
+      .catch(function () { var s = root.querySelector('[data-vp-status]'); if (s) s.textContent = 'The live meter could not load.'; });
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); start(); } }, { rootMargin: '400px 0px' });
+    io.observe(root);
+  } else start();
+})();
+</script>
+
+<style>
+  .vp { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 3vw, 40px); margin-top: clamp(36px, 4vw, 60px); }
+  .vp-controls { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px 28px; align-items: start; }
+  .vp-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .vp-keys .vp-demo { grid-column: 1 / -1; }
+  .vp-btn {
+    min-height: 50px; padding: 0 22px; border-radius: 6px; cursor: pointer;
+    font: 600 var(--t-sm)/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ice);
+    background: linear-gradient(180deg, var(--card-2), var(--card)); border: 1px solid var(--border);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ice) 6%, transparent), 0 6px 14px -8px rgba(0, 0, 0, 0.9);
+  }
+  .vp-btn:disabled { color: var(--faint); cursor: default; }
+  .vp-demo { border: 0; cursor: pointer; }
+  .vp-btn:focus-visible, .vp-demo:focus-visible, .vp-drop:focus-within { outline: 2px solid var(--gem); outline-offset: 3px; }
+  .vp-drop {
+    position: relative; display: grid; gap: 6px; padding: 18px 20px; cursor: pointer;
+    border: 1px dashed color-mix(in srgb, var(--tick) 45%, transparent); border-radius: 6px;
+    background: linear-gradient(180deg, var(--card-2), var(--card));
+  }
+  .vp-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+  .vp-drop.vp-over { border-style: solid; border-color: var(--gem); box-shadow: 0 0 0 1px var(--gem), 0 0 18px var(--gem-glow); }
+  .vp-drop-main { color: var(--ice); font-size: var(--t-md); }
+  .vp-choose { color: var(--gem); text-decoration: underline; text-underline-offset: 3px; }
+  .vp-drop-sub { color: var(--muted); font-size: var(--t-sm); }
+  .vp-status { grid-column: 1 / -1; min-height: 1.45em; color: var(--value); }
+
+  /* the face: the plugin's own chassis colour around it, like the plugin window */
+  .vp-figure { margin: 0; }
+  .vp-face { position: relative; border-radius: 10px; overflow: hidden; background: #0b1015; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.85), 0 18px 40px -14px rgba(0, 0, 0, 0.85); }
+  .vp-face canvas { display: block; width: 100%; height: auto; }
+  .vp-c0 { aspect-ratio: 1272 / 1150; }
+  .vp-c1 { display: none !important; }
+  .vp-face.vp-narrow .vp-c0 { aspect-ratio: 498 / 1150; }
+  .vp-face.vp-narrow .vp-c1 { display: block !important; aspect-ratio: 774 / 1150; }
+  .vp-face :global(.vp-hit) { position: absolute; padding: 0; margin: 0; border: 0; background: transparent; cursor: pointer; border-radius: 4px; }
+  .vp-face :global(.vp-hit:focus-visible) { outline: 2px solid var(--gem); outline-offset: 1px; }
+  .vp-face :global(.vp-trim-hit) { position: absolute; touch-action: none; cursor: ns-resize; }
+  .vp-face :global(.vp-dim) { position: absolute; border-radius: 4px; background: rgba(4, 7, 10, 0.42); pointer-events: auto; cursor: default; }
+  .vp-note { margin-top: 12px; color: var(--muted); text-transform: none; letter-spacing: 0.02em; }
+  .vp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .vp-specs { margin-top: 0; max-width: 760px; }
+  .vp-noscript { color: var(--muted); }
+  .vp-unsupported .vp-keys, .vp-unsupported .vp-drop { opacity: 0.4; pointer-events: none; }
+  @media (max-width: 860px) { .vp-controls { grid-template-columns: minmax(0, 1fr); } }
+</style>

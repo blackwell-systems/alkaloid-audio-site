@@ -4,7 +4,7 @@
    file is played from a local object URL, and only the meter's readings move between the audio thread and the page.
 
    Lazy by design: the HTML and CSS ship with the page; the controller script (/vekt-live/vekt-live.js, ~25 KB) loads
-   when this section nears the screen (its ?v= matches VERSION inside it), and the engine (vekt.wasm, ~54 KB), the worklet and the audio load only when
+   when this section nears the screen (its ?v= matches VERSION inside it), and the engine (vekt.wasm), the worklet and the audio load only when
    the visitor presses Play or picks a file. The current finish's fader head (~2-13 KB) loads with the controller. */
 interface Props { demoName?: string }
 const { demoName = 'Demo track' } = Astro.props;
@@ -58,7 +58,7 @@ const { demoName = 'Demo track' } = Astro.props;
   var started = false;
   function start() {
     if (started) return; started = true;
-    import('/vekt-live/vekt-live.js?v=3').then(function (m) { m.mount(root, { base: '/vekt-live/', demoName: root.getAttribute('data-demo-name') }); })
+    import('/vekt-live/vekt-live.js?v=4').then(function (m) { m.mount(root, { base: '/vekt-live/', demoName: root.getAttribute('data-demo-name') }); })
       .catch(function () { var s = root.querySelector('[data-vl-status]'); if (s) s.textContent = 'The live meter could not load.'; });
   }
   if ('IntersectionObserver' in window) {

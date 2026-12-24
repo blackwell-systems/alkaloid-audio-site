@@ -32,6 +32,8 @@ export const pro = {
     sessionBehaviour: true,  // as trimmed to Pro FACTS 2026-12-23 (no general 'settings remembered')
     /** "Display only: no appearance setting can move a measurement" added to Pro FACTS */
     displayOnly: true,       // Pro FACTS 2026-12-23
+    /** the live in-browser demo (VektProLive): Vekt Pro's measurement path in WebAssembly, on its real face */
+    liveDemo: true,    // Pro FACTS "Live demo" (owner-approved 2026-12-24)
   },
 
   /** e.g. ['VST3', 'AU', 'Standalone'] once confirmed for Pro */
