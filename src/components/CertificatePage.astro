@@ -263,13 +263,13 @@ const notesIdx = pad(groups.length + 2);
 
 <style>
   /* Composed from the site primitives; only layout and the per-row verdict are local. */
-  .acc-intro { padding-top: clamp(56px, 3rem + 5vw, 136px); }
+  .acc-intro { padding-top: var(--page-top); }
   .acc-intro-body { grid-column: 4 / span 9; }
   .acc-eyebrow { margin-bottom: clamp(20px, 2.4vw, 32px); }
   .acc-eyebrow a { color: var(--muted); }
   .acc-eyebrow a:hover { color: var(--ice); }
   .acc-intro .lede { max-width: 24ch; }
-  .acc-intro + :global(.sec) { padding-top: clamp(56px, 3rem + 3vw, 104px); }
+  .acc-intro + :global(.sec) { padding-top: var(--sec-first); }
 
   .acc-stamp { max-width: 640px; margin-bottom: 0; }
   .acc-overall { display: flex; align-items: center; gap: 10px; }

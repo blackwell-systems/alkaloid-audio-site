@@ -144,6 +144,20 @@ addEventListener('pageshow', function (e) {
   sync(false);
 });
 </script>
+<script is:inline>
+/* The unit glide (global.css, "Page-to-page unit glide"): at each end of a navigation, a hero unit that is off
+   screen gives up its transition name, so the glide only joins two units the visitor can see; the rest crossfades. */
+(function () {
+  function names() {
+    document.querySelectorAll('.vhero > .vh-stage').forEach(function (st) {
+      var r = st.getBoundingClientRect();
+      st.classList.toggle('vt-off', !(r.bottom > 0 && r.top < innerHeight && r.width > 0));
+    });
+  }
+  addEventListener('pageswap', function (e) { if (e.viewTransition) names(); });
+  addEventListener('pagereveal', function (e) { if (e.viewTransition) names(); });
+})();
+</script>
 <!-- PRE-LAUNCH: keep search engines from indexing placeholder content (price, Buy link, legal pages). Set PRELAUNCH_NOINDEX false at launch; a page passing noindex stays out. -->
 {(PRELAUNCH_NOINDEX || noindex) && <meta name="robots" content="noindex, nofollow">}
 <link rel="canonical" href={canonical}>

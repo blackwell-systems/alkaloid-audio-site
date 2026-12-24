@@ -87,7 +87,9 @@
   /* rhythm */
   --gutter:  clamp(16px, 4vw, 56px);
   --col-gap: clamp(16px, 2.2vw, 32px);
-  --sec:     clamp(88px, 6rem + 6vw, 200px);
+  --sec:     clamp(80px, 4.5rem + 4.5vw, 152px);   /* the one space between sections */
+  --page-top:  clamp(56px, 3rem + 5vw, 136px);     /* masthead to a page's opening block */
+  --sec-first: clamp(56px, 3rem + 3vw, 104px);     /* an intro to its first section */
   --max:     1360px;
 }
 
@@ -498,7 +500,7 @@ figcaption .cap { color: var(--value); font-size: var(--t-sm); text-align: right
 /* ==================================================================
    VEKT: hero
    ================================================================== */
-.hero { padding-top: clamp(40px, 2.5rem + 4vw, 120px); }
+.hero { padding-top: var(--page-top); }
 .hero .grid { align-items: start; row-gap: 56px; }
 .hero-text { grid-column: 1 / span 6; padding-top: clamp(0px, 2vw, 32px); }
 .hero-text h1 { width: min(100%, 600px); margin-bottom: clamp(40px, 4.5vw, 72px); }
@@ -754,13 +756,13 @@ figcaption .cap { color: var(--value); font-size: var(--t-sm); text-align: right
 /* ==================================================================
    HOME
    ================================================================== */
-.intro { padding-top: clamp(56px, 3rem + 5vw, 136px); }
+.intro { padding-top: var(--page-top); }
 .intro .grid { row-gap: 0; }
 .intro .signature { grid-column: 1 / span 7; grid-row: 1; width: clamp(220px, 24vw, 320px); margin-bottom: clamp(24px, 3vw, 36px); }
 .intro .brand-moment { grid-column: 9 / span 4; grid-row: 1 / span 2; align-self: center; justify-self: end; width: min(100%, 300px); margin-block: -96px; } /* negative block margins: the object overhangs the intro padding instead of pushing the company line down */
 .intro .statement { grid-column: 1 / span 7; grid-row: 2; font-size: var(--t-lg); line-height: 1.4; letter-spacing: -0.01em; font-weight: 400; color: var(--ice); text-wrap: balance; }
 .intro .statement .dim { color: var(--muted); }
-.intro + .sec { padding-top: clamp(56px, 3rem + 3vw, 104px); }
+.intro + .sec { padding-top: var(--sec-first); }
 
 .house { display: block; padding: 6px 0; }
 .house .emblem { width: 30px; height: 33px; color: var(--house); }
@@ -786,13 +788,13 @@ figcaption .cap { color: var(--value); font-size: var(--t-sm); text-align: right
    DOCS: the manual and the primer. An intro with a contents list, then
    long-form prose rendered from markdown (so these rules are global).
    ================================================================== */
-.doc-intro { padding-top: clamp(56px, 3rem + 5vw, 136px); }
+.doc-intro { padding-top: var(--page-top); }
 .doc-intro-body { grid-column: 4 / span 9; min-width: 0; }
 .doc-eyebrow { margin-bottom: clamp(20px, 2.4vw, 32px); }
 .doc-eyebrow a { color: var(--muted); }
 .doc-eyebrow a:hover { color: var(--ice); }
 .doc-intro .lede { max-width: 24ch; }
-.doc-intro + .sec { padding-top: clamp(56px, 3rem + 3vw, 104px); }
+.doc-intro + .sec { padding-top: var(--sec-first); }
 .doc-lead { margin-top: clamp(28px, 3vw, 40px); }
 
 .doc-toc { margin-top: clamp(44px, 5vw, 72px); max-width: 640px; }
@@ -1004,3 +1006,62 @@ html { background-color: var(--ground); scrollbar-color: var(--faint) var(--grou
 /* home: a product image links to its product page (a cover link over the figure; the image stays decorative-correct, the link carries the name) */
 .fig-link { position: absolute; inset: 0; z-index: 4; border-radius: inherit; cursor: pointer; }
 .fig-link:focus-visible { outline: 2px solid var(--gem); outline-offset: 4px; }
+
+/* ==================================================================
+   Rhythm pass (2026-12-24): one section rhythm and one fine-line motif.
+   Screen only (print.css sets its own section frame for the PDFs).
+   ================================================================== */
+@media screen {
+  /* the section numeral is set at the lede size, so a numeral and the lede beside it share one cap line */
+  .sec-head { gap: 12px; }
+  .sec-head .idx {
+    font: 400 var(--t-xl)/1.18 var(--mono);
+    font-feature-settings: "tnum" 1; font-variant-numeric: tabular-nums;
+    letter-spacing: -0.04em; text-shadow: 0 0 10px var(--gem-glow);
+  }
+  /* the ruler that opens each section carries the peak-hold marker of the scroll rail, lit at the section's start */
+  .sec-frame { position: relative; }
+  .sec-frame > .ticks { margin-bottom: 32px; }
+  .sec-frame::before {   /* on the frame, not the ruler: the ruler's fade mask would clip the marker's upper half */
+    content: ""; position: absolute; left: var(--gutter); top: -3px; z-index: 1;
+    width: 7px; height: 7px; background: var(--gem); transform: rotate(45deg);
+    box-shadow: 0 0 6px var(--gem-glow);
+  }
+  /* a section ends on its content: the next section's ruler alone sets the gap */
+  .sec-body > :last-child { margin-bottom: 0; }
+
+  @media (max-width: 860px) {
+    .sec-head { gap: 16px; padding-bottom: 28px; }
+    .sec-frame > .ticks { margin-bottom: 24px; }
+  }
+}
+
+/* ==================================================================
+   Page-to-page unit glide (2026-12-24): a product card on the home page glides into its page's hero, and back.
+   Native cross-document view transitions, so a browser without them simply navigates; none under reduced motion.
+   Each page has at most one unit per name (one Vekt hero, one Vekt Pro hero). Base.astro drops a name for a
+   navigation when that unit is off screen, so a unit never flies in from outside the view.
+   ================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+.vhero[data-vekt-hero] > .vh-stage { view-transition-name: vekt-unit; }
+.vhero[data-pro-hero] > .vh-stage { view-transition-name: vekt-pro-unit; }
+.vhero > .vh-stage.vt-off { view-transition-name: none; }   /* after the names, at their specificity */
+
+::view-transition-group(vekt-unit), ::view-transition-group(vekt-pro-unit) {
+  animation-duration: 420ms; animation-timing-function: cubic-bezier(0.3, 0, 0, 1);
+}
+/* the unit is the same object at both ends: the old frame holds while the live new one settles over it
+   (normal blending, so the pair never brightens), so a still that is still decoding never leaves a gap; the old
+   frame then fades under it, so the soft contact shadow is never doubled at the hand-off */
+::view-transition-image-pair(vekt-unit), ::view-transition-image-pair(vekt-pro-unit) { isolation: auto; }
+::view-transition-old(vekt-unit), ::view-transition-old(vekt-pro-unit) { animation: vt-unit-out 420ms linear both; mix-blend-mode: normal; }
+::view-transition-new(vekt-unit), ::view-transition-new(vekt-pro-unit) { animation: vt-unit-in 420ms cubic-bezier(0.3, 0, 0, 1) both; mix-blend-mode: normal; }
+@keyframes vt-unit-in { from { opacity: 0; } 55% { opacity: 1; } to { opacity: 1; } }
+@keyframes vt-unit-out { 60% { opacity: 1; } to { opacity: 0; } }
+/* the rest of the page: a quiet, short crossfade */
+::view-transition-old(root) { animation: vt-fade-out 200ms ease-out both; }
+::view-transition-new(root) { animation: vt-fade-in 320ms ease-out 60ms both; }
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in { from { opacity: 0; } }
