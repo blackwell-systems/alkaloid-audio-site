@@ -121,7 +121,7 @@ does not change them).
 
 | Reading | Unit | What it is |
 |---|---|---|
-| **MOMENTARY** | LUFS | Loudness over the last 400 ms (K-weighted, ungated): the most reactive loudness reading. |
+| **MOMENTARY** | LUFS | Loudness over the last 400 ms (K-weighted, ungated): the most reactive loudness reading. The meter updates it every 5 ms and the readout shows the highest value since the last refresh, so a short burst's peak is never missed. |
 | **SHORT TERM** | LUFS | Loudness over the last 3 seconds. Reads `--` until 3 seconds of audio have been measured. |
 | **LOUDNESS RANGE** | LU | How much the programme's short-term loudness moves: the spread between the 10th and 95th percentiles of the gated short-term values (§10). Reads `--` until integrated loudness has a value. |
 | **TRUE PEAK** | dBTP | The highest true peak of either channel since the last reset. Turns red above −1.0 dBTP. Shows −∞ at silence. |
@@ -232,8 +232,8 @@ colour ramp runs green, yellow, amber, red towards full scale. Each ladder rises
 ### L PEAK and R PEAK
 
 The window above each ladder shows that channel's **highest true peak since the last reset, in dBTP** (no unit is
-printed). The figure only ever climbs; clear it with RESET. It is drawn in red, and turns brighter once it passes
-−1 dBTP. At silence it reads −∞.
+printed). The figure only ever climbs; clear it with RESET. It is drawn in the same colour as the other readouts,
+turns amber from −3 to −1 dBTP, and red above −1 dBTP. At silence it reads −∞.
 
 This differs from Vekt, whose L PEAK / R PEAK windows show the highest *sample* peak in dBFS. Vekt Pro shows the
 per-channel *true* peak here, and the overall true peak in the matrix.
@@ -296,7 +296,7 @@ analysers run only while their view is showing in the open pane, so a hidden vie
 The graph draws loudness over time, newest at the right:
 
 - **SHORT TERM (3 s)**: the bright cyan trace with a soft fill under it: the working loudness of each passage.
-- **MOMENTARY (400 ms)**: a faint grey trace behind it: the fast, jumpy reading.
+- **MOMENTARY (400 ms)**: a faint grey trace behind it: the fast, jumpy reading. Each point is the highest momentary value in its 1/30 s slice.
 - **TARGET**: a dashed line at the target loudness, labelled at the right end with the target value (or `0` in LU
   units). Not drawn with **None**.
 

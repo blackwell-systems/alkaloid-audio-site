@@ -139,8 +139,8 @@ analog waveform between those samples, the real signal can rise *higher* than an
 **inter-sample peak**. That means a track that never quite touches 0 dBFS on the sample meter can still
 overshoot and distort on playback or after encoding. True peak reconstructs the waveform to catch those
 inter-sample overs, so **TP is the figure you keep under your delivery ceiling** (commonly −1 dBTP). The TP
-value is always printed in red, and it turns a brighter red once it crosses −1 dBTP, so you can see at a
-glance when you're over that common ceiling. You can trade a little CPU for more precision with the
+value is printed in the normal readout colour, turns amber from −3 to −1 dBTP as it nears that common
+ceiling, and red once it crosses −1 dBTP, so you can see at a glance when you're close and when you're over. You can trade a little CPU for more precision with the
 True-peak quality setting (§7).
 
 ### Dynamic Range (DR)

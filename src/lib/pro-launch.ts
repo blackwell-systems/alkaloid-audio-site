@@ -55,7 +55,7 @@ export const pro = {
       Files: <base>.mp4 (2x), <base>-1x.mp4, <base>-1x.webp (fallback). null = no motion. */
   heroMotion: {
     base: '/img/pro/vektpro-{slug}-meters', themes: ['deep-ocean'],
-    x: 168, y: 192, w: 2276, h: 1920, faceW: 2544, faceH: 2300,
+    x: 116, y: 192, w: 2332, h: 2028, faceW: 2544, faceH: 2300,
   } as { base: string; themes: string[]; x: number; y: number; w: number; h: number; faceW: number; faceH: number } | null,
   /** the analysis pane of each view (default theme), cropped from the same real stills; each opens the full window
       for that view in a lightbox. null = no figures */
