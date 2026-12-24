@@ -12,30 +12,38 @@
    The Pro face is 2544 px wide but drawn about 1100 device px wide, so the half-size (1x) layers are the default: the
    page draws them through a perspective transform without mipmaps and a larger source would alias. The 2x layers are
    used only once they would be drawn at 0.75 of their own pixels or more.
-   Only the current finish's files are requested; the finish picker swaps them (Base.astro calls proHero.sync). */
+   Only the current finish's files are requested; the finish picker swaps them (Base.astro calls proHero.sync).
+   Finishes with turntable frames (src/lib/hero-turntable.json) can be dragged to turn the unit (HeroTurn.astro). */
 import hero from '../lib/vektpro-hero.json';
+import turn from '../lib/hero-turntable.json';
+import HeroTurn from './HeroTurn.astro';
 import { themes, DEFAULT_THEME } from '../lib/themes';
 interface Props { sizes?: string; class?: string; href?: string; label?: string; lazy?: boolean }
 // href/label: the home card links to the product page (as VektHero); lazy: below the fold (no high fetch priority)
 const { sizes = '(max-width: 860px) calc(100vw - 32px), 680px', class: cls = '', href = '', label = '', lazy = false } = Astro.props;
 const def = themes.find((t) => t.slug === DEFAULT_THEME)!;
 const base = (slug: string) => `/img/hero/vektpro-${slug}`;
-const alt = (finish: string) => `Vekt Pro's real interface in its ${finish.toLowerCase()} finish, presented as hardware, with the analysis pane open on the loudness view: Dynamics Fit and integrated loudness against the Generic Streaming target, the TRIM fader, the left and right level ladders around the dynamic range meter, the momentary, short-term, loudness range, true peak, PLR and PSR readouts, and the one-minute loudness history against the target line.`;
+const alt = (theme: string) => `Vekt Pro's real interface in its ${theme} theme, presented as hardware (Vekt Pro is a plugin), with the analysis pane open on the loudness view: Dynamics Fit and integrated loudness against the Generic Streaming target, the TRIM fader, the left and right level ladders around the dynamic range meter, the momentary, short-term, loudness range, true peak, PLR and PSR readouts, and the one-minute loudness history against the target line.`;
 // face layer drawn size per stage px (the face's projected width over its own pixels), for the 1x / 2x choice
 const q = (hero as any).faceDraw as number;
-const heroData = { resX: hero.resX, resY: hero.resY, faceDraw: q, themes: hero.themes, alts: Object.fromEntries(themes.map((t) => [t.slug, alt(t.finish)])) };
+const turns = Object.fromEntries(Object.entries(turn as Record<string, unknown>).filter(([k]) => k.startsWith('vektpro-')).map(([k, v]) => [k.slice(8), v]));
+const heroData = { resX: hero.resX, resY: hero.resY, faceDraw: q, themes: hero.themes, turn: turns, alts: Object.fromEntries(themes.map((t) => [t.slug, alt(t.name)])) };
 ---
+<HeroTurn />
 <figure class:list={['vhero', 'prohw', cls]} data-pro-hero>
   <div class="vh-stage" style={`aspect-ratio: ${hero.resX} / ${hero.resY}`}>
     <span class="vh-floor" aria-hidden="true"></span>
     <picture>
       <source type="image/avif" data-vh-avif sizes={sizes}>
-      <img class="vh-still" data-vh-still width={hero.resX / 2} height={hero.resY / 2} sizes={sizes} alt={alt(def.finish)} fetchpriority={lazy ? undefined : "high"} loading={lazy ? "lazy" : undefined} decoding="async">
+      <img class="vh-still" data-vh-still draggable="false" width={hero.resX / 2} height={hero.resY / 2} sizes={sizes} alt={alt(def.name)} fetchpriority={lazy ? undefined : "high"} loading={lazy ? "lazy" : undefined} decoding="async">
     </picture>
-    <noscript><img class="vh-still" src={`${base(def.slug)}-2x.webp`} width={hero.resX / 2} height={hero.resY / 2} alt={alt(def.finish)}></noscript>
+    <noscript><img class="vh-still" src={`${base(def.slug)}-2x.webp`} width={hero.resX / 2} height={hero.resY / 2} alt={alt(def.name)}></noscript>
     <div class="vh-motion" aria-hidden="true"></div>
+    <canvas class="vh-turn" aria-hidden="true"></canvas>
+    <span class="vh-hint" aria-hidden="true"><span class="vh-hint-fine">Drag to turn</span><span class="vh-hint-touch">Swipe to turn</span></span>
     {href && <a class="fig-link" href={href} aria-label={label}></a>}
   </div>
+  <figcaption class="vh-cap">Theme: <span data-vekt-name>{def.name}</span></figcaption>
 </figure>
 <script is:inline define:vars={{ vh: heroData }}>
 (function () {
@@ -121,6 +129,7 @@ const heroData = { resX: hero.resX, resY: hero.resY, faceDraw: q, themes: hero.t
     stop();
     still(slug);
     motion();
+    if (window.heroTurn) window.heroTurn.set(fig, slug, vh.turn, 'vektpro');
   }
   var st = fig.querySelector('.vh-stage');
   var fit = function () { st.style.setProperty('--vh-s', st.clientWidth / vh.resX); };

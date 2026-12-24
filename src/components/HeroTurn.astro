@@ -1,0 +1,222 @@
+---
+/* The hero turntable, shared by VektHero and ProHardwareHero: the hardware render turned about its vertical axis, one
+   Blender frame per step (src/lib/hero-turntable.json lists the finishes that have frames: angle span, front frame,
+   crop). The frames are fetched as compressed blobs only after the page has loaded, gone idle and the stage has come
+   near the viewport, then decoded on demand into a small cache (about a dozen decoded frames, whatever the count).
+   Dragging, swiping sideways or holding an arrow key draws them on the stage's canvas (.vh-turn); on release the unit
+   coasts, eases back to the front and hands back to the still and live layers. Never under reduced motion; vertical
+   swipes always scroll; a drag never counts as a click on a linked card. Rendered once per page (the script guards
+   itself), before the heroes that use it.
+
+   API: heroTurn.set(figure, finish, frameMap, filePrefix) on every finish change (frameMap: finish -> frame data). */
+---
+<script is:inline>
+(function () {
+  if (window.heroTurn) return;
+  var reduced = function () { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return true; } };
+  var loaded = document.readyState === 'complete', figs = [];
+  addEventListener('load', function () { loaded = true; figs.forEach(turnLoad); });
+  var KEEP = 16, OMEGA = 6.5;
+  function tt(f) {
+    if (f._tt) return f._tt;
+    var st = f.querySelector('.vh-stage'), cv = f.querySelector('.vh-turn');
+    var s = f._tt = { f: f, st: st, cv: cv, ctx: cv.getContext('2d'), hint: f.querySelector('.vh-hint'), d: null, slug: null, gen: 0,
+      blobs: [], bm: {}, pending: {}, ready: false, a: 0, v: 0, key: 0, p: null, raf: 0, last: 0, on: false, used: false };
+    bindTurn(s);
+    return s;
+  }
+  function turnIdx(s, a) { var d = s.d; return Math.max(0, Math.min(d.n - 1, Math.round((a - d.a0) / (d.a1 - d.a0) * (d.n - 1)))); }
+  function decode(s, i) {
+    if (s.bm[i] || s.pending[i] || !s.blobs[i]) return;
+    var g = s.gen;
+    s.pending[i] = true;
+    var done = function (bm) {
+      delete s.pending[i];
+      if (g !== s.gen) { if (bm.close) bm.close(); return; }
+      s.bm[i] = bm;
+      // keep the KEEP frames nearest the current angle (and always the front frame)
+      var keys = Object.keys(s.bm).map(Number), want = turnIdx(s, s.a), mid = s.d.front;
+      keys.sort(function (x, y) { return Math.abs(y - want) - Math.abs(x - want); });
+      for (var q = 0; keys.length - q > KEEP; q++) {
+        var j = keys[q];
+        if (j === mid || j === i) continue;
+        if (s.bm[j].close) s.bm[j].close();
+        delete s.bm[j];
+      }
+      if (s.on) draw(s);
+    };
+    if (window.createImageBitmap) createImageBitmap(s.blobs[i]).then(done, function () { delete s.pending[i]; });
+    else {
+      var im = new Image(), u = URL.createObjectURL(s.blobs[i]);
+      im.onload = function () { URL.revokeObjectURL(u); done(im); };
+      im.src = u;
+    }
+  }
+  function draw(s) {
+    var want = turnIdx(s, s.a), best = -1;
+    for (var k = 0; k < s.d.n && best < 0; k++) {     // the wanted frame, else the nearest decoded one
+      if (s.bm[want - k]) best = want - k; else if (s.bm[want + k]) best = want + k;
+    }
+    for (var n = -2; n <= 2; n++) decode(s, want + n + (s.v > 0 ? 1 : s.v < 0 ? -1 : 0));
+    if (best < 0 || best === s.shown) return;
+    s.ctx.clearRect(0, 0, s.cv.width, s.cv.height);
+    s.ctx.drawImage(s.bm[best], 0, 0, s.cv.width, s.cv.height);
+    s.shown = best;
+  }
+  function aria(s) {
+    var a = Math.round(s.a);
+    s.st.setAttribute('aria-valuenow', String(a));
+    s.st.setAttribute('aria-valuetext', a === 0 ? 'front view' : 'turned ' + Math.abs(a) + ' degrees to the ' + (a < 0 ? 'left' : 'right'));
+  }
+  function turnOn(s) {
+    if (s.on) return;
+    s.on = true; s.shown = -1; draw(s);
+    s.cv.classList.add('on');
+    s.f.classList.add('vh-turning');
+    if (!s.used) { s.used = true; s.hint.classList.remove('on'); }
+  }
+  function turnOff(s) {
+    // at rest on the front frame: the still and live meters come back underneath, then the canvas fades away
+    s.on = false;
+    s.f.classList.remove('vh-turning');
+    s.cv.classList.remove('on');
+  }
+  function tick(now) {
+    var s = this, dt = Math.min(0.05, (now - (s.last || now)) / 1000); s.last = now;
+    var a0 = s.d.a0, a1 = s.d.a1;
+    if (s.key) { s.v = s.key * 75; s.a += s.v * dt; }
+    else if (!s.p || !s.p.mode) {
+      // released: a critically damped spring back to the front, starting from the drag's own velocity (the coast)
+      var acc = -OMEGA * OMEGA * s.a - 2 * OMEGA * s.v;
+      s.v += acc * dt; s.a += s.v * dt;
+    }
+    if (s.a > a1) { s.a = a1; s.v = Math.min(0, s.v); } else if (s.a < a0) { s.a = a0; s.v = Math.max(0, s.v); }
+    draw(s); aria(s);
+    if (!s.key && !(s.p && s.p.mode) && Math.abs(s.a) < 0.2 && Math.abs(s.v) < 3) {
+      s.a = 0; s.v = 0; draw(s); aria(s); s.raf = 0; s.last = 0;
+      turnOff(s);
+      return;
+    }
+    s.raf = requestAnimationFrame(s.tickf);
+  }
+  function run(s) { if (!s.raf) { s.last = 0; s.raf = requestAnimationFrame(s.tickf); } }
+  function bindTurn(s) {
+    s.tickf = tick.bind(s);
+    var st = s.st;
+    st.addEventListener('pointerdown', function (e) {
+      if (!s.ready || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      s.p = { id: e.pointerId, x0: e.clientX, y0: e.clientY, a0: s.a, mode: 0, lx: e.clientX, lt: e.timeStamp };
+    });
+    st.addEventListener('pointermove', function (e) {
+      var p = s.p;
+      if (!p || p.id !== e.pointerId) return;
+      var dx = e.clientX - p.x0, dy = e.clientY - p.y0;
+      if (!p.mode) {
+        if (Math.abs(dy) > 8 && Math.abs(dy) >= Math.abs(dx)) { s.p = null; return; }   // a vertical gesture: the page scrolls
+        if (Math.abs(dx) < 6) return;
+        p.mode = 1; p.x0 = e.clientX; p.a0 = s.a; dx = 0;
+        try { st.setPointerCapture(e.pointerId); } catch (x) {}
+        s.key = 0; turnOn(s); run(s);
+      }
+      e.preventDefault();
+      var k = 64 / Math.max(200, st.clientWidth);                           // degrees per CSS px: the stage width turns 64 deg
+      var a = Math.max(s.d.a0, Math.min(s.d.a1, p.a0 + dx * k));
+      var dt = Math.max(1, e.timeStamp - p.lt) / 1000;
+      s.v = 0.7 * ((a - s.a) / dt) + 0.3 * s.v;
+      s.a = a; p.lt = e.timeStamp;
+    });
+    var up = function (e) {
+      var p = s.p;
+      if (!p || p.id !== e.pointerId) return;
+      s.p = null;
+      if (!p.mode) return;
+      s.dragEnd = e.timeStamp;                                               // a turn is not a click on a linked hero
+      if (e.timeStamp - p.lt > 80) s.v = 0;                                 // held still before letting go: no coast
+      s.v = Math.max(-300, Math.min(300, s.v));
+      run(s);
+    };
+    st.addEventListener('pointerup', up);
+    st.addEventListener('pointercancel', up);
+    st.addEventListener('keydown', function (e) {
+      if (!s.ready) return;
+      var dir = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
+      if (!dir) return;
+      e.preventDefault();
+      if (s.key !== dir) { s.key = dir; turnOn(s); run(s); }
+    });
+    st.addEventListener('keyup', function (e) { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { s.key = 0; s.v = 0; run(s); } });
+    st.addEventListener('blur', function () { if (s.key) { s.key = 0; run(s); } });
+    st.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    st.addEventListener('click', function (e) { if (s.dragEnd && e.timeStamp - s.dragEnd < 400) { e.preventDefault(); e.stopPropagation(); } }, true);
+  }
+  function turnSet(f, slug, map, prefix) {
+    // a finish change (or the first show): drop the old frames, then fetch the new ones once the page has settled
+    var s = tt(f);
+    s.map = map; s.prefix = prefix;
+    s.gen++;
+    if (s.raf) cancelAnimationFrame(s.raf);
+    s.raf = 0; s.a = 0; s.v = 0; s.key = 0; s.p = null; s.ready = false;
+    turnOff(s);
+    for (var i in s.bm) if (s.bm[i].close) s.bm[i].close();
+    s.bm = {}; s.pending = {}; s.blobs = [];
+    s.slug = slug; s.d = (s.map && s.map[slug]) || null;
+    s.hint.classList.remove('on');
+    ['tabindex', 'role', 'aria-label', 'aria-valuemin', 'aria-valuemax', 'aria-valuenow', 'aria-valuetext'].forEach(function (a) { s.st.removeAttribute(a); });
+    s.st.classList.remove('vh-turnable');
+    turnLoad(f);
+  }
+  function turnLoad(f) {
+    var s = tt(f), d = s.d, g = s.gen;
+    if (!d || !loaded || !s.seen || reduced() || s.blobs.length) return;
+    var settle = function (fn) { setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(fn, { timeout: 2000 }); else fn(); }, 1200); };
+    settle(function () {
+      if (g !== s.gen) return;
+      // the frame resolution: 1x (about 0.9 MB for a set) unless a wide, dense stage would draw the 2x frames at 0.75
+      // or more of their size (about 2 MB); phones and data-saver always get 1x, since the frames only show in motion
+      var cn = navigator.connection, save = cn && cn.saveData;
+      var kpx = (window.devicePixelRatio || 1) * s.st.clientWidth / d.resX, hi = d.hi && !save && s.st.clientWidth >= 440 && kpx >= 0.75;
+      var c = d.crop, sc = hi ? 1 : 0.5;
+      s.cv.width = Math.round(c[2] * sc); s.cv.height = Math.round(c[3] * sc);
+      s.cv.style.left = (c[0] / d.resX * 100) + '%'; s.cv.style.top = (c[1] / d.resY * 100) + '%';
+      s.cv.style.width = (c[2] / d.resX * 100) + '%'; s.cv.style.height = (c[3] / d.resY * 100) + '%';
+      var mid = d.front, order = [mid];
+      for (var k = 1; k < d.n; k++) { if (mid - k >= 0) order.push(mid - k); if (mid + k < d.n) order.push(mid + k); }
+      var left = d.n;
+      var file = function (i) { return '/img/hero/turn/' + s.prefix + '-' + s.slug + '-' + (i < 10 ? '0' : '') + i + (hi ? '-2x' : '') + '.avif'; };
+      order.forEach(function (i) {
+        fetch(file(i)).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(function (b) {
+          if (g !== s.gen) return;
+          s.blobs[i] = b;
+          if (--left === 0) {
+            // all frames are here: decode the front and its neighbours, then offer the turn
+            for (var n = -3; n <= 3; n++) decode(s, mid + n);
+            s.ready = true;
+            var st = s.st;
+            st.setAttribute('tabindex', '0'); st.setAttribute('role', 'slider');
+            st.setAttribute('aria-label', 'Turn the unit'); st.setAttribute('aria-valuemin', String(Math.round(d.a0))); st.setAttribute('aria-valuemax', String(Math.round(d.a1)));
+            aria(s);
+            st.classList.add('vh-turnable');
+            if (!s.used) s.hint.classList.add('on');
+          }
+        }).catch(function () {});
+      });
+    });
+  }
+  window.heroTurn = {
+    set: function (f, slug, map, prefix) {
+      var s = tt(f);
+      if (figs.indexOf(f) < 0) {
+        figs.push(f);
+        // fetch only once the stage is near the viewport (a below-the-fold card costs nothing until scrolled to)
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (es) {
+            if (es.some(function (e) { return e.isIntersecting; })) { s.seen = true; io.disconnect(); turnLoad(f); }
+          }, { rootMargin: '300px 0px' });
+          io.observe(s.st);
+        } else s.seen = true;
+      }
+      turnSet(f, slug, map, prefix);
+    },
+  };
+})();
+</script>

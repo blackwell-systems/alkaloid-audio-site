@@ -552,6 +552,9 @@ figcaption .cap { color: var(--value); font-size: var(--t-sm); text-align: right
 .vh-hint.on { opacity: 0.8; }
 .vh-hint-touch { display: none; }
 @media (pointer: coarse) { .vh-hint-fine { display: none; } .vh-hint-touch { display: inline; } }
+/* the hero caption: the theme on show, kept live by the finish picker (data-vekt-name) */
+.vhero figcaption.vh-cap { display: block; margin-top: 10px; text-align: center; font: 400 var(--t-xs)/1.5 var(--mono); letter-spacing: 0.02em; color: var(--muted); }
+.vhero.pro-hero-fig figcaption.vh-cap { max-width: 680px; }
 .hero-fig .vh-stage { max-width: 580px; margin-left: auto; }
 .hero-fig.vhero figcaption { max-width: 580px; margin-left: auto; }
 .feature-fig .vh-stage { max-width: 488px; }
