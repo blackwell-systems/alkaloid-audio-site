@@ -134,7 +134,7 @@ against libebur128 (the MIT reference implementation): integrated loudness and L
 
 ---
 
-## Notes & honest caveats
+## Notes and caveats
 
 - **True-peak near Nyquist.** The meter uses a 4× polyphase oversampler (BS.1770 minimum). Across the EBU-
   tested band (up to f_s/4) the BS.2217 frequency × phase sweep stays inside +0.2 / −0.4 dBTP at every

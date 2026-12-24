@@ -230,7 +230,7 @@ stating, with no pass/fail claim).
 
 ---
 
-## Notes & honest caveats
+## Notes and caveats
 
 - **Live meter.** Vekt Pro measures audio as it plays, so EBU Tech 3341's live-meter cases #11 and #14 apply; the
   file-based cases #10 and #13 (separate files, each measured from an exact start) are listed as not applicable.
