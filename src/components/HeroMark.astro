@@ -9,12 +9,12 @@
 <style>
   /* the hero is the anchor and its own stacking context, so the mark sits under the text without restyling it */
   :global(.hero) { position: relative; isolation: isolate; }
-  /* the clip box: the visible part of the mark only, so it can never reach the product image */
+  /* the clip box: the visible part of the mark only, pinned to the top-left of the viewport, so it never reaches the product images */
   .hero-mark {
     --wm-w: clamp(240px, max(42vw, 100vw - 960px), 900px);   /* the mark's full width; grows past 1440px to keep reaching the text column, capped at 900px (beyond about 2150px it sits in the margin) */
     --wm-x: 0.5;   /* fraction of the mark off the left edge */
     --wm-y: 0.3;   /* fraction of its width off the top */
-    position: absolute; top: 0; left: 0; z-index: -1;
+    position: fixed; top: 0; left: 0; z-index: -1;   /* fixed to the viewport (owner): the page scrolls over it */
     width: calc(var(--wm-w) * (1 - var(--wm-x)));
     height: calc(var(--wm-w) * (1.1554 - var(--wm-y)));
     overflow: hidden; pointer-events: none; user-select: none;
