@@ -12,7 +12,7 @@
 import hero from '../lib/vekt-hero.json';
 import { themes, DEFAULT_THEME } from '../lib/themes';
 interface Props { fig?: string; sizes?: string; class?: string }
-const { fig = '01', sizes = '(max-width: 860px) min(calc(100vw - 32px), 440px), 540px', class: cls = '' } = Astro.props;
+const { fig = '01', sizes = '(max-width: 860px) min(calc(100vw - 32px), 440px), 540px', class: cls = '', href = '', label = '' } = Astro.props;
 const def = themes.find((t) => t.slug === DEFAULT_THEME)!;
 const base = (slug: string) => `/img/hero/vekt-${slug}`;
 const alt = (finish: string) => `Vekt's real interface in its ${finish.toLowerCase()} finish, presented as hardware: a TRIM fader on the left, peak readouts either side of the dynamic range reading, tall left and right level ladders around a central DR meter, RMS, true peak, PLR and PSR readouts beneath, and a stereo correlation bar.`;
@@ -27,6 +27,7 @@ const heroData = { resX: hero.resX, resY: hero.resY, themes: hero.themes, alts: 
     </picture>
     <noscript><img class="vh-still" src={`${base(def.slug)}-2x.webp`} width={hero.resX / 2} height={hero.resY / 2} alt={alt(def.finish)}></noscript>
     <div class="vh-motion" aria-hidden="true"></div>
+    {href && <a class="fig-link" href={href} aria-label={label}></a>}
   </div>
 </figure>
 <script is:inline define:vars={{ vh: heroData }}>

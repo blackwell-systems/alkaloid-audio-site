@@ -39,7 +39,7 @@ const idx = () => String(++n).padStart(2, '0');
 
   <Section idx="01" title="Vekt" headingId="h-vekt">
     <div class="feature">
-      <VektHero class="feature-fig" fig="01" sizes="(max-width: 860px) min(calc(100vw - 32px), 440px), 488px" />
+      <VektHero class="feature-fig" fig="01" sizes="(max-width: 860px) min(calc(100vw - 32px), 440px), 488px" href="/vekt/" label="Vekt: see the product page" />
 
       <div class="feature-text">
         <p><VektLogo /></p>
@@ -71,6 +71,7 @@ const idx = () => String(++n).padStart(2, '0');
             <img src={`${proAt(proImg.base)}-1x.webp`} srcset={proSet(proAt(proImg.base), 'webp')} sizes={proSizes} data-theme-src={`${proImg.base}-1x.webp`} data-theme-srcset={proSet(proImg.base, 'webp')}
                  width={proImg.width} height={proImg.height} alt={proImg.alt} loading="lazy" decoding="async">
           </picture>
+          <a class="fig-link" href="/vekt-pro/" aria-label="Vekt Pro: see the product page"></a>
         </div>
       </figure>
       )}

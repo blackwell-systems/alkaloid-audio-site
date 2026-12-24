@@ -986,3 +986,7 @@ html { background-color: var(--ground); scrollbar-color: var(--faint) var(--grou
   .nav { gap: 9px; }
   .nav a { letter-spacing: 0.06em; }
 }
+
+/* home: a product image links to its product page (a cover link over the figure; the image stays decorative-correct, the link carries the name) */
+.fig-link { position: absolute; inset: 0; z-index: 4; border-radius: inherit; cursor: pointer; }
+.fig-link:focus-visible { outline: 2px solid var(--gem); outline-offset: 4px; }
