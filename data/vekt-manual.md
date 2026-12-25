@@ -416,10 +416,9 @@ departed from the theme's look.
 by where on the instrument they act: **METERS**, **TRIM FADER** and **CHASSIS**.
 
 - **Theme**: restyle the whole instrument. Vekt ships six themes, each with its own curated finish:
-  - **Deep Ocean** (the first-launch theme): midnight leather chassis, sapphire glass, cool meter palette,
-    fine segments.
-  - **Steel Industrial**: brushed gunmetal chassis, warm meter palette, Diamond peak marker,
-    machined-graphite buttons, aluminum fader.
+  - **Steel Industrial** (the first-launch theme): brushed gunmetal chassis, warm meter palette, Diamond peak
+    marker, machined-graphite buttons, aluminum fader.
+  - **Deep Ocean**: midnight leather chassis, sapphire glass, cool meter palette, fine segments.
   - **Ultraviolet**: brushed onyx chassis, amethyst glass.
   - **Black & White**: graphite leather chassis, white-hot clip lamp, Wedge peak marker, classic fader cap.
   - **Cyber Jade Circuit**: veined quartz chassis, emerald glass.
@@ -650,10 +649,10 @@ personality out of the box, so it reads as pro gear the moment you load it. The 
 **0.0 dBFS** latching clip lamp, **Light** correlation smoothing, **Post-Trim** metering, and a RESET that
 **clears everything**: a snappy, hardware-feeling meter from the start. The SCALE starts on **STANDARD**.
 
-The *appearance* out of the box is whatever the current theme dresses it in. Vekt first opens on the **Deep
-Ocean** theme: a midnight-leather chassis, sapphire peak glass, Dark Nickel meter bezels, the Cool meter
-palette, Fine segment density, a ruby clip lamp, a slightly raised (Low) fader bay and Neutral enclosure and
-fader-bay shades, and a Rubber Light Monolith fader. Other themes dress the instrument
+The *appearance* out of the box is whatever the current theme dresses it in. Vekt first opens on the **Steel
+Industrial** theme: a brushed-gunmetal chassis, Champagne Alloy meter bezels, the Warm meter palette, a Diamond
+peak marker, Machined Graphite buttons, a raised (High) fader bay with a Graphite fader-bay shade, and an
+Aluminum Monolith fader. Other themes dress the instrument
 differently (see Theme, above). Any option a theme doesn't choose for itself falls back to the baseline:
 Cast Iron chassis, Line marker, Black Oxide bezel, Classic palette, Standard segment density, the Phosphor
 emitter, Smooth segment fill, Calibrated scale ticks, an Incandescent clip lamp, Matte Black buttons, Ruby
@@ -901,7 +900,7 @@ Your preferences live in a small folder on your computer, shared by every copy o
 standalone): **~/Library/Alkaloid Audio/Vekt/** (the Library folder in your home folder). It holds every
 settings-menu preference, the SCALE mode, the Preferred DR zone, your appearance changes for each theme, and
 the theme you chose. (The theme choice is saved the first time you pick one from the Theme list; until then
-Vekt opens on Deep Ocean.) The standalone app keeps its audio device setup, input-mute choice and last
+Vekt opens on Steel Industrial.) The standalone app keeps its audio device setup, input-mute choice and last
 TRIM separately, in **~/Library/Application Support/**. The preferences themselves are a single file in the
 Vekt folder, **vekt-settings.txt**.
 

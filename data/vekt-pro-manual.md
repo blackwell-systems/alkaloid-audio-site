@@ -508,7 +508,7 @@ The settings menu opens from the **gear** at the right end of the LOUDNESS view'
 and choose LOUDNESS to reach it). None of these settings change your audio.
 
 - **Theme**: restyle the instrument. The list shows the six Vekt themes (Steel Industrial, Deep Ocean, Ultraviolet,
-  Black & White, Cyber Jade Circuit, Art Deco); the current one is ticked. Vekt Pro first opens on **Deep Ocean**. A
+  Black & White, Cyber Jade Circuit, Art Deco); the current one is ticked. Vekt Pro first opens on **Steel Industrial**. A
   theme sets the instrument's colors and accent; the warning colors keep their meaning in every theme (the level
   ramp, clip red, the ALIGNED green and DENSE red of Dynamics Fit, and the correlation colors stay fixed).
 - **FILE**
@@ -833,7 +833,7 @@ input device and channels under **Options**, **Audio/MIDI Settings…**.
 
 **I want the theme back to its out-of-box state.** Quit every copy of Vekt Pro (your DAW and the standalone app),
 delete the **Vekt Pro** folder inside **~/Library/Alkaloid Audio/** (the Library folder in your home folder), and open
-Vekt Pro again: it opens on Deep Ocean. Your license and the TRIM and target saved in your projects are not affected.
+Vekt Pro again: it opens on Steel Industrial. Your license and the TRIM and target saved in your projects are not affected.
 
 **The history graph stopped scrolling when I stopped playback.** That is by design: the history and the event
 timeline pause while your DAW's transport is stopped and carry on when playback starts again. The readings keep
