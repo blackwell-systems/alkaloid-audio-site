@@ -29,7 +29,7 @@ export const pro = {
     /** TRIM automatable from the host and saved with the project */
     trimAutomation: true,    // Pro FACTS 2026-12-23 (owner-approved)
     /** latency, channel layouts, closed-window recording, remembered settings (Pro manual §13) */
-    sessionBehaviour: true,  // as trimmed to Pro FACTS 2026-12-23 (no general 'settings remembered')
+    sessionBehavior: true,  // as trimmed to Pro FACTS 2026-12-23 (no general 'settings remembered')
     /** "Display only: no appearance setting can move a measurement" added to Pro FACTS */
     displayOnly: true,       // Pro FACTS 2026-12-23
     /** the live in-browser demo (VektProLive): Vekt Pro's measurement path in WebAssembly, on its real face */

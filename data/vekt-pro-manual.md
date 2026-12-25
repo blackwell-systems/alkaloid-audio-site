@@ -774,12 +774,12 @@ Vekt Pro activates offline with a license key file. There is no account to creat
    **Paste key**.
 
 One activation unlocks every copy of Vekt Pro on that Mac, in every format. The license is stored in
-**~/Library/Application Support/Alkaloid Audio/Vekt Pro.license**, never in a project or preset. Until Vekt Pro is
+**~/Library/Application Support/Alkaloid Audio/Vekt Pro/Vekt Pro.license**, never in a project or preset. Until Vekt Pro is
 unlocked, audio passes through untouched (TRIM is not applied) and nothing is metered.
 
 **One activation unlocks both.** Your Vekt Pro key file also unlocks Vekt, and you apply it only once, in either
 plugin: each one also reads the other's license. Applied in Vekt Pro, it is stored in the file above; applied in Vekt,
-it is stored in **~/Library/Application Support/Alkaloid Audio/Vekt.license** (in place of any Vekt key stored there).
+it is stored in **~/Library/Application Support/Alkaloid Audio/Vekt/Vekt.license** (in place of any Vekt key stored there).
 If the other plugin's window was already open, close and reopen it to pick the license up. A Vekt key file does not
 unlock Vekt Pro.
 
@@ -832,8 +832,9 @@ surround tracks or as an instrument.
 input device and channels under **Options**, **Audio/MIDI Settings…**.
 
 **I want the theme back to its out-of-box state.** Quit every copy of Vekt Pro (your DAW and the standalone app),
-delete the **Vekt Pro** folder inside **~/Library/Alkaloid Audio/** (the Library folder in your home folder), and open
-Vekt Pro again: it opens on Steel Industrial. Your license and the TRIM and target saved in your projects are not affected.
+delete **active.alkaloidtheme** from the **Vekt Pro** folder inside **~/Library/Application Support/Alkaloid Audio/** (the Library
+folder in your home folder), and open Vekt Pro again: it opens on Steel Industrial. Leave **Vekt Pro.license** in that folder;
+your license and the TRIM and target saved in your projects are not affected.
 
 **The history graph stopped scrolling when I stopped playback.** That is by design: the history and the event
 timeline pause while your DAW's transport is stopped and carry on when playback starts again. The readings keep

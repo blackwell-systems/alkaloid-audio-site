@@ -532,7 +532,7 @@ by where on the instrument they act: **METERS**, **TRIM FADER** and **CHASSIS**.
 
 ### Meter behavior
 
-![The behavior submenus](manual-figures/vekt-behaviour-submenus.png)
+![The behavior submenus](manual-figures/vekt-behavior-submenus.png)
 
 *The behavior submenus at their defaults (ticked).*
 
@@ -897,16 +897,17 @@ interface's output.
 ## 13. Where Vekt keeps your settings
 
 Your preferences live in a small folder on your computer, shared by every copy of Vekt (VST3, AU and
-standalone): **~/Library/Alkaloid Audio/Vekt/** (the Library folder in your home folder). It holds every
-settings-menu preference, the SCALE mode, the Preferred DR zone, your appearance changes for each theme, and
-the theme you chose. (The theme choice is saved the first time you pick one from the Theme list; until then
-Vekt opens on Steel Industrial.) The standalone app keeps its audio device setup, input-mute choice and last
-TRIM separately, in **~/Library/Application Support/**. The preferences themselves are a single file in the
-Vekt folder, **vekt-settings.txt**.
+standalone): **~/Library/Application Support/Alkaloid Audio/Vekt/** (the Library folder in your home folder). Its
+**settings.txt** holds every settings-menu preference, the SCALE mode, the Preferred DR zone and your appearance
+changes for each theme; **active.alkaloidtheme** holds the theme you chose. (The theme choice is saved the first time
+you pick one from the Theme list; until then Vekt opens on Steel Industrial.) Your license file, **Vekt.license**, sits
+in the same folder (§14). The standalone app keeps its audio device setup, input-mute choice and last TRIM
+separately, in **~/Library/Application Support/**.
 
 To return Vekt's preferences and theme to their out-of-box state, close every copy of Vekt (quit your DAW and
-the standalone app), delete the **Vekt** folder inside **~/Library/Alkaloid Audio/**, and open Vekt again. TRIM
-settings saved in your projects are not affected.
+the standalone app), delete **settings.txt** and **active.alkaloidtheme** from that Vekt folder, and open Vekt again.
+Leave **Vekt.license** where it is, or you will need to activate again. TRIM settings saved in your projects are not
+affected.
 
 ---
 
@@ -942,6 +943,6 @@ to activate.
 *The unlock screen.*
 
 One activation unlocks every copy of Vekt on that Mac, in every format: VST3, AU and the standalone app. The
-license is stored in **~/Library/Application Support/Alkaloid Audio/Vekt.license**, never in a project or
-preset. (Your preferences live in a different folder; see §13.) Until Vekt is unlocked, audio passes through
+license is stored in **~/Library/Application Support/Alkaloid Audio/Vekt/Vekt.license**, never in a project or
+preset. (It sits beside your preferences in that folder; see §13.) Until Vekt is unlocked, audio passes through
 untouched and nothing is metered.
