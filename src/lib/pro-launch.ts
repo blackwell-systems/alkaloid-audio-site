@@ -25,7 +25,7 @@ export const pro = {
 
   gates: {
     /** a Pro-stamped accuracy certificate generated from the Pro build (enables the Accuracy section + hero line) */
-    proCertificate: true,    // Pro FACTS: Vekt Pro's own certificate (build 1.0.0, 124 rows, 117 pass, 0 fail, 7 deferred)
+    proCertificate: true,    // Pro FACTS: Vekt Pro's own certificate (build 1.0.0, 125 rows, 120 pass, 0 fail, 5 deferred)
     /** TRIM automatable from the host and saved with the project */
     trimAutomation: true,    // Pro FACTS 2026-12-23 (owner-approved)
     /** latency, channel layouts, closed-window recording, remembered settings (Pro manual §13) */
