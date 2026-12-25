@@ -72,7 +72,7 @@ const ogImageUrl = new URL(ogImage, Astro.site);
 <title>{title}</title>
 <meta name="description" content={description}>
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#050b10">
+<meta name="theme-color" content={(themes.find((t) => t.slug === DEFAULT_THEME) ?? themes[0]).themeColor}>
 <script is:inline define:vars={{ vtThemes: themes, vtDefault: DEFAULT_THEME, vtKey: STORAGE_KEY }}>
 /* The Vekt theme: read the visitor's stored choice (validated against the six) and set it on <html>
    before first paint, so the palette never flashes. window.vektTheme.sync() then points every themed

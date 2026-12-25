@@ -19,5 +19,5 @@ export const themes: VektTheme[] = [
   { slug: 'black-white',        name: 'Black & White',      finish: 'Graphite leather',  face: '/img/vekt-black-white.jpg',        themeColor: '#0b0c0e' },
 ];
 
-export const DEFAULT_THEME = 'deep-ocean';
+export const DEFAULT_THEME = 'steel-industrial';
 export const STORAGE_KEY = 'alkaloid.vekt-theme';
