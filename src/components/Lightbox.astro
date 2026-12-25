@@ -9,7 +9,10 @@
      the trigger. showModal() moves focus into the dialog (to the close button, which has autofocus).
    - Phone: the image fits the viewport (max 100vw x 100dvh, no horizontal scroll); pinch-zoom is left alone.
    - The open transition runs only under prefers-reduced-motion: no-preference.
-   - No captions (site policy). Both images carry alt text. */
+   - No captions (site policy). Both images carry alt text.
+   - Carousel: lightboxes that share a `group` step between each other while open: the arrow buttons, the Left / Right
+     keys and a horizontal swipe go to the previous / next one (wrapping). Focus returns to the trigger of the image
+     shown last. Without a group (or alone in it) there are no arrows. */
 interface Props {
   /** accessible name for the trigger, e.g. "Open the full Vekt Pro window, loudness view" */
   label: string;
@@ -18,11 +21,13 @@ interface Props {
   /** the full image: <base>-1x/-2x.{avif,webp}; width/height are its 1x size */
   fullBase: string; fullWidth: number; fullHeight: number; fullAlt: string;
   class?: string;
+  /** lightboxes with the same group form a carousel */
+  group?: string;
 }
-const { label, thumbBase, thumbWidth, thumbHeight, thumbAlt, fullBase, fullWidth, fullHeight, fullAlt, class: cls = '' } = Astro.props;
+const { label, thumbBase, thumbWidth, thumbHeight, thumbAlt, fullBase, fullWidth, fullHeight, fullAlt, class: cls = '', group } = Astro.props;
 const set = (b: string, ext: string) => `${b}-1x.${ext} 1x, ${b}-2x.${ext} 2x`;
 ---
-<div class:list={['lightbox', cls]} data-lightbox>
+<div class:list={['lightbox', cls]} data-lightbox data-lb-group={group}>
   <button type="button" class="lb-trigger" aria-label={label} aria-haspopup="dialog">
     <picture>
       <source type="image/avif" srcset={set(thumbBase, 'avif')}>
@@ -34,6 +39,16 @@ const set = (b: string, ext: string) => `${b}-1x.${ext} 1x, ${b}-2x.${ext} 2x`;
     <button type="button" class="lb-close" aria-label="Close" autofocus>
       <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
+    {group && (
+      <>
+        <button type="button" class="lb-nav lb-prev" data-lb-step="-1" aria-label="Previous image" hidden>
+          <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="lb-nav lb-next" data-lb-step="1" aria-label="Next image" hidden>
+          <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </>
+    )}
     <picture class="lb-full">
       <source type="image/avif" data-srcset={set(fullBase, 'avif')}>
       <img data-src={`${fullBase}-2x.webp`} data-srcset={set(fullBase, 'webp')} width={fullWidth} height={fullHeight} alt={fullAlt} decoding="async">
@@ -43,6 +58,9 @@ const set = (b: string, ext: string) => `${b}-1x.${ext} 1x, ${b}-2x.${ext} 2x`;
 
 <script>
   /* one handler per lightbox; Astro bundles and dedupes this script once per page */
+  type Box = { trigger: HTMLButtonElement; dialog: HTMLDialogElement; load: () => void; group?: string };
+  const boxes: Box[] = [];
+  let switching = false;   // closing one dialog to show its neighbour: keep focus off the old trigger
   document.querySelectorAll<HTMLElement>('[data-lightbox]').forEach((box) => {
     const trigger = box.querySelector<HTMLButtonElement>('.lb-trigger');
     const dialog = box.querySelector<HTMLDialogElement>('.lb-dialog');
@@ -51,11 +69,55 @@ const set = (b: string, ext: string) => `${b}-1x.${ext} 1x, ${b}-2x.${ext} 2x`;
       dialog.querySelectorAll<HTMLElement>('[data-srcset]').forEach((el) => { el.setAttribute('srcset', el.dataset.srcset!); el.removeAttribute('data-srcset'); });
       dialog.querySelectorAll<HTMLElement>('[data-src]').forEach((el) => { el.setAttribute('src', el.dataset.src!); el.removeAttribute('data-src'); });
     };
+    const me: Box = { trigger, dialog, load, group: box.dataset.lbGroup || undefined };
+    boxes.push(me);
     trigger.addEventListener('click', () => { load(); dialog.showModal(); });
     dialog.querySelector('.lb-close')?.addEventListener('click', () => dialog.close());
-    // a click on the dialog box itself (outside the image and the close button) is the backdrop
+    // a click on the dialog box itself (outside the image and the controls) is the backdrop
     dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
-    dialog.addEventListener('close', () => trigger.focus());
+    // the close event fires after close() returns, so a switch clears its own flag here
+    dialog.addEventListener('close', () => { if (switching) { switching = false; return; } trigger.focus(); });
+  });
+
+  // carousels: step to the previous / next lightbox of the same group, wrapping
+  const groupOf = (b: Box) => (b.group ? boxes.filter((o) => o.group === b.group) : [b]);
+  const step = (b: Box, d: number) => {
+    const g = groupOf(b);
+    if (g.length < 2) return;
+    const next = g[(g.indexOf(b) + d + g.length) % g.length];
+    next.load();
+    switching = true;
+    b.dialog.close();
+    next.dialog.showModal();
+    next.dialog.querySelector<HTMLButtonElement>(d < 0 ? '.lb-prev' : '.lb-next')?.focus();
+  };
+  boxes.forEach((b) => {
+    const g = groupOf(b);
+    if (g.length < 2) return;
+    const name = (o: Box) => (o.trigger.getAttribute('aria-label') || '').replace(/^Open (the )?/, '');
+    const prev = g[(g.indexOf(b) - 1 + g.length) % g.length], next = g[(g.indexOf(b) + 1) % g.length];
+    b.dialog.querySelectorAll<HTMLButtonElement>('[data-lb-step]').forEach((btn) => {
+      const d = Number(btn.dataset.lbStep);
+      btn.hidden = false;
+      btn.setAttribute('aria-label', `${d < 0 ? 'Previous' : 'Next'}: ${name(d < 0 ? prev : next)}`);
+      btn.addEventListener('click', () => step(b, d));
+    });
+    b.dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); step(b, -1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); step(b, 1); }
+    });
+    // a horizontal swipe (one finger, mostly sideways, at least 40 px); pinch-zoom has two fingers and is left alone
+    let x0 = 0, y0 = 0, tracking = false;
+    b.dialog.addEventListener('touchstart', (e) => {
+      tracking = e.touches.length === 1 && (!window.visualViewport || window.visualViewport.scale <= 1.01);
+      if (tracking) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }
+    }, { passive: true });
+    b.dialog.addEventListener('touchend', (e) => {
+      if (!tracking) return;
+      tracking = false;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) >= 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) step(b, dx < 0 ? 1 : -1);
+    }, { passive: true });
   });
 </script>
 
@@ -76,6 +138,13 @@ const set = (b: string, ext: string) => `${b}-1x.${ext} 1x, ${b}-2x.${ext} 2x`;
   .lb-close { position: fixed; top: 12px; right: 12px; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--ice) 25%, transparent); color: var(--ice); background: color-mix(in srgb, var(--ground, #050b10) 85%, transparent); cursor: pointer; }
   .lb-close:hover { border-color: var(--ice); }
   .lb-close:focus-visible { outline: 2px solid var(--gem); outline-offset: 2px; }
+  .lb-nav { position: fixed; top: 50%; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; margin-top: -22px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--ice) 25%, transparent); color: var(--ice); background: color-mix(in srgb, var(--ground, #050b10) 85%, transparent); cursor: pointer; }
+  .lb-nav[hidden] { display: none; }
+  .lb-prev { left: 12px; }
+  .lb-next { right: 12px; }
+  .lb-nav:hover { border-color: var(--ice); }
+  .lb-nav:focus-visible { outline: 2px solid var(--gem); outline-offset: 2px; }
+  @media (max-width: 600px) { .lb-nav { top: auto; bottom: 16px; margin-top: 0; } }
 
   @media (prefers-reduced-motion: no-preference) {
     .lb-dialog[open] .lb-full img { animation: lb-in 0.22s ease-out; }
