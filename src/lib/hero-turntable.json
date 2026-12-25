@@ -14,6 +14,21 @@
   "resX": 1120,
   "resY": 1700
  },
+ "vekt-steel-industrial": {
+  "a0": -40.0,
+  "a1": 40.0,
+  "crop": [
+   32,
+   0,
+   1076,
+   1656
+  ],
+  "front": 24,
+  "hi": true,
+  "n": 49,
+  "resX": 1120,
+  "resY": 1700
+ },
  "vektpro-deep-ocean": {
   "a0": -40.0,
   "a1": 40.0,
