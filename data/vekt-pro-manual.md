@@ -9,7 +9,7 @@ A loudness, dynamics and stereo analysis meter for mixing, mastering and deliver
 Vekt Pro is a loudness, dynamics and stereo analysis meter for mixing, mastering and delivery, with a real **TRIM**
 gain stage. It reads loudness in LUFS (momentary, short-term and integrated) and loudness range against a delivery
 target with a ceiling, shows how your dynamics fit that target (Dynamics Fit), keeps a loudness history with a session
-event timeline, and adds a goniometer with correlation and mid/side and a spectrum analyser, all on one face. Its
+event timeline, and adds a goniometer with correlation and mid/side and a spectrum analyzer, all on one face. Its
 loudness, true-peak and Dynamic Range readings come from the same measurement engine as Vekt (§11).
 
 It is also finished like hardware, because a meter is on screen all session: the face is laid out like a piece of
@@ -22,7 +22,7 @@ The face has two parts:
 - **The analysis pane** (on the right, foldable): three views, **LOUDNESS**, **STEREO** and **SPECTRUM**. Fold it
   away when you only want the strip.
 
-A Vekt Pro licence unlocks both Vekt and Vekt Pro, so you can keep the compact Vekt meter bridge on your buses and
+A Vekt Pro license unlocks both Vekt and Vekt Pro, so you can keep the compact Vekt meter bridge on your buses and
 Vekt Pro on your master (§14).
 
 If you are new to LUFS, true peak, PLR, PSR, DR and correlation, the free primer
@@ -40,7 +40,7 @@ Installing and activating Vekt Pro are covered in §14.
 2. **Check the target.** The **TARGET** strip shows the delivery target the readings are judged against. A new
    instance starts on **Generic Streaming** (−14 LUFS, ceiling −1.0 dBTP). Click the chevron at its right end to
    pick another target, or **None** to measure without one.
-3. **Play the whole song (or section).** Read **INTEGRATED LOUDNESS** (top right of the strip) for the programme's
+3. **Play the whole song (or section).** Read **INTEGRATED LOUDNESS** (top right of the strip) for the program's
    loudness, and **DYNAMICS FIT** (top left) for how its dynamics sit in the target's window. The matrix below the
    meter shows momentary and short-term loudness, loudness range, true peak, PLR and PSR.
 4. **Watch it over time.** The **LOUDNESS** view draws momentary and short-term loudness over the last two minutes
@@ -63,7 +63,7 @@ From top to bottom, the strip holds:
    **MAX MOMENTARY** and **MAX SHORT TERM** under it (§4).
 3. **The TARGET strip**: the selected target's name, its **LOUDNESS** and its **CEILING** (§5).
 4. **The meter bay**: the TRIM fader, the L and R level ladders with their **L PEAK** / **R PEAK** readouts and
-   clip lamps, and the adaptive centre meter between them (§6).
+   clip lamps, and the adaptive center meter between them (§6).
 5. **The matrix**: MOMENTARY, SHORT TERM and LOUDNESS RANGE on the left; TRUE PEAK, PLR and PSR on the right (§4).
 6. **The transport row**: **RESET**, **RUN**, **AUTO** and the **SCALE** selector (§8).
 
@@ -82,10 +82,10 @@ steps aside.)
 
 ### INTEGRATED LOUDNESS
 
-The loudness of the whole programme since the last reset, in **LUFS**: K-weighted, and gated (blocks below
+The loudness of the whole program since the last reset, in **LUFS**: K-weighted, and gated (blocks below
 −70 LUFS are ignored, then blocks more than 10 LU below the average of what remains, so silence and quiet passages
 do not drag the figure down; see §10). This is the number streaming platforms and broadcasters set their targets
-against. It reads `--` until there is audio above the gate to measure, then settles as the programme plays.
+against. It reads `--` until there is audio above the gate to measure, then settles as the program plays.
 
 With the **UNITS** chip set to **LU** (§5), the same readout shows the integrated loudness **relative to the
 target**, with a sign: `+2.0 LU` means 2 LU louder than the target, `−1.5 LU` means 1.5 LU quieter.
@@ -115,9 +115,9 @@ target's window. The result is in LU:
 
 - **ALIGNED** (green): within ±0.5 LU of the window. Your peaks and your loudness sit where the target expects.
 - **DENSE** (red): more than 0.5 LU below the window. The material is louder relative to its peaks than the target
-  needs: more compressed or limited than the delivery calls for, and a loudness-normalising platform will turn it
+  needs: more compressed or limited than the delivery calls for, and a loudness-normalizing platform will turn it
   down.
-- **OPEN** (the theme's accent colour): more than 0.5 LU above the window. The material has more peak-to-loudness
+- **OPEN** (the theme's accent color): more than 0.5 LU above the window. The material has more peak-to-loudness
   room than the target window: more dynamic than the target needs.
 
 A small ruler under the verdict runs from −6 to +6 LU (ticks every 3 LU, a green datum at 0) with a pointer at the
@@ -138,9 +138,9 @@ does not change them).
 |---|---|---|
 | **MOMENTARY** | LUFS | Loudness over the last 400 ms (K-weighted, ungated): the most reactive loudness reading. The meter updates it every 5 ms and the readout shows the highest value since the last refresh, so a short burst's peak is never missed. |
 | **SHORT TERM** | LUFS | Loudness over the last 3 seconds. Reads `--` until 3 seconds of audio have been measured. |
-| **LOUDNESS RANGE** | LU | How much the programme's short-term loudness moves: the spread between the 10th and 95th percentiles of the gated short-term values (§10). Reads `--` until integrated loudness has a value. |
+| **LOUDNESS RANGE** | LU | How much the program's short-term loudness moves: the spread between the 10th and 95th percentiles of the gated short-term values (§10). Reads `--` until integrated loudness has a value. |
 | **TRUE PEAK** | dBTP | The highest true peak of either channel since the last reset. Turns red above −1.0 dBTP. Shows −∞ at silence. |
-| **PLR** | dB | Peak-to-Loudness Ratio: the highest true peak since the last reset minus the integrated loudness. The whole programme's crest. |
+| **PLR** | dB | Peak-to-Loudness Ratio: the highest true peak since the last reset minus the integrated loudness. The whole program's crest. |
 | **PSR** | dB | Peak-to-Short-term Ratio: the recent true peak (held about 3 seconds, then falling at 6 dB per second) minus the short-term loudness. Falls as a passage is compressed or limited. |
 
 Momentary and short-term loudness read `--` during digital silence. Loudness range, PLR and integrated loudness
@@ -192,7 +192,7 @@ The **UNITS** chip in the header opens a small menu:
 
 - **LUFS**: absolute loudness (the default).
 - **LU (relative to target)**: loudness relative to the selected target, where 0 is on target. Only available while
-  a target is selected (it is greyed out with **None**).
+  a target is selected (it is grayed out with **None**).
 
 LU affects the INTEGRATED LOUDNESS, MAX MOMENTARY and MAX SHORT TERM readouts, the history graph's vertical axis and
 its RANGE caption, and the label on
@@ -234,7 +234,7 @@ tap is not offered in Vekt Pro.)
 ### The L and R ladders
 
 Two segmented ladders show the left and right sample peak level, on the dB scale chosen with **SCALE** (§8). The
-colour ramp runs green, yellow, amber, red towards full scale. Each ladder rises instantly and falls back at about
+color ramp runs green, yellow, amber, red towards full scale. Each ladder rises instantly and falls back at about
 48 dB per second.
 
 - **Peak-hold marker**: rides the edge of each ladder at the recent peak and falls back continuously at about
@@ -248,18 +248,18 @@ colour ramp runs green, yellow, amber, red towards full scale. Each ladder rises
 ### L PEAK and R PEAK
 
 The window above each ladder shows that channel's **highest true peak since the last reset, in dBTP** (no unit is
-printed). The figure only ever climbs; clear it with RESET. It is drawn in the same colour as the other readouts,
+printed). The figure only ever climbs; clear it with RESET. It is drawn in the same color as the other readouts,
 turns amber from −3 to −1 dBTP, and red above −1 dBTP. At silence it reads −∞.
 
 This differs from Vekt, whose L PEAK / R PEAK windows show the highest *sample* peak in dBFS. Vekt Pro shows the
 per-channel *true* peak here, and the overall true peak in the matrix.
 
-### The adaptive centre meter
+### The adaptive center meter
 
 The meter between the two ladders follows the analysis view, so the bay always shows the reading that goes with what
 you are looking at in the pane.
 
-| Pane / view | Centre heading | Headline | Columns | Foot label |
+| Pane / view | Center heading | Headline | Columns | Foot label |
 |---|---|---|---|---|
 | Pane folded, or LOUDNESS | DYNAMIC RANGE | DR, e.g. `10.4` | L and R DR rails, 0 to 24 dB | DR |
 | STEREO | MID / SIDE | side as a percentage of mid, e.g. `38% SIDE` | M and S level bars | M/S |
@@ -269,7 +269,7 @@ you are looking at in the pane.
 rails on a dedicated 0 to 24 dB scale, numbered every 6 dB: the left rail is your left channel's DR, the right rail
 your right, and the big number is their average. DR is the well-known **TT / Pleasurize** crest measurement: the
 "DR8", "DR14" figure. A high DR means lots of light and shade; a low DR means the material is squashed and dense.
-It is built to be stable: it measures in 3-second blocks and looks at the loudest portion of the programme rather
+It is built to be stable: it measures in 3-second blocks and looks at the loudest portion of the program rather
 than one stray transient. It needs about 6 seconds of audio before it reads (until then `--`), then settles as the
 music plays. DR is cumulative: it describes everything Vekt Pro has heard since the last reset, quiet stretches
 included, so for a clean figure on one song or section, press **RESET** and then play just that material. DR pauses
@@ -279,7 +279,7 @@ leaves DR where it was; any real audio, however quiet, still counts.
 - **Preferred DR zone.** The same reference zone as Vekt (default **8 to 14 dB**, drawn as lit segments), set from
   the settings menu (§9). With the zone shown you can also drag it directly on the meter: drag its body to move it,
   or its top or bottom edge to resize it (0.5 dB steps, at least 1 dB wide). Unlike Vekt, right-clicking the meter
-  does not open a menu, and PLR / PSR are not coloured against the zone.
+  does not open a menu, and PLR / PSR are not colored against the zone.
 - **Target window notch.** With a target selected, a faint dashed line with small arrowheads marks the target's
   window (ceiling minus loudness, e.g. 13 dB for Generic Streaming) on the DR scale, when that window falls between
   0.5 and 24 dB.
@@ -303,17 +303,17 @@ The MID / SIDE and SPECTRAL TILT readings update only while their view is showin
 
 Open or close the pane with the **fold tab** on the strip's right edge. Choose a view with the **LOUDNESS**,
 **STEREO** and **SPECTRUM** tabs at the top of the pane (the active tab is underlined). The stereo and spectrum
-analysers run only while their view is showing in the open pane, so a hidden view does no analysis.
+analyzers run only while their view is showing in the open pane, so a hidden view does no analysis.
 
 ### LOUDNESS: the history graph
 
-![The Vekt Pro window with the analysis pane open on the LOUDNESS view: the strip on the left, and on the right the cyan short-term loudness trace and the faint grey momentary trace over the last two minutes against the dashed −14 LUFS target line, the event timeline with its fit ribbon under the graph, and the TIME, RANGE, GATE and EVENTS status row with the gear.](manual-figures/vektpro-loudness.png)
+![The Vekt Pro window with the analysis pane open on the LOUDNESS view: the strip on the left, and on the right the cyan short-term loudness trace and the faint gray momentary trace over the last two minutes against the dashed −14 LUFS target line, the event timeline with its fit ribbon under the graph, and the TIME, RANGE, GATE and EVENTS status row with the gear.](manual-figures/vektpro-loudness.png)
 
 The graph draws loudness over time, newest at the right:
 
 - **SHORT TERM (3 s)**: the bright cyan trace with a soft fill under it: the working loudness of each passage.
-- **MOMENTARY (400 ms)**: a faint grey trace behind it: the fast, jumpy reading. Each point is the highest momentary value in its 1/30 s slice.
-- **TARGET**: a dashed line at the target loudness, labelled at the right end with the target value (or `0` in LU
+- **MOMENTARY (400 ms)**: a faint gray trace behind it: the fast, jumpy reading. Each point is the highest momentary value in its 1/30 s slice.
+- **TARGET**: a dashed line at the target loudness, labeled at the right end with the target value (or `0` in LU
   units). Not drawn with **None**.
 
 The vertical axis runs from **0 down to −30 LUFS**, with a gridline every 6 dB (in LU units, gridlines every 6 LU
@@ -346,13 +346,13 @@ Under the graph (and under the STEREO and SPECTRUM views too) runs a thin timeli
 axis. It has two layers:
 
 - **The fit ribbon** (bottom): with a target selected, each moment is shaded by its DYNAMICS FIT verdict: green for
-  ALIGNED, red for DENSE, the accent colour for OPEN. A glance shows which passages sat on target.
+  ALIGNED, red for DENSE, the accent color for OPEN. A glance shows which passages sat on target.
 - **The event band** (above it): a mark for each event Vekt Pro logs.
 
 | Event | Mark | When it is logged |
 |---|---|---|
 | **Clip** | red square | a sample on either channel reaches full scale (logged from −0.03 dBFS); clips within 0.4 s of each other merge into one event |
-| **True peak** | triangle, in the accent colour, or red when more than 1 dB over the ceiling | the true peak passes the selected target's ceiling (needs a target) |
+| **True peak** | triangle, in the accent color, or red when more than 1 dB over the ceiling | the true peak passes the selected target's ceiling (needs a target) |
 | **Correlation** | violet bar spanning the interval | correlation stays below zero for about 0.3 s; the interval ends once it stays above +0.05 for about 0.3 s |
 
 When marks would overlap they stack vertically, and three or more coincident events become a single diamond. Marks
@@ -366,7 +366,7 @@ clear them all, in the settings menu (§9).
 - **Hover** the timeline: a cursor line rises through the view and a small box shows how long ago that moment was
   (`−1:24`), the DYNAMICS FIT at that moment (`FIT −1.2 LU DENSE`, with a target), and any events within about
   0.2 s (with an `N EVENTS` count when there are two or more).
-- **Click** the timeline to **pin** the cursor there. A pinned cursor is drawn in the accent colour with a small
+- **Click** the timeline to **pin** the cursor there. A pinned cursor is drawn in the accent color with a small
   marker, its box reads `PINNED −1:24`, and it stays on that moment as the graph scrolls, until the moment scrolls
   off the left edge. Click elsewhere on the timeline to move the pin; click on the pinned cursor to release it.
 - **The event list**: click **EVENTS** in the status row for a list of the events, newest first, each with how long
@@ -391,34 +391,34 @@ value with two decimals over a precision trough with a sliding carriage (the sam
 below zero and shades from yellow at zero to green at +1. It is lightly smoothed. The Vekt manual explains how to read
 it under [Correlation and stereo](https://alkaloidaudio.com/vekt/manual/#correlation-and-stereo).
 
-The goniometer and the correlation reading update only while the STEREO view is showing. The centre meter shows
+The goniometer and the correlation reading update only while the STEREO view is showing. The center meter shows
 **MID / SIDE** while it is (§6).
 
-### SPECTRUM: the analyser
+### SPECTRUM: the analyzer
 
-![The Vekt Pro window with the analysis pane on the SPECTRUM view: the cyan live spectrum and the grey hold trace from 20 Hz to 20 kHz, the centroid marker at the top edge, the FFT, SMOOTH, SLOPE and AVG settings in the footer, and the SPECTRAL TILT meter with LOW, MID and HIGH bars between the strip's ladders.](manual-figures/vektpro-spectrum.png)
+![The Vekt Pro window with the analysis pane on the SPECTRUM view: the cyan live spectrum and the gray hold trace from 20 Hz to 20 kHz, the centroid marker at the top edge, the FFT, SMOOTH, SLOPE and AVG settings in the footer, and the SPECTRAL TILT meter with LOW, MID and HIGH bars between the strip's ladders.](manual-figures/vektpro-spectrum.png)
 
-A real-time spectrum analyser from **20 Hz to 20 kHz** (logarithmic frequency axis, labelled 20, 50, 100, 200, 500,
+A real-time spectrum analyzer from **20 Hz to 20 kHz** (logarithmic frequency axis, labeled 20, 50, 100, 200, 500,
 1k, 2k, 5k, 10k, 20k) and **+12 to −72 dB** (gridlines every 12 dB).
 
 - **The live trace** (cyan, with a faint fill) is the averaged spectrum of both channels: at each frequency, the
   power average of left and right, so anti-phase content does not cancel out of the display.
-- **The hold trace** (faint grey) holds each frequency's recent maximum and falls back at about 15 dB per second.
-- **The centroid marker**: a small triangle at the top edge, labelled with its frequency, marks the spectral centroid
+- **The hold trace** (faint gray) holds each frequency's recent maximum and falls back at about 15 dB per second.
+- **The centroid marker**: a small triangle at the top edge, labeled with its frequency, marks the spectral centroid
   (the energy-weighted average frequency): a quick "where is the weight" read.
 - **Hover** over the plot for a cursor and a readout of the frequency and level at that point (the level includes the
   SLOPE tilt).
 
-The footer shows the analyser settings. Click a value to change it:
+The footer shows the analyzer settings. Click a value to change it:
 
 | Setting | Options (default in bold) | What it does |
 |---|---|---|
 | **FFT** | 2048 (fixed) | The analysis frame length, shown for reference. |
-| **SMOOTH** | RAW, 1/12 OCT, **1/6 OCT**, 1/3 OCT | Averages each point over a band exactly that wide (1/12, 1/6 or 1/3 octave), from none (RAW) to the most (1/3 OCT), so the trace reads the tonal shape rather than every harmonic. At low frequencies the analyser's resolution (FFT 2048) limits how fine the narrower settings can be. |
+| **SMOOTH** | RAW, 1/12 OCT, **1/6 OCT**, 1/3 OCT | Averages each point over a band exactly that wide (1/12, 1/6 or 1/3 octave), from none (RAW) to the most (1/3 OCT), so the trace reads the tonal shape rather than every harmonic. At low frequencies the analyzer's resolution (FFT 2048) limits how fine the narrower settings can be. |
 | **SLOPE** | 0.0, 3.0, **4.5**, 6.0 dB/oct | Tilts the display around 1 kHz so a balanced mix reads roughly flat (music falls off with frequency). The SPECTRAL TILT headline is measured before this tilt. |
 | **AVG** | FAST, **MED**, SLOW | How much the live trace is averaged over time: FAST follows the music, SLOW shows the long-term balance. |
 
-The analyser is a visual aid for tonal balance, not a calibrated measurement (§11).
+The analyzer is a visual aid for tonal balance, not a calibrated measurement (§11).
 
 ### Analyzing a file
 
@@ -452,7 +452,7 @@ you were.
   of the file), with its events on the timeline. Click the timeline to pin a moment, as in a session.
 - **STEREO** shows the file's correlation, width and mid / side levels over the whole file, and a goniometer cloud of
   points taken evenly through it.
-- **SPECTRUM** shows the file's long-term average spectrum (cyan) and each frequency's maximum (grey); SMOOTH and SLOPE
+- **SPECTRUM** shows the file's long-term average spectrum (cyan) and each frequency's maximum (gray); SMOOTH and SLOPE
   apply as usual.
 - **Export Loudness Report…** while a file is shown reports the file.
 - RESET, RUN, AUTO and clicking the clip lamps belong to the live meter and do nothing while a file is shown. TRIM still
@@ -470,7 +470,7 @@ The row at the bottom of the strip:
   DYNAMICS FIT, the history graph, the event timeline, and the pinned cursor. The readings that need time to build
   read `--` until enough new audio has been measured. (Vekt Pro's RESET always clears everything; there is no
   "latched stats only" option.)
-- **RUN** (lit while running) pauses and resumes the display. While RUN is off, the readings, ladders, centre meter,
+- **RUN** (lit while running) pauses and resumes the display. While RUN is off, the readings, ladders, center meter,
   history graph and timeline hold still. Click RUN again to resume.
   Vekt Pro keeps measuring while RUN is off: when you resume, the readings, the graph and the timeline catch up,
   including what played while the display was paused. (The history records only while your DAW's transport runs, so
@@ -486,7 +486,7 @@ The row at the bottom of the strip:
   - It starts a move when short-term loudness is more than 1 LU from the target and stops once it is within 0.25 LU.
     Each move is recorded as one automation gesture.
   - It holds still through silence and through passages more than 20 LU below the target (intros, breakdowns).
-  - It never raises TRIM so far that the programme's true peak would pass the target's ceiling (it keeps 0.1 dB in
+  - It never raises TRIM so far that the program's true peak would pass the target's ceiling (it keeps 0.1 dB in
     hand). It may still lower TRIM.
   - It pauses while you drag TRIM, and carries on from wherever you (or host automation) leave it.
 - **SCALE** sets the dB window the L/R ladders are drawn in.
@@ -509,8 +509,8 @@ and choose LOUDNESS to reach it). None of these settings change your audio.
 
 - **Theme**: restyle the instrument. The list shows the six Vekt themes (Steel Industrial, Deep Ocean, Ultraviolet,
   Black & White, Cyber Jade Circuit, Art Deco); the current one is ticked. Vekt Pro first opens on **Deep Ocean**. A
-  theme sets the instrument's colours and accent; the warning colours keep their meaning in every theme (the level
-  ramp, clip red, the ALIGNED green and DENSE red of Dynamics Fit, and the correlation colours stay fixed).
+  theme sets the instrument's colors and accent; the warning colors keep their meaning in every theme (the level
+  ramp, clip red, the ALIGNED green and DENSE red of Dynamics Fit, and the correlation colors stay fixed).
 - **FILE**
   - **Analyze file…**: choose an audio file to measure (or drop one on the window): §7, "Analyzing a file".
   - **Close file (back to live)** / **Cancel analysis**: shown while a file is open or being read.
@@ -571,7 +571,7 @@ and choose LOUDNESS to reach it). None of these settings change your audio.
     (rail)**. The Vekt manual shows each style under
     [Preferred DR](https://alkaloidaudio.com/vekt/manual/#s7-preferred-dr).
 
-**Fixed behaviour.** Vekt Pro does not have Vekt's behaviour settings. Its meter behaviour is fixed: the ladders fall
+**Fixed behavior.** Vekt Pro does not have Vekt's behavior settings. Its meter behavior is fixed: the ladders fall
 at about 48 dB per second and the peak-hold marker at about 15 dB per second with no hold time; the clip lamp trips at
 0 dBFS and latches until cleared; true peak is measured with 4x oversampling; the meters read after TRIM; RESET clears
 everything.
@@ -601,8 +601,8 @@ the average of what remains are ignored too (the relative gate, shown as GATE �
 
 ### Loudness range (LRA)
 
-LRA describes how much the loudness *moves* across a programme, as opposed to how loud it is. Defined in EBU Tech
-3342, it takes the short-term (3 s) loudness values across the programme, ignores the quietest outliers (anything more
+LRA describes how much the loudness *moves* across a program, as opposed to how loud it is. Defined in EBU Tech
+3342, it takes the short-term (3 s) loudness values across the program, ignores the quietest outliers (anything more
 than 20 LU below their average, and anything below −70 LUFS), and reports the spread between the 10th and the 95th
 percentile, in LU. A low LRA (a few LU) means a steady level throughout; a high LRA means quiet verses and loud
 choruses, or a film mix with dialogue and action. It measures macro-dynamics, which is different from PLR, PSR and DR:
@@ -610,8 +610,8 @@ those measure the distance between peaks and loudness.
 
 ### Delivery targets and the ceiling
 
-A delivery target is a loudness the platform or broadcaster normalises to, plus a maximum true peak (the ceiling). A
-platform measures your integrated loudness and turns the whole programme up or down to meet its target; the ceiling
+A delivery target is a loudness the platform or broadcaster normalizes to, plus a maximum true peak (the ceiling). A
+platform measures your integrated loudness and turns the whole program up or down to meet its target; the ceiling
 leaves headroom for the inter-sample overshoot a lossy codec can add. The distance from ceiling to target is the
 dynamic **window** the target leaves you, and DYNAMICS FIT tells you how well your material fits it.
 
@@ -629,7 +629,7 @@ towards the horizontal means a lot of anti-phase content that will cancel in mon
 
 ### The spectrum, slope and tilt
 
-A spectrum analyser shows how the signal's energy is spread across frequency. Music naturally has more energy low than
+A spectrum analyzer shows how the signal's energy is spread across frequency. Music naturally has more energy low than
 high, so a raw spectrum slopes downward; the SLOPE setting tilts the display so that a typical balanced mix reads
 roughly flat and departures stand out. SPECTRAL TILT measures that downward slope directly, in dB per octave: a more
 negative tilt is darker, a less negative one brighter.
@@ -641,7 +641,7 @@ negative tilt is darker, a less negative one brighter.
 Vekt Pro's loudness (momentary, short-term, integrated and loudness range), true-peak, PLR, PSR and Dynamic Range
 readings come from the same measurement engine as Vekt.
 
-**Analysis views, not certified measurements:** the spectrum analyser (its level scale, SPECTRAL TILT and the LOW /
+**Analysis views, not certified measurements:** the spectrum analyzer (its level scale, SPECTRAL TILT and the LOW /
 MID / HIGH bars), the goniometer, the correlation and mid/side readings, DYNAMICS FIT and the history graph are views
 computed from your audio to guide your ears. They are not part of any accuracy certificate.
 
@@ -663,7 +663,7 @@ Everything is operated with the mouse. The only modifier key is **Shift**, for f
 | TARGET strip | Click elsewhere on it | Steps to the next target |
 | RESET | Click | Clears every measurement, the graph and the events |
 | RUN | Click | Pauses / resumes the display |
-| AUTO | Click | Turns automatic TRIM levelling on or off |
+| AUTO | Click | Turns automatic TRIM leveling on or off |
 | SCALE | Click the body / the chevron | Next scale mode / scale menu |
 | Fold tab (strip's right edge) | Click | Opens or folds the analysis pane |
 | LOUDNESS / STEREO / SPECTRUM | Click | Switches the pane view |
@@ -671,7 +671,7 @@ Everything is operated with the mouse. The only modifier key is **Shift**, for f
 | EVENTS (LOUDNESS status row) | Click | Event list; click an entry to pin it |
 | Gear (LOUDNESS status row) | Click | Settings menu |
 | Timeline | Hover / click | Inspect a moment / pin or release the cursor |
-| SMOOTH / SLOPE / AVG (SPECTRUM footer) | Click | Analyser setting menu |
+| SMOOTH / SLOPE / AVG (SPECTRUM footer) | Click | Analyzer setting menu |
 | Spectrum plot | Hover | Frequency and level readout |
 | Preferred DR zone (while shown) | Drag its body / drag an edge | Moves / resizes the zone |
 
@@ -681,7 +681,7 @@ Everything is operated with the mouse. The only modifier key is **Shift**, for f
 
 ### Vekt and Vekt Pro together
 
-A Vekt Pro licence unlocks both plugins, so you can use them side by side: the compact Vekt meter bridge on your
+A Vekt Pro license unlocks both plugins, so you can use them side by side: the compact Vekt meter bridge on your
 buses, where you ride levels while you mix, and Vekt Pro on your master, where you check loudness against your
 delivery target. Each copy of either plugin meters its own signal, with its own TRIM. The two are separate plugins:
 Vekt Pro does not share Vekt's settings menu or its preferences.
@@ -766,21 +766,21 @@ rescan your plug-ins.
 
 ### Activating
 
-Vekt Pro activates offline with a licence key file. There is no account to create.
+Vekt Pro activates offline with a license key file. There is no account to create.
 
 1. Your key file comes with your purchase email.
 2. Open Vekt Pro. Until it is unlocked, its window shows the unlock screen.
 3. Drop the key file anywhere on the window, or press **Choose file…** and select it. Or copy the key text and press
    **Paste key**.
 
-One activation unlocks every copy of Vekt Pro on that Mac, in every format. The licence is stored in
+One activation unlocks every copy of Vekt Pro on that Mac, in every format. The license is stored in
 **~/Library/Application Support/Alkaloid Audio/Vekt Pro.license**, never in a project or preset. Until Vekt Pro is
 unlocked, audio passes through untouched (TRIM is not applied) and nothing is metered.
 
 **One activation unlocks both.** Your Vekt Pro key file also unlocks Vekt, and you apply it only once, in either
-plugin: each one also reads the other's licence. Applied in Vekt Pro, it is stored in the file above; applied in Vekt,
+plugin: each one also reads the other's license. Applied in Vekt Pro, it is stored in the file above; applied in Vekt,
 it is stored in **~/Library/Application Support/Alkaloid Audio/Vekt.license** (in place of any Vekt key stored there).
-If the other plugin's window was already open, close and reopen it to pick the licence up. A Vekt key file does not
+If the other plugin's window was already open, close and reopen it to pick the license up. A Vekt key file does not
 unlock Vekt Pro.
 
 Every purchase has a 30-day money-back guarantee.
@@ -792,7 +792,7 @@ Every purchase has a 30-day money-back guarantee.
 **Vekt Pro shows the unlock screen after I applied my key.** Check that the file you applied is your Vekt Pro key: a
 Vekt key unlocks Vekt only, and Vekt Pro then reads "That key is for a different Alkaloid Audio product." If you
 activated in another
-format or app that was open at the same time, close and reopen the Vekt Pro window and it picks the licence up.
+format or app that was open at the same time, close and reopen the Vekt Pro window and it picks the license up.
 
 **Vekt still asks for a key after I bought Vekt Pro.** If Vekt's window was open when you activated, close and
 reopen it. If it still asks, drop your Vekt Pro key file on Vekt's unlock screen (§14).
@@ -808,7 +808,7 @@ reset. Press **RESET**, then play just the material you want to measure.
 **DYNAMICS FIT reads DENSE after one loud moment.** It uses the highest true peak since the last reset, so an early
 peak stays in the calculation. Press **RESET** and play the passage again.
 
-**The LU option in the UNITS menu is greyed out.** LU is relative to the target, so it needs one. Choose a target
+**The LU option in the UNITS menu is grayed out.** LU is relative to the target, so it needs one. Choose a target
 other than **None**.
 
 **The STEREO or SPECTRUM view, or the MID / SIDE and SPECTRAL TILT readings, look frozen.** They update only while
@@ -833,7 +833,7 @@ input device and channels under **Options**, **Audio/MIDI Settings…**.
 
 **I want the theme back to its out-of-box state.** Quit every copy of Vekt Pro (your DAW and the standalone app),
 delete the **Vekt Pro** folder inside **~/Library/Alkaloid Audio/** (the Library folder in your home folder), and open
-Vekt Pro again: it opens on Deep Ocean. Your licence and the TRIM and target saved in your projects are not affected.
+Vekt Pro again: it opens on Deep Ocean. Your license and the TRIM and target saved in your projects are not affected.
 
 **The history graph stopped scrolling when I stopped playback.** That is by design: the history and the event
 timeline pause while your DAW's transport is stopped and carry on when playback starts again. The readings keep

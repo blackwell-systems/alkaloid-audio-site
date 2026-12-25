@@ -60,7 +60,7 @@ const set = (b: string, ext: string) => `${b}-1x.${ext} 1x, ${b}-2x.${ext} 2x`;
   /* one handler per lightbox; Astro bundles and dedupes this script once per page */
   type Box = { trigger: HTMLButtonElement; dialog: HTMLDialogElement; load: () => void; group?: string };
   const boxes: Box[] = [];
-  let switching = false;   // closing one dialog to show its neighbour: keep focus off the old trigger
+  let switching = false;   // closing one dialog to show its neighbor: keep focus off the old trigger
   document.querySelectorAll<HTMLElement>('[data-lightbox]').forEach((box) => {
     const trigger = box.querySelector<HTMLButtonElement>('.lb-trigger');
     const dialog = box.querySelector<HTMLDialogElement>('.lb-dialog');

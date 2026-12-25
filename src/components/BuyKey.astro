@@ -11,7 +11,7 @@ interface Props {
   /** the guarantee sentence before the Refund policy link (default: the short form) */
   note?: string;
 }
-const { wrapper = 'buy', id, priceLabel = 'Perpetual licence', refundHref, note = '30-day money-back guarantee.' } = Astro.props;
+const { wrapper = 'buy', id, priceLabel = 'Perpetual license', refundHref, note = '30-day money-back guarantee.' } = Astro.props;
 import { pricing, currentPrice } from '../lib/pricing';
 import { vekt, vektBuyable } from '../lib/vekt-launch';
 const label = pricing.launchActive ? `Launch price · ${priceLabel}` : priceLabel;

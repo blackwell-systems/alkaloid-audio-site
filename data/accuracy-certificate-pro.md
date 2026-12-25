@@ -9,7 +9,7 @@
 | Build version | `1.0.0` |
 | Generated (UTC) | 2026-12-25 |
 | Certificate rows | 125 (120 pass / 0 fail / 5 deferred) |
-| Notes | 3 characterisation rows (no pass/fail claim; not counted above) |
+| Notes | 3 characterization rows (no pass/fail claim; not counted above) |
 | **Overall** | **PASS** |
 
 Standards references: EBU Tech 3341 (2023, V4) Table 1 · EBU Tech 3342 (2023, V4) Table 1 · ITU-R BS.1770-4 ·
@@ -28,7 +28,7 @@ value as the display rounds it (one decimal for loudness, true peak, PLR, PSR an
 before each case, as the standards require.
 
 **✅ PASS** rows are asserted against the expected value within the stated tolerance. **⏸ DEFERRED** rows are listed
-for completeness and are **never counted as passes**. **ℹ️ NOTE** rows record a characterisation (a property worth
+for completeness and are **never counted as passes**. **ℹ️ NOTE** rows record a characterization (a property worth
 stating, with no pass/fail claim).
 
 ### Integrated loudness (I) — EBU Tech 3341
@@ -41,8 +41,8 @@ stating, with no pass/fail claim).
 | EBU 3341 #4 | 10 s -72 / 10 s -36 / 60 s -23 / 10 s -36 / 10 s -72 dBFS | -23.0 LUFS | -23.014 (reads -23.0) | +/-0.1 LU | ✅ PASS |
 | EBU 3341 #5 | 20 s -26 / 20.1 s -20 / 20 s -26 dBFS | -23.0 LUFS | -22.979 (reads -23.0) | +/-0.1 LU | ✅ PASS |
 | EBU 3341 #6 | 5.0-channel 1 kHz (L/R -28, C -24, Ls/Rs -30) 20 s | -23.0 LUFS | n/a (stereo product; surround out of scope) | +/-0.1 LU | ⏸ DEFERRED |
-| EBU 3341 #7 | authentic programme, narrow LRA | -23.0 LUFS | n/a (EBU licence forbids commercial use) | +/-0.1 LU | ⏸ DEFERRED |
-| EBU 3341 #8 | authentic programme, wide LRA | -23.0 LUFS | n/a (EBU licence forbids commercial use) | +/-0.1 LU | ⏸ DEFERRED |
+| EBU 3341 #7 | authentic programme, narrow LRA | -23.0 LUFS | n/a (EBU license forbids commercial use) | +/-0.1 LU | ⏸ DEFERRED |
+| EBU 3341 #8 | authentic programme, wide LRA | -23.0 LUFS | n/a (EBU license forbids commercial use) | +/-0.1 LU | ⏸ DEFERRED |
 
 ### Momentary loudness (M) — EBU Tech 3341
 
@@ -75,8 +75,8 @@ stating, with no pass/fail claim).
 | EBU 3342 #2 | -20 dBFS then -15 dBFS, 20 s each | 5 LU | 5.000 (reads 5.0) | +/-1 LU | ✅ PASS |
 | EBU 3342 #3 | -40 dBFS then -20 dBFS, 20 s each | 20 LU | 20.000 (reads 20.0) | +/-1 LU | ✅ PASS |
 | EBU 3342 #4 | 5 tones -50 / -35 / -20 / -35 / -50 dBFS, 20 s each | 15 LU | 15.000 (reads 15.0) | +/-1 LU | ✅ PASS |
-| EBU 3342 #5 | authentic programme, narrow LRA | 5 LU | n/a (EBU licence forbids commercial use) | +/-1 LU | ⏸ DEFERRED |
-| EBU 3342 #6 | authentic programme, wide LRA | 15 LU | n/a (EBU licence forbids commercial use) | +/-1 LU | ⏸ DEFERRED |
+| EBU 3342 #5 | authentic programme, narrow LRA | 5 LU | n/a (EBU license forbids commercial use) | +/-1 LU | ⏸ DEFERRED |
+| EBU 3342 #6 | authentic programme, wide LRA | 15 LU | n/a (EBU license forbids commercial use) | +/-1 LU | ⏸ DEFERRED |
 
 ### Delivery targets and LU units
 
@@ -87,10 +87,10 @@ stating, with no pass/fail claim).
 | EBU 3341 #3 (LU) | 10 s -36 / 60 s -23 / 10 s -36 dBFS (EBU R128 target) | +0.0 LU | -0.014 (reads +-0.0) | +/-0.1 LU | ✅ PASS |
 | EBU 3341 #4 (LU) | 10 s -72 / -36 / 60 s -23 / -36 / -72 dBFS (EBU R128 target) | +0.0 LU | -0.014 (reads +-0.0) | +/-0.1 LU | ✅ PASS |
 | EBU 3341 #5 (LU) | 20 s -26 / 20.1 s -20 / 20 s -26 dBFS (EBU R128 target) | +0.0 LU | 0.021 (reads +0.0) | +/-0.1 LU | ✅ PASS |
-| LU vs Generic Streaming | EBU 3341 #1 programme (-23 LUFS) against the preset's target | -9.0 LU | -8.993 (reads -9.0) | +/-0.1 LU (mathematical) | ✅ PASS |
-| LU vs Apple Music | EBU 3341 #1 programme (-23 LUFS) against the preset's target | -7.0 LU | -6.993 (reads -7.0) | +/-0.1 LU (mathematical) | ✅ PASS |
-| LU vs YouTube | EBU 3341 #1 programme (-23 LUFS) against the preset's target | -9.0 LU | -8.993 (reads -9.0) | +/-0.1 LU (mathematical) | ✅ PASS |
-| LU vs Club / CD | EBU 3341 #1 programme (-23 LUFS) against the preset's target | -14.0 LU | -13.993 (reads -14.0) | +/-0.1 LU (mathematical) | ✅ PASS |
+| LU vs Generic Streaming | EBU 3341 #1 program (-23 LUFS) against the preset's target | -9.0 LU | -8.993 (reads -9.0) | +/-0.1 LU (mathematical) | ✅ PASS |
+| LU vs Apple Music | EBU 3341 #1 program (-23 LUFS) against the preset's target | -7.0 LU | -6.993 (reads -7.0) | +/-0.1 LU (mathematical) | ✅ PASS |
+| LU vs YouTube | EBU 3341 #1 program (-23 LUFS) against the preset's target | -9.0 LU | -8.993 (reads -9.0) | +/-0.1 LU (mathematical) | ✅ PASS |
+| LU vs Club / CD | EBU 3341 #1 program (-23 LUFS) against the preset's target | -14.0 LU | -13.993 (reads -14.0) | +/-0.1 LU (mathematical) | ✅ PASS |
 | Preset: Generic Streaming | target strip LOUDNESS / CEILING and the Dynamics Fit window | -14.0 LUFS / -1.0 dBTP / 13.0 LU | -14.0 / -1.0 / 13.0 | exact (product specification) | ✅ PASS |
 | Preset: Apple Music | target strip LOUDNESS / CEILING and the Dynamics Fit window | -16.0 LUFS / -1.0 dBTP / 15.0 LU | -16.0 / -1.0 / 15.0 | exact (product specification) | ✅ PASS |
 | Preset: YouTube | target strip LOUDNESS / CEILING and the Dynamics Fit window | -14.0 LUFS / -1.0 dBTP / 13.0 LU | -14.0 / -1.0 / 13.0 | exact (product specification) | ✅ PASS |
@@ -182,10 +182,10 @@ stating, with no pass/fail claim).
 
 | Case | Signal | Expected | Measured | Tolerance | Verdict |
 |---|---|---|---|---|---|
-| Spectrum: calibrated sine | 1007.8 Hz (a bin centre) sine 0.5 FFS, L = R; SMOOTH RAW, SLOPE 0 | -6.025 dB | -6.025 (reads -6.0 dB) | +/-0.05 dB (mathematical) | ✅ PASS |
-| Spectrum: off-bin sine | 996.1 Hz (half a bin off centre) sine 0.5 FFS; RAW, SLOPE 0 | -7.447 dB (window DTFT) | -7.447 (reads -7.4 dB) | +/-0.05 dB (mathematical) | ✅ PASS |
-| Spectrum: one channel | the calibrated sine in R only (then L only) | -3.01 dB vs centred; L = R | -3.010 dB; L - R +0.0000 dB | +/-0.01 dB (mathematical: power average) | ✅ PASS |
-| Spectrum: anti-phase | the calibrated sine with R = -L | 0.00 dB vs centred | +0.0000 dB | +/-0.001 dB (mathematical: power average) | ✅ PASS |
+| Spectrum: calibrated sine | 1007.8 Hz (a bin center) sine 0.5 FFS, L = R; SMOOTH RAW, SLOPE 0 | -6.025 dB | -6.025 (reads -6.0 dB) | +/-0.05 dB (mathematical) | ✅ PASS |
+| Spectrum: off-bin sine | 996.1 Hz (half a bin off center) sine 0.5 FFS; RAW, SLOPE 0 | -7.447 dB (window DTFT) | -7.447 (reads -7.4 dB) | +/-0.05 dB (mathematical) | ✅ PASS |
+| Spectrum: one channel | the calibrated sine in R only (then L only) | -3.01 dB vs centered; L = R | -3.010 dB; L - R +0.0000 dB | +/-0.01 dB (mathematical: power average) | ✅ PASS |
+| Spectrum: anti-phase | the calibrated sine with R = -L | 0.00 dB vs centered | +0.0000 dB | +/-0.001 dB (mathematical: power average) | ✅ PASS |
 | Spectrum: display slope | 4007.8 Hz sine; SLOPE 0 vs 4.5 dB/oct | +9.009 dB | +9.009 dB | +/-0.001 dB (mathematical) | ✅ PASS |
 | Spectrum: SMOOTH 1/12 OCT width | the smoothing band of every display point (20 Hz..20 kHz) | 0.083333 octave | max deviation 3.7e-16 octave | exact (definition) | ✅ PASS |
 | Spectrum: SMOOTH 1/6 OCT width | the smoothing band of every display point (20 Hz..20 kHz) | 0.166667 octave | max deviation 3.3e-16 octave | exact (definition) | ✅ PASS |
@@ -193,7 +193,7 @@ stating, with no pass/fail claim).
 | Spectrum: SMOOTH 1/12 OCT, measured | 10 kHz sine: total power / smoothed band mean, in octaves | 0.0833 octave | 0.0833 octave | +/-2% (internal consistency: power conservation) | ✅ PASS |
 | Spectrum: SMOOTH 1/6 OCT, measured | 10 kHz sine: total power / smoothed band mean, in octaves | 0.1667 octave | 0.1667 octave | +/-2% (internal consistency: power conservation) | ✅ PASS |
 | Spectrum: SMOOTH 1/3 OCT, measured | 10 kHz sine: total power / smoothed band mean, in octaves | 0.3333 octave | 0.3333 octave | +/-2% (internal consistency: power conservation) | ✅ PASS |
-| Spectrum: resolution limit | FFT 2048 at 48 kHz: one bin = 23.44 Hz | documented limit | 1/12 below 406 Hz, 1/6 below 203 Hz, 1/3 below 101 Hz | characterisation (not asserted): below these the band mean is one bin's power | ℹ️ NOTE |
+| Spectrum: resolution limit | FFT 2048 at 48 kHz: one bin = 23.44 Hz | documented limit | 1/12 below 406 Hz, 1/6 below 203 Hz, 1/3 below 101 Hz | characterization (not asserted): below these the band mean is one bin's power | ℹ️ NOTE |
 
 ### Spectral tilt, centroid, LOW / MID / HIGH
 
@@ -203,14 +203,14 @@ stating, with no pass/fail claim).
 | Centroid: flat spectrum | as above | 2930.5 Hz (mean of the 480 grid frequencies) | 2930.5 Hz | +/-0.1% (mathematical) | ✅ PASS |
 | L.M.H: flat spectrum | as above; 175 / 192 / 113 points below 250 Hz / to 4 kHz / above | L-M -0.40 dB, M-H +2.30 dB | L-M -0.40, M-H +2.30 | +/-0.02 dB (mathematical) | ✅ PASS |
 | Tilt / L.M.H: level change | the flat spectrum at double amplitude | tilt unchanged; MID +6.02 dB | tilt +0.000, MID +6.021 dB | +/-0.02 dB (mathematical) | ✅ PASS |
-| Centroid: 117 Hz tone | full-scale 117.2 Hz sine (a bin centre), RAW | 117.2 Hz | 112.8 Hz | +/-23.4 Hz (one FFT bin; mathematical) | ✅ PASS |
+| Centroid: 117 Hz tone | full-scale 117.2 Hz sine (a bin center), RAW | 117.2 Hz | 112.8 Hz | +/-23.4 Hz (one FFT bin; mathematical) | ✅ PASS |
 | L.M.H: 117 Hz tone | full-scale 117.2 Hz sine | LOW lit, the others "--" | L 8.6 / M -83.7 / H -86.5 dB | exact band assignment | ✅ PASS |
-| Centroid: 1008 Hz tone | full-scale 1007.8 Hz sine (a bin centre), RAW | 1007.8 Hz | 1010.6 Hz | +/-23.4 Hz (one FFT bin; mathematical) | ✅ PASS |
+| Centroid: 1008 Hz tone | full-scale 1007.8 Hz sine (a bin center), RAW | 1007.8 Hz | 1010.6 Hz | +/-23.4 Hz (one FFT bin; mathematical) | ✅ PASS |
 | L.M.H: 1008 Hz tone | full-scale 1007.8 Hz sine | MID lit, the others "--" | L -84.6 / M -0.0 / H -86.5 dB | exact band assignment | ✅ PASS |
-| Centroid: 10008 Hz tone | full-scale 10007.8 Hz sine (a bin centre), RAW | 10007.8 Hz | 10003.9 Hz | +/-23.4 Hz (one FFT bin; mathematical) | ✅ PASS |
+| Centroid: 10008 Hz tone | full-scale 10007.8 Hz sine (a bin center), RAW | 10007.8 Hz | 10003.9 Hz | +/-23.4 Hz (one FFT bin; mathematical) | ✅ PASS |
 | L.M.H: 10008 Hz tone | full-scale 10007.8 Hz sine | HIGH lit, the others "--" | L -84.6 / M -84.2 / H -4.0 dB | exact band assignment | ✅ PASS |
-| Tilt: white noise | white noise, 30 s | 0.0 dB/oct (per-bin power) | +0.40 dB/oct | characterisation (not asserted): the peak-per-cell fold and dB averaging bias noise readings | ℹ️ NOTE |
-| Tilt: pink noise | pink noise (Kellet filter), 30 s | -3.01 dB/oct (per-bin power) | -2.72 dB/oct | characterisation (not asserted): the peak-per-cell fold and dB averaging bias noise readings | ℹ️ NOTE |
+| Tilt: white noise | white noise, 30 s | 0.0 dB/oct (per-bin power) | +0.40 dB/oct | characterization (not asserted): the peak-per-cell fold and dB averaging bias noise readings | ℹ️ NOTE |
+| Tilt: pink noise | pink noise (Kellet filter), 30 s | -3.01 dB/oct (per-bin power) | -2.72 dB/oct | characterization (not asserted): the peak-per-cell fold and dB averaging bias noise readings | ℹ️ NOTE |
 
 ### Sample-rate matrix (44.1 · 48 · 88.2 · 96 · 176.4 · 192 kHz)
 
@@ -241,20 +241,20 @@ stating, with no pass/fail claim).
   400 ms windows (a loud passage shorter than 400 ms just after RESET cannot read higher than any full window);
   **MAX SHORT TERM** is the highest short-term loudness since RESET (shown once 3 s have been measured).
 - **Deferred cases.** 3341 #6 (5.0 surround; Vekt Pro is a stereo meter), and 3341 #7/#8 + 3342 #5/#6 (the EBU's
-  authentic-programme recordings, whose licence restricts them to internal R&D and forbids commercial use).
+  authentic-programme recordings, whose license restricts them to internal R&D and forbids commercial use).
 - **Dynamics Fit** is the highest true peak since the last reset (counted as 0 dBTP above 0) minus the short-term
   loudness, minus the target's window (ceiling minus target loudness): ALIGNED within ±0.5 LU, DENSE below, OPEN above.
   It has no published test material; it is verified by arithmetic on signals with known peak and loudness.
 - **PSR** uses the recent true peak, held about 3 seconds and then falling at 6 dB per second; the expected values in
   the PSR rows follow from that documented window.
 - **Correlation** of a signal with one silent channel is mathematically undefined; Vekt Pro shows +1.00 (treated as
-  centred), stated as a convention, not a measurement.
+  centered), stated as a convention, not a measurement.
 - **Spectrum.** FFT 2048 with a Hann window, hop 512: one bin is the sample rate / 2048 (23.4 Hz at 48 kHz). A sine
-  reads its exact level in RAW mode when it sits on a bin centre; between bins the Hann window's scalloping applies
+  reads its exact level in RAW mode when it sits on a bin center; between bins the Hann window's scalloping applies
   (up to 1.42 dB at half a bin), which the off-bin row verifies. The smoothing bands are exactly 1/12, 1/6 and 1/3
   octave wide; below the frequency where a band is narrower than one bin, the reading is that bin's power.
 - **Spectral tilt, centroid and LOW / MID / HIGH** are computed on the display's 1/48-octave grid and are guides, not
-  standardised measurements: they are exact on flat spectra and single tones (asserted), and noise readings are
+  standardized measurements: they are exact on flat spectra and single tones (asserted), and noise readings are
   recorded as notes, because the grid takes the strongest bin in each cell and averages in dB.
 - **Determinism.** Every measured number here is a pure function of the code and the synthesized signal; the
   automated test embeds no wall-clock time. Only the stamp (version/date) above varies per run.

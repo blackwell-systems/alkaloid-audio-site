@@ -188,7 +188,7 @@
           if (g !== s.gen) return;
           s.blobs[i] = b;
           if (--left === 0) {
-            // all frames are here: decode the front and its neighbours, then offer the turn
+            // all frames are here: decode the front and its neighbors, then offer the turn
             for (var n = -3; n <= 3; n++) decode(s, mid + n);
             s.ready = true;
             var st = s.st;

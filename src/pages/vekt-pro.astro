@@ -59,7 +59,7 @@ const p = { lufs: pri('LUFS'), tp: pri('True peak'), dyn: pri('Dynamics'), stere
 ---
 <Base
   title="Vekt Pro, a loudness, dynamics and stereo analysis meter. Alkaloid Audio"
-  description="Vekt Pro is a loudness, dynamics and stereo analysis meter for mixing, mastering and delivery: LUFS against your delivery target, true peak, PLR, PSR and dynamic range, a loudness history, a goniometer, a spectrum analyser, file analysis and a one-page loudness report. A Vekt Pro licence includes Vekt."
+  description="Vekt Pro is a loudness, dynamics and stereo analysis meter for mixing, mastering and delivery: LUFS against your delivery target, true peak, PLR, PSR and dynamic range, a loudness history, a goniometer, a spectrum analyzer, file analysis and a one-page loudness report. A Vekt Pro license includes Vekt."
   current="vekt-pro"
   noindex={proNoindex()}
   ogImage={pro.ogImage}
@@ -73,7 +73,7 @@ const p = { lufs: pri('LUFS'), tp: pri('True peak'), dyn: pri('Dynamics'), stere
       <div class="hero-text">
         <h1 id="pro-title" class="pro-mark" aria-label="Vekt Pro"><VektLogo /><span class="pro-word" aria-hidden="true">Pro</span></h1>
         <p class="lede hero-lede">The meter you deliver with.</p>
-        <p class="body">Vekt Pro is a loudness, dynamics and stereo analysis meter for mixing, mastering and delivery. Integrated, short-term and momentary loudness, loudness range, true peak per channel, PLR, PSR and dynamic range, with loudness, true peak and Dynamics Fit read against the delivery target you choose. A loudness history with an event timeline, a goniometer and a spectrum analyser fold out beside the meter, and TRIM is a real gain stage. Analyze a whole file, and export a one-page loudness report. A Vekt Pro licence includes Vekt.</p>
+        <p class="body">Vekt Pro is a loudness, dynamics and stereo analysis meter for mixing, mastering and delivery. Integrated, short-term and momentary loudness, loudness range, true peak per channel, PLR, PSR and dynamic range, with loudness, true peak and Dynamics Fit read against the delivery target you choose. A loudness history with an event timeline, a goniometer and a spectrum analyzer fold out beside the meter, and TRIM is a real gain stage. Analyze a whole file, and export a one-page loudness report. A Vekt Pro license includes Vekt.</p>
 
         <Pending gate="Pro-stamped certificate from the Pro build (FACTS: Accuracy)" open={g.proCertificate}>
           <a class="cert-line" href={certHref}>
@@ -86,7 +86,7 @@ const p = { lufs: pri('LUFS'), tp: pri('True peak'), dyn: pri('Dynamics'), stere
 
         <div class="hero-buy">
           <ProBuyKey id="buy" refundHref="/refunds/" note="30 days to use it in your own sessions. If it isn't for you, full refund." />
-          <p class="includes"><span class="label">Includes Vekt</span> One licence unlocks both meters. <a href="#upgrade">Bought Vekt first? Upgrade for the difference.</a></p>
+          <p class="includes"><span class="label">Includes Vekt</span> One license unlocks both meters. <a href="#upgrade">Bought Vekt first? Upgrade for the difference.</a></p>
         </div>
       </div>
 
@@ -102,10 +102,10 @@ const p = { lufs: pri('LUFS'), tp: pri('True peak'), dyn: pri('Dynamics'), stere
         <caption class="label">Loudness against your target</caption>
         <thead><tr><th scope="col">Reading</th><th scope="col">What it does</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Integrated loudness <span class="sub">LUFS or LU</span></th><td>The programme's loudness since the last reset, shown large. Read it in LUFS, or in LU from your target.<span class="read-more"><a href={p.lufs} aria-label="LUFS in the primer">Primer</a></span></td></tr>
+          <tr><th scope="row">Integrated loudness <span class="sub">LUFS or LU</span></th><td>The program's loudness since the last reset, shown large. Read it in LUFS, or in LU from your target.<span class="read-more"><a href={p.lufs} aria-label="LUFS in the primer">Primer</a></span></td></tr>
           <tr><th scope="row">Momentary and short-term <span class="sub">400 ms / 3 s, LUFS</span></th><td>Loudness now, and over the last few seconds.<span class="read-more"><a href={p.lufs} aria-label="Momentary and short-term loudness in the primer">Primer</a></span></td></tr>
           <tr><th scope="row">Max momentary and max short term <span class="sub">MAX MOMENTARY / MAX SHORT TERM</span></th><td>The loudest momentary (400 ms) and short-term (3 s) loudness since RESET, in LUFS or in LU relative to the target. Max momentary is taken from every 5 ms meter update, so a single loud 400 ms passage is never missed.</td></tr>
-          <tr><th scope="row">Loudness range <span class="sub">LRA, LU</span></th><td>How much the programme's loudness varies across the measurement.</td></tr>
+          <tr><th scope="row">Loudness range <span class="sub">LRA, LU</span></th><td>How much the program's loudness varies across the measurement.</td></tr>
           <tr><th scope="row">Delivery targets</th><td>Target presets for common delivery specs, each with a loudness and a true-peak ceiling, or no target at all. It starts on <span class="u">Streaming −14</span>: <span class="u">−14 LUFS</span>, ceiling <span class="u">−1.0 dBTP</span>.</td></tr>
           <tr><th scope="row">Dynamics Fit</th><td>Whether your peaks and your loudness sit in the window the target leaves you, between its ceiling and its loudness: <span class="u">Aligned</span>, <span class="u">Dense</span> or <span class="u">Open</span>, with the value in LU.</td></tr>
         </tbody>
@@ -133,19 +133,19 @@ const p = { lufs: pri('LUFS'), tp: pri('True peak'), dyn: pri('Dynamics'), stere
         <p>Momentary and short-term loudness over the last one, two or three minutes, against your target line. Below it, a timeline marks clips, true-peak overs past your target's ceiling and phase (correlation) problems, and a fit ribbon shades each moment by how it sat against the target. Hover any moment to inspect it, click to pin it, or open the event list.</p>
       </div>
       <div>
-        {views && <Lightbox class="view-fig" group="pro-views" label="Open the full Vekt Pro window, stereo view" thumbBase={v(views.pane, "stereo")} thumbWidth={views.paneWidth} thumbHeight={views.paneHeight} thumbAlt="Vekt Pro's stereo view: the goniometer, and the correlation meter reading +0.16." fullBase={v(views.full, "stereo")} fullWidth={views.fullWidth} fullHeight={views.fullHeight} fullAlt="The full Vekt Pro window on the stereo view: the meter strip with the mid / side centre meter, beside the goniometer and the correlation meter reading +0.16." />}
+        {views && <Lightbox class="view-fig" group="pro-views" label="Open the full Vekt Pro window, stereo view" thumbBase={v(views.pane, "stereo")} thumbWidth={views.paneWidth} thumbHeight={views.paneHeight} thumbAlt="Vekt Pro's stereo view: the goniometer, and the correlation meter reading +0.16." fullBase={v(views.full, "stereo")} fullWidth={views.fullWidth} fullHeight={views.fullHeight} fullAlt="The full Vekt Pro window on the stereo view: the meter strip with the mid / side center meter, beside the goniometer and the correlation meter reading +0.16." />}
         <span class="label">Stereo</span>
         <h3>Goniometer and correlation</h3>
         <p>A goniometer and a correlation meter from −1 to +1, with a mid / side level pair and a side-% width readout.<span class="read-more"><a href={p.stereo} aria-label="Stereo and phase in the primer">Primer</a></span></p>
       </div>
       <div>
-        {views && <Lightbox class="view-fig" group="pro-views" label="Open the full Vekt Pro window, spectrum view" thumbBase={v(views.pane, "spectrum")} thumbWidth={views.paneWidth} thumbHeight={views.paneHeight} thumbAlt="Vekt Pro's spectrum view: the real-time analyser from 20 Hz to 20 kHz with its hold trace and centroid marker, and the smoothing, slope and averaging settings." fullBase={v(views.full, "spectrum")} fullWidth={views.fullWidth} fullHeight={views.fullHeight} fullAlt="The full Vekt Pro window on the spectrum view: the meter strip with the spectral tilt and low / mid / high centre meter, beside the real-time analyser from 20 Hz to 20 kHz." />}
+        {views && <Lightbox class="view-fig" group="pro-views" label="Open the full Vekt Pro window, spectrum view" thumbBase={v(views.pane, "spectrum")} thumbWidth={views.paneWidth} thumbHeight={views.paneHeight} thumbAlt="Vekt Pro's spectrum view: the real-time analyzer from 20 Hz to 20 kHz with its hold trace and centroid marker, and the smoothing, slope and averaging settings." fullBase={v(views.full, "spectrum")} fullWidth={views.fullWidth} fullHeight={views.fullHeight} fullAlt="The full Vekt Pro window on the spectrum view: the meter strip with the spectral tilt and low / mid / high center meter, beside the real-time analyzer from 20 Hz to 20 kHz." />}
         <span class="label">Spectrum</span>
-        <h3>Real-time analyser</h3>
-        <p>20 Hz to 20 kHz, with smoothing, slope and averaging options, a hold trace, a spectral-centroid marker and a hover frequency and level readout. The analyser reads both channels (the power average of left and right), with 1/12, 1/6 or 1/3 octave smoothing. A spectral tilt readout in dB per octave, and low, mid and high balance bars.</p>
+        <h3>Real-time analyzer</h3>
+        <p>20 Hz to 20 kHz, with smoothing, slope and averaging options, a hold trace, a spectral-centroid marker and a hover frequency and level readout. The analyzer reads both channels (the power average of left and right), with 1/12, 1/6 or 1/3 octave smoothing. A spectral tilt readout in dB per octave, and low, mid and high balance bars.</p>
       </div>
     </div>
-    <p class="body centre-note"><strong>A centre meter that follows the view.</strong> The meter between the L and R ladders shows dynamic range, mid / side or tonal balance, to match the view you have open.</p>
+    <p class="body centre-note"><strong>A center meter that follows the view.</strong> The meter between the L and R ladders shows dynamic range, mid / side or tonal balance, to match the view you have open.</p>
   </Section>
 
   {g.liveDemo && (
@@ -240,7 +240,7 @@ const p = { lufs: pri('LUFS'), tp: pri('True peak'), dyn: pri('Dynamics'), stere
       </table>
     </div>
 
-    <Pending gate="Not in Pro FACTS yet: latency, channel layouts, which settings are remembered, window behaviour, closed-window recording (Pro FACTS: allowed in the 2026-12-23 revision, pending owner approval)" open={g.sessionBehaviour}>
+    <Pending gate="Not in Pro FACTS yet: latency, channel layouts, which settings are remembered, window behavior, closed-window recording (Pro FACTS: allowed in the 2026-12-23 revision, pending owner approval)" open={g.sessionBehaviour}>
       <table class="cat measure-table">
         <caption class="label">In your DAW</caption>
         <tbody>
@@ -311,7 +311,7 @@ const p = { lufs: pri('LUFS'), tp: pri('True peak'), dyn: pri('Dynamics'), stere
         <div><dt class="label">From Vekt</dt><dd><span class="readout">{$}{upgradeAtList()}</span> ({$}{proPricing.list} less {$}{vektPricing.list})</dd></div>
         <div><dt class="label">Bought Vekt at launch price</dt><dd><span class="readout">{$}{upgradeForLaunchBuyers()}</span> ({$}{proPricing.launch} less {$}{vektPricing.launch})</dd></div>
         <div><dt class="label">How</dt><dd>Vekt buyers receive an upgrade code for the difference.{pro.upgradeHref && <> <a href={pro.upgradeHref}>Redeem an upgrade code</a></>}</dd></div>
-        <div><dt class="label">Your Vekt</dt><dd>Keep using it. A Vekt Pro licence unlocks both meters: Vekt on your buses, Vekt Pro on your master.</dd></div>
+        <div><dt class="label">Your Vekt</dt><dd>Keep using it. A Vekt Pro license unlocks both meters: Vekt on your buses, Vekt Pro on your master.</dd></div>
       </dl>
     </div>
 
@@ -329,10 +329,10 @@ const p = { lufs: pri('LUFS'), tp: pri('True peak'), dyn: pri('Dynamics'), stere
         <tr><th scope="row">Loudness report (PDF, optional CSV)</th><td data-l="Vekt">No</td><td data-l="Vekt Pro">Yes</td></tr>
         <tr><th scope="row">File analysis</th><td data-l="Vekt">No</td><td data-l="Vekt Pro">Yes</td></tr>
         <tr><th scope="row">Stereo correlation</th><td data-l="Vekt">Always on the face</td><td data-l="Vekt Pro">On the Stereo view, with a goniometer</td></tr>
-        <tr><th scope="row">Mid / side, spectrum analyser, spectral tilt</th><td data-l="Vekt">No</td><td data-l="Vekt Pro">Yes</td></tr>
+        <tr><th scope="row">Mid / side, spectrum analyzer, spectral tilt</th><td data-l="Vekt">No</td><td data-l="Vekt Pro">Yes</td></tr>
         <tr><th scope="row">TRIM gain stage, six themes</th><td data-l="Vekt">Yes</td><td data-l="Vekt Pro">Yes</td></tr>
         <tr><th scope="row">Scales</th><td data-l="Vekt">Standard, Focus, Low, K-20, K-14, K-12</td><td data-l="Vekt Pro">Standard, Focus, Low, K-20, K-14, K-12</td></tr>
-        <tr><th scope="row">Behaviour settings</th><td data-l="Vekt">Ballistics, peak hold, clip threshold, RMS window, true-peak quality, meter tap</td><td data-l="Vekt Pro">Fixed</td></tr>
+        <tr><th scope="row">Behavior settings</th><td data-l="Vekt">Ballistics, peak hold, clip threshold, RMS window, true-peak quality, meter tap</td><td data-l="Vekt Pro">Fixed</td></tr>
         <tr><th scope="row">Appearance</th><td data-l="Vekt">The complete appearance menu</td><td data-l="Vekt Pro">Themes, clip lamp, peak marker</td></tr>
         <tr><th scope="row">Price</th><td data-l="Vekt">{$}{vektPricing.list} ({$}{vektPricing.launch} launch)</td><td data-l="Vekt Pro">{$}{proPricing.list} ({$}{proPricing.launch} launch), includes Vekt</td></tr>
       </tbody>
@@ -365,13 +365,13 @@ const p = { lufs: pri('LUFS'), tp: pri('True peak'), dyn: pri('Dynamics'), stere
     <div class="plate" style="margin-top:clamp(44px,5vw,72px)">
       <div class="plate-grid">
         <dl class="terms">
-          <div><dt class="label">Licence</dt><dd><h3>Perpetual, includes Vekt</h3><p>One purchase, yours to keep. A Vekt Pro licence unlocks both Vekt and Vekt Pro.</p></dd></div>
-          <div><dt class="label">Activation</dt><dd><h3>Offline, by key file</h3><p>Vekt Pro activates with a licence key file. No account. Vekt Pro never connects to the internet.</p><p>One activation unlocks both: apply your Vekt Pro key file in either plugin.</p></dd></div>
+          <div><dt class="label">License</dt><dd><h3>Perpetual, includes Vekt</h3><p>One purchase, yours to keep. A Vekt Pro license unlocks both Vekt and Vekt Pro.</p></dd></div>
+          <div><dt class="label">Activation</dt><dd><h3>Offline, by key file</h3><p>Vekt Pro activates with a license key file. No account. Vekt Pro never connects to the internet.</p><p>One activation unlocks both: apply your Vekt Pro key file in either plugin.</p></dd></div>
           <div id="refunds"><dt class="label">Guarantee</dt><dd><h3>30 days, money back.</h3><p>Use Vekt Pro in your own sessions for 30 days. If it isn't for you, email us within those 30 days for a full refund.</p><p><a href="/refunds/">Refund policy</a></p></dd></div>
           <div><dt class="label">Checkout</dt><dd><h3>Third-party store</h3><p>Checkout is handled by a third-party store.</p></dd></div>
         </dl>
 
-        <ProBuyKey wrapper="purchase" id="buy-pro" priceLabel="Vekt Pro, perpetual licence" refundHref="/refunds/" />
+        <ProBuyKey wrapper="purchase" id="buy-pro" priceLabel="Vekt Pro, perpetual license" refundHref="/refunds/" />
       </div>
     </div>
   </Section>

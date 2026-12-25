@@ -11,7 +11,7 @@ import ProBuyKey from '../components/ProBuyKey.astro';
 import ProHardwareHero from '../components/ProHardwareHero.astro';
 import { pro, proLinked } from '../lib/pro-launch';
 
-/* Vekt Pro sits beside Vekt as a peer (one family: Vekt the level meter, Vekt Pro the delivery meter, whose licence
+/* Vekt Pro sits beside Vekt as a peer (one family: Vekt the level meter, Vekt Pro the delivery meter, whose license
    includes Vekt). Its launch state comes from pro-launch.ts, so "Coming soon" flips to Buy with PRO_RELEASED and a
    checkout URL. The still is the Pro page's hero still (the real face), lazy-loaded, following the finish picker through
    Base.astro's {slug} image sync; no motion here. Hidden while the Pro page is unlinked (a quiet review URL). */
@@ -31,7 +31,7 @@ const idx = () => String(++n).padStart(2, '0');
     <div class="wrap grid">
       <Signature as="p" draw />
       <EmblemMoment />
-      <h1 class="statement">Alkaloid Audio is a boutique audio software house <span class="dim">building deeply-modelled instruments, and the engines and effects behind them.</span></h1>
+      <h1 class="statement">Alkaloid Audio is a boutique audio software house <span class="dim">building deeply-modeled instruments, and the engines and effects behind them.</span></h1>
     </div>
   </section>
 
@@ -49,7 +49,7 @@ const idx = () => String(++n).padStart(2, '0');
           <div><dt class="label">Trim</dt><dd class="readout">−60 to +12 dB, automatable</dd></div>
           <div><dt class="label">Finishes</dt><dd>Six curated themes, every element adjustable</dd></div>
           <div><dt class="label">Formats</dt><dd class="readout">VST3 / AU / Standalone</dd></div>
-          <div><dt class="label">Licence</dt><dd>Perpetual, offline key file</dd></div>
+          <div><dt class="label">License</dt><dd>Perpetual, offline key file</dd></div>
         </dl>
 
         <BuyKey refundHref="/refunds/" />
@@ -66,7 +66,7 @@ const idx = () => String(++n).padStart(2, '0');
       <div class="feature-text">
         <p class="pro-mark"><VektLogo /><span class="pro-word">Pro</span></p>
         <p class="lede">The meter you deliver with.</p>
-        <p class="body">Vekt Pro is a loudness, dynamics and stereo analysis meter for mixing, mastering and delivery. Integrated, short-term and momentary loudness, loudness range and true peak, with loudness, true peak and Dynamics Fit read against the delivery target you choose. A loudness history, a goniometer and a spectrum analyser fold out beside the meter. A Vekt Pro licence includes Vekt.</p>
+        <p class="body">Vekt Pro is a loudness, dynamics and stereo analysis meter for mixing, mastering and delivery. Integrated, short-term and momentary loudness, loudness range and true peak, with loudness, true peak and Dynamics Fit read against the delivery target you choose. A loudness history, a goniometer and a spectrum analyzer fold out beside the meter. A Vekt Pro license includes Vekt.</p>
 
         <dl class="facts">
           <div><dt class="label">Reads</dt><dd>Integrated, short-term and momentary loudness, loudness range, true peak per channel, PLR, PSR, dynamic range</dd></div>
@@ -74,7 +74,7 @@ const idx = () => String(++n).padStart(2, '0');
           <div><dt class="label">Views</dt><dd>Loudness history, stereo, spectrum</dd></div>
           <div><dt class="label">Files</dt><dd>File analysis, one-page loudness report</dd></div>
           {pro.formats && <div><dt class="label">Formats</dt><dd class="readout">{pro.formats.join(' / ')}</dd></div>}
-          <div><dt class="label">Licence</dt><dd>Perpetual, offline key file, includes Vekt</dd></div>
+          <div><dt class="label">License</dt><dd>Perpetual, offline key file, includes Vekt</dd></div>
         </dl>
 
         <ProBuyKey refundHref="/refunds/" />

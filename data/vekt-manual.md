@@ -15,7 +15,7 @@ It is built to be trusted: every number on the face is a real, standards-based m
 audio, not a decorative animation (see §9, Accuracy). Where a busy analysis dashboard shows you everything at
 once, Vekt shows you the handful of readings you actually ride while you mix, laid out like a piece of studio
 gear: twin L/R ladders with peak-hold, a latched peak readout for each channel, a dedicated dynamic-range meter
-in the centre, a real output trim fader, and a stereo correlation strip.
+in the center, a real output trim fader, and a stereo correlation strip.
 
 It is also built to be looked at. Six curated themes each dress the instrument in their own finish, and every
 part of the look can be tuned to taste (§7). The chassis finishes, the TRIM fader and the VEKT wordmark are
@@ -43,7 +43,7 @@ Installing and activating Vekt are covered in §14.
 2. **Read the face.** The two tall ladders are your left and right channels. They ride up into amber and
    red as level approaches full scale, and each holds a small marker at its recent peak. Above each ladder
    sits that channel's highest peak so far (the **L PEAK** / **R PEAK** windows). Under each ladder you get
-   **RMS** (how loud it feels) and **TP** (true peak). The centre meter is **DYNAMIC RANGE**, with **PLR**
+   **RMS** (how loud it feels) and **TP** (true peak). The center meter is **DYNAMIC RANGE**, with **PLR**
    and **PSR** beneath it. The strip along the bottom of the meter enclosure is stereo **correlation**.
 3. **Set your level with TRIM.** The fader on the left is a real output gain. Drag it to trim the signal up
    or down, or click its track to jump there; double-click to return it to 0 dB. (By default the meters read the trimmed signal; see §4 if
@@ -51,7 +51,7 @@ Installing and activating Vekt are covered in §14.
 4. **Clear the meter with RESET.** The peak windows and clip lamps latch so you never miss an overshoot, and
    they stay latched even if you close and reopen the Vekt window. Press **RESET** to start a fresh reading. (Clicking a clip lamp clears just the clip lamps.)
 5. **Make it yours.** Click the Alkaloid emblem at the top-right of the face to open the settings menu: themes,
-   finishes, and the meter's behaviour (§7).
+   finishes, and the meter's behavior (§7).
 
 That is the whole workflow. Everything else on this page is detail you can reach for when you want it.
 
@@ -89,7 +89,7 @@ a short explanation of what it measures appears.
 ### The L/R level ladders (with peak-hold and clip lamp)
 
 The two ladders are your left and right channel levels, drawn as a segmented column that fills from the
-bottom. The colour ramp is deliberate, not decorative: on the Classic palette, **green** is safe headroom
+bottom. The color ramp is deliberate, not decorative: on the Classic palette, **green** is safe headroom
 (up to about −18 dBFS), **yellow** is caution (around −9), **amber** is getting close (around −3), and **red**
 is at full scale (0 dBFS). The other meter palettes (§7) change the hues but keep those same stops, so the
 meaning never moves. The ladder follows the sample peak like a real peak-program meter: it rises instantly,
@@ -110,7 +110,7 @@ average.
   clear it, so a single overshoot never slips past you, and the CLIP caption brightens too. The latch is held
   by the plugin itself, so closing and reopening the Vekt window does not clear it. Click either clip lamp (or
   either CLIP caption) to clear both channels, or press **RESET**. The clip threshold, the
-  latch behaviour, and the lamp's look are all adjustable (§7).
+  latch behavior, and the lamp's look are all adjustable (§7).
 
 ### L PEAK / R PEAK
 
@@ -139,13 +139,13 @@ analog waveform between those samples, the real signal can rise *higher* than an
 **inter-sample peak**. That means a track that never quite touches 0 dBFS on the sample meter can still
 overshoot and distort on playback or after encoding. True peak reconstructs the waveform to catch those
 inter-sample overs, so **TP is the figure you keep under your delivery ceiling** (commonly −1 dBTP). The TP
-value is printed in the normal readout colour, turns amber from −3 to −1 dBTP as it nears that common
+value is printed in the normal readout color, turns amber from −3 to −1 dBTP as it nears that common
 ceiling, and red once it crosses −1 dBTP, so you can see at a glance when you're close and when you're over. You can trade a little CPU for more precision with the
 True-peak quality setting (§7).
 
 ### Dynamic Range (DR)
 
-The centre meter is **DYNAMIC RANGE**, shown as a headline number (for example `10.4`) over twin
+The center meter is **DYNAMIC RANGE**, shown as a headline number (for example `10.4`) over twin
 per-channel rails on a dedicated 0 to 24 dB scale: the left rail is your left channel's DR, the right rail
 your right, and the big number is their average. It reads on its own dynamics scale rather than being
 borrowed onto a level ladder, so the position is honest.
@@ -153,7 +153,7 @@ borrowed onto a level ladder, so the position is honest.
 DR is the well-known **TT / Pleasurize** crest measurement: the "DR8", "DR14" figure the loudness-war
 community uses. It is a robust read of how much dynamic contrast your material actually has: a high DR
 means lots of light-and-shade, a low DR means the material is squashed and dense. It is deliberately built
-to be stable: it measures in 3-second blocks and looks at the loudest portion of the programme rather than
+to be stable: it measures in 3-second blocks and looks at the loudest portion of the program rather than
 one stray transient. It needs about 6 seconds of audio before it reads (until then the number shows `--`),
 and then it settles as the music plays. DR is cumulative: it describes everything Vekt has heard since the
 last reset, quiet stretches included, so for a clean figure on one song or section, press **RESET** and then
@@ -168,7 +168,7 @@ dynamic window you like to work in; it is shown by default at 8 to 14 dB.
 
 Under the DR meter sit two crest readings that answer different questions:
 
-- **PLR: Peak-to-Loudness Ratio.** The whole programme's dynamic headroom: its highest true peak minus its
+- **PLR: Peak-to-Loudness Ratio.** The whole program's dynamic headroom: its highest true peak minus its
   integrated loudness since the last reset. A high PLR means the material is punchy and dynamic across the
   whole piece; a low PLR means it's dense and loud throughout. Read PLR to judge the *macro* dynamics of the
   finished thing.
@@ -179,7 +179,7 @@ Under the DR meter sit two crest readings that answer different questions:
   real time.
 
 Used together: PLR tells you where the whole mix sits, PSR tells you what a move you're making right now is
-doing to the dynamics. While the Preferred DR zone is shown, both numbers are coloured against it (§7).
+doing to the dynamics. While the Preferred DR zone is shown, both numbers are colored against it (§7).
 
 Both read `--` until Vekt has heard enough audio to measure loudness (PSR needs about 3 seconds), and PSR
 returns to `--` after a few seconds of digital silence. PLR, like DR, accumulates from the last reset (for the
@@ -202,7 +202,7 @@ smoothed, so moving the fader never clicks.
   at a glance how far from unity you are.
 - **Fine adjust.** The value reads out to 0.1 dB in a lens below the fader (with a + sign for boost), and
   that readout is a **fine-adjust handle** (the pointer changes to an up/down arrow over it): drag it up or down for precise sub-0.1 dB nudges (a slower, finer control than the cap's full
-  throw, for dialling in an exact trim), and double-click it to reset to 0 dB just like the cap. You can
+  throw, for dialing in an exact trim), and double-click it to reset to 0 dB just like the cap. You can
   also **hold Shift while dragging the cap** for the same fine resolution, the standard fine-adjust gesture,
   so it works the way you'd expect from any DAW.
 - **Hover tip.** Hover over the **TRIM** label at the top of the fader for about a second for a short
@@ -223,7 +223,7 @@ input; Post-Trim meters the trimmed output. Either way, TRIM still changes the a
 ## 5. Correlation and stereo
 
 The strip along the bottom of the meter enclosure is a **phase-correlation meter**: a precision trough
-with a sliding carriage on a calibrated track marked −1 at the left and +1 at the right, with a centre datum
+with a sliding carriage on a calibrated track marked −1 at the left and +1 at the right, with a center datum
 at zero, and a recessed value lens showing the signed number. It reads the phase relationship between your
 left and right channels:
 
@@ -292,7 +292,7 @@ a booming low end the same as a presence-region vocal, even though they don't so
 
 ### LUFS: measuring loudness the way people hear it
 
-**LUFS (Loudness Units relative to Full Scale)** is the modern, standardised answer, defined by
+**LUFS (Loudness Units relative to Full Scale)** is the modern, standardized answer, defined by
 **ITU-R BS.1770** and **EBU R128**. It improves on RMS in two ways that matter:
 
 - **It's frequency-weighted.** Before measuring, the signal is passed through a *K-weighting* filter that
@@ -304,10 +304,10 @@ a booming low end the same as a presence-region vocal, even though they don't so
 LUFS is measured over three time windows, each answering a different question: **Momentary** (about the
 last 400 ms: the instantaneous "how loud right now"), **Short-term** (about the last 3 seconds: the
 loudness of the current passage, the working number while you mix), and **Integrated** (the whole
-programme: the single delivery number). One **LU** (Loudness Unit) equals one dB, so you can reason about
+program: the single delivery number). One **LU** (Loudness Unit) equals one dB, so you can reason about
 loudness differences in familiar terms.
 
-Why this matters in practice: **streaming platforms normalise by loudness, not by peak.** Spotify, Apple
+Why this matters in practice: **streaming platforms normalize by loudness, not by peak.** Spotify, Apple
 Music, YouTube, and others measure your integrated loudness and turn it up or down toward a target (around
 −14 LUFS for many streaming services, −16 for some, −23 for broadcast). Mastering far louder than the
 target no longer wins you loudness on playback: the platform simply turns it back down, and you've spent
@@ -350,9 +350,9 @@ Because these are all *differences* between two levels, they don't change if you
 thing up or down, which is exactly why they're better than raw RMS for judging "how squashed is this."
 Vekt shows three of them:
 
-- **PLR (Peak-to-Loudness Ratio)**: the whole programme's crest: its true peak minus its integrated
+- **PLR (Peak-to-Loudness Ratio)**: the whole program's crest: its true peak minus its integrated
   loudness. It tells you how much dynamic headroom the finished master has, and (usefully) roughly how
-  much a loudness-normalising platform will turn it down before it hits its own ceiling. High PLR = open
+  much a loudness-normalizing platform will turn it down before it hits its own ceiling. High PLR = open
   and dynamic; low PLR = dense and loud throughout.
 - **PSR (Peak-to-Short-term Ratio)**: the *live, local* crest: the recent true peak minus the loudness of
   the passage playing right now. This is the one to watch **while you work**: as you push a compressor or
@@ -371,7 +371,7 @@ Vekt shows three of them:
 A stereo signal is two channels, left and right. **Correlation** measures the *phase relationship* between
 them on a scale from **−1 to +1**:
 
-- **+1**: the channels are identical (or nearly so). This is *mono*: all the energy is in the centre.
+- **+1**: the channels are identical (or nearly so). This is *mono*: all the energy is in the center.
 - **0**: the channels are unrelated (decorrelated). This is a *wide, spacious* stereo image, and it's
   perfectly healthy for a full mix.
 - **−1**: the channels are *anti-phase*: one is the inverse of the other.
@@ -392,10 +392,10 @@ correlation is worth fixing. This is why a phase-correlation meter belongs on ev
 ## 7. Settings (the settings menu)
 
 Click the **Alkaloid emblem** at the top-right of the face to open the settings menu. It holds every
-preference. **All of these are display and behaviour preferences: none of them ever change your audio**
+preference. **All of these are display and behavior preferences: none of them ever change your audio**
 (TRIM is the only control that touches level, and it lives on the face, not in this menu). The defaults are
 chosen to be sensible, so most users never need to open this menu at all. Reach for it when you want to tune
-the meter's feel or look to taste. The menu's last line, greyed out, shows which version you are running (for
+the meter's feel or look to taste. The menu's last line, grayed out, shows which version you are running (for
 example **Vekt 1.0.0 · Alkaloid Audio**); quote it if you ever contact support.
 
 ![The Vekt settings menu and its Appearance submenu](manual-figures/vekt-settings-menu.png)
@@ -419,14 +419,14 @@ by where on the instrument they act: **METERS**, **TRIM FADER** and **CHASSIS**.
   - **Deep Ocean** (the first-launch theme): midnight leather chassis, sapphire glass, cool meter palette,
     fine segments.
   - **Steel Industrial**: brushed gunmetal chassis, warm meter palette, Diamond peak marker,
-    machined-graphite buttons, aluminium fader.
+    machined-graphite buttons, aluminum fader.
   - **Ultraviolet**: brushed onyx chassis, amethyst glass.
   - **Black & White**: graphite leather chassis, white-hot clip lamp, Wedge peak marker, classic fader cap.
   - **Cyber Jade Circuit**: veined quartz chassis, emerald glass.
   - **Art Deco**: forest green wood chassis, topaz glass, brass buttons, champagne fader.
 
   The semantics stay fixed no matter the theme (the green→red level ramp, the clip red, the correlation
-  colours), so a re-skin can never misrepresent a reading. The current theme is ticked in the list.
+  colors), so a re-skin can never misrepresent a reading. The current theme is ticked in the list.
 
 ![The Vekt face in each of the six themes](manual-figures/vekt-themes.png)
 
@@ -461,19 +461,19 @@ by where on the instrument they act: **METERS**, **TRIM FADER** and **CHASSIS**.
 
 *The same moment just after a peak: Precision LED cells go dark at once; Phosphor cells fade.*
 
-- **Meter palette**: the colour ramp the lit ladder cells draw in: **Classic** (baseline: the familiar
+- **Meter palette**: the color ramp the lit ladder cells draw in: **Classic** (baseline: the familiar
   green→yellow→amber→red), **Warm**, **Cool**, or **Colorblind-safe**. Every palette keeps the *same* level
   meaning at the *same* dB stops (safe → caution → close → full scale); only the hues change, so a
-  re-coloured meter never misrepresents a level and a clip always reads as a clip. Colour only; it never
+  re-colored meter never misrepresents a level and a clip always reads as a clip. Color only; it never
   moves a reading.
 - **Meter bezel**: the structural metal of the tiny lip that frames each meter well (L / DR / R, one
   choice for all three): **Black Oxide** (baseline: the quietest near-black hardware), **Dark Nickel** (a
   crisper machined edge), **Champagne Alloy** (an extremely muted warm accent, never a gold border). It
   touches only the perimeter lip, never the LEDs or numbers.
-- **Scale ticks**: the dB scale detail beside the numerals on the L/R ladders: **Minimal** (labelled
+- **Scale ticks**: the dB scale detail beside the numerals on the L/R ladders: **Minimal** (labeled
   numerals only) or **Calibrated** (baseline: the same numerals plus a low-contrast tick rail with 6 dB
   majors, 3 dB intermediates, and 1 dB minors near the top). A read-out preference; it can't move a value.
-- **Segment density**: how finely the LED ladders (L / DR / R) quantise the same measured level into
+- **Segment density**: how finely the LED ladders (L / DR / R) quantize the same measured level into
   cells: **Standard** (baseline), **Fine** (smaller, more cells: a higher-resolution clinical read), or
   **Coarse** (taller, fewer cells: a chunky classic-hardware feel). Display resolution only; the measured
   value, peak markers, and scale numerals are unaffected.
@@ -498,10 +498,10 @@ by where on the instrument they act: **METERS**, **TRIM FADER** and **CHASSIS**.
 
 *The TRIM fader in each handle and material.*
 
-- **Fader bay shade**: the greyish-black of the **TRIM fader bay only** (its recessed face, the outer
+- **Fader bay shade**: the grayish-black of the **TRIM fader bay only** (its recessed face, the outer
   rim/cut, and the theme-tinted radius line; never the slot, cap, scale, or the meter enclosure): **Cool**
   (baseline: the established cool near-black), **Neutral**, **Graphite**, **Black**. Each step shifts the
-  bay off its cool blue toward neutral grey and darker toward black.
+  bay off its cool blue toward neutral gray and darker toward black.
 - **Group elevation (fader bay)**: makes the TRIM fader bay read as a slightly **raised** group off the dark
   floor: **Off** (baseline), **Low**, **Med**, **High**. It adds a soft cast shadow and a brighter top edge
   (the face stays dark): barely-there dimensionality at the low stops, clearer at High.
@@ -515,7 +515,7 @@ by where on the instrument they act: **METERS**, **TRIM FADER** and **CHASSIS**.
   vertically-brushed near-black metal), **Graphite Leather** (a neutral black leather), **Midnight Leather** (a
   cool blue-tinted leather) and **Forest Green Wood** (a deep forest-green painted wood). A
   whisper of texture, not a photograph.
-- **Enclosure shade**: the same greyish-black shift as **Fader bay shade** (under TRIM FADER), for the **big
+- **Enclosure shade**: the same grayish-black shift as **Fader bay shade** (under TRIM FADER), for the **big
   meter enclosure** (the recessed bay behind the L / DR / R
   ladders): its face gradient, outer cut, shelf ledge, theme-tinted border line, and catchlight. Same four
   stops (**Cool** baseline, **Neutral**, **Graphite**, **Black**), independent of the fader-bay control.
@@ -531,11 +531,11 @@ by where on the instrument they act: **METERS**, **TRIM FADER** and **CHASSIS**.
 
 *Every Appearance submenu, shown on the Steel Industrial theme.*
 
-### Meter behaviour
+### Meter behavior
 
-![The behaviour submenus](manual-figures/vekt-behaviour-submenus.png)
+![The behavior submenus](manual-figures/vekt-behaviour-submenus.png)
 
-*The behaviour submenus at their defaults (ticked).*
+*The behavior submenus at their defaults (ticked).*
 
 - **Ballistics**: **Fast / Standard / Slow.** How quickly the ladders and peak-hold markers fall back after
   a peak (the rise is always instant). Fast falls about 1.8 times quicker than Standard, for catching
@@ -627,25 +627,25 @@ they govern.
 
 *The four Preferred DR region styles on the same frame (zone 8 to 14 dB).*
 
-When a region is shown, the **PLR and PSR readouts colour themselves against it: green inside the window,
+When a region is shown, the **PLR and PSR readouts color themselves against it: green inside the window,
 amber outside**, so the in / above / below verdict reads off the number too, not only the zone position
-(each judged independently; with the region hidden they return to the normal readout colour). This is colour
-only; the measured value never changes, and RMS and TP keep their own colours.
+(each judged independently; with the region hidden they return to the normal readout color). This is color
+only; the measured value never changes, and RMS and TP keep their own colors.
 
 ### The header and brand marks
 
 The **VEKT** wordmark at the top of the face is rendered in 3D, and its finish is fixed: it never follows the
-theme or the peak-glass colour, so the brand always looks the same however you skin the meters. The same goes
+theme or the peak-glass color, so the brand always looks the same however you skin the meters. The same goes
 for the **Alkaloid** emblem (top-right: an engraved house mark, which also opens the settings menu) and the
 **Alkaloid Audio** signature engraved in the lower-left corner of the meter enclosure, both in neutral silver.
-Only the *functional* surfaces take the theme's accent colour: the DR readout and rails, and the TRIM
+Only the *functional* surfaces take the theme's accent color: the DR readout and rails, and the TRIM
 fader's scale. (The TRIM fader also sits in a subtly recessed instrument channel; purely a depth cue, nothing
 to set.)
 
 ### The default look
 
 Every option in this menu is user-selectable, but Vekt ships with a deliberate, lively, hardware-feeling
-personality out of the box, so it reads as pro gear the moment you load it. The *behaviour* out of the box is
+personality out of the box, so it reads as pro gear the moment you load it. The *behavior* out of the box is
 **Fast** ballistics, a **Short** peak-hold, **600 ms** RMS integration, **4x (Standard)** true-peak quality, a
 **0.0 dBFS** latching clip lamp, **Light** correlation smoothing, **Post-Trim** metering, and a RESET that
 **clears everything**: a snappy, hardware-feeling meter from the start. The SCALE starts on **STANDARD**.
@@ -678,8 +678,8 @@ The two kinds of setting are remembered a little differently:
   back intact. Nothing is lost by exploring other themes. If you want a theme back to its shipped look, choose
   **Reset appearance to theme** at the bottom of the Appearance submenu; it clears just that theme's overrides
   and snaps it back to its curated look (it never touches your other themes). None of this changes what a
-  meter *means*: the level ramp, clip red, and correlation colours stay fixed no matter how you skin it.
-- **Behaviour is remembered globally.** The functional settings (ballistics, peak-hold time, clip threshold
+  meter *means*: the level ramp, clip red, and correlation colors stay fixed no matter how you skin it.
+- **Behavior is remembered globally.** The functional settings (ballistics, peak-hold time, clip threshold
   and latch mode, RMS integration, correlation smoothing and minimum-hold, true-peak quality, meter tap, and
   the reset scope) are single global values that apply on every theme, so your working feel follows you
   everywhere.
@@ -733,7 +733,7 @@ Two hardware buttons sit below the meter enclosure: **RESET** on the left, **SCA
 
   Click the body of the SCALE button to cycle through all six modes (STANDARD, FOCUS, LOW, K-20, K-14, K-12,
   then back to STANDARD), or click the chevron at its right end to pick one from a menu (which lists the three
-  dBFS windows, then the three K-System scales, each labelled with its reference, such as "K-20 (0 = -20 dBFS)"). Your choice is
+  dBFS windows, then the three K-System scales, each labeled with its reference, such as "K-20 (0 = -20 dBFS)"). Your choice is
   remembered, so Vekt reopens on the scale you last used.
 
 ![The left ladder in each SCALE mode, and the SCALE menu](manual-figures/vekt-scale-modes.png)
@@ -758,7 +758,7 @@ standard's tolerance, not merely "looks right":
 
 The accuracy certificate lists **65 published test cases: 60 pass, 0 fail, 5 deferred**. Deferred cases are
 not measured and are never counted as passes: one is a 5.0 surround case (out of scope for a stereo meter) and
-four need EBU programme recordings whose licence forbids commercial use. On real program material, Vekt is also
+four need EBU program recordings whose license forbids commercial use. On real program material, Vekt is also
 cross-checked against libebur128, the reference open-source loudness implementation: integrated loudness and
 loudness range agree to 0.000 LU, and true peak within 0.11 dB.
 
@@ -788,25 +788,25 @@ published in the Vekt accuracy certificate.
   samples, higher than any single sample. Invisible to a plain sample meter; caught by true peak.
 - **dBTP (decibels true peak)**: the real peak of the reconstructed waveform, including inter-sample
   peaks. The number you keep under your delivery ceiling (commonly −1 dBTP).
-- **LUFS (Loudness Units relative to Full Scale)**: the standardised, frequency-weighted, gated measure
-  of perceived loudness (ITU-R BS.1770 / EBU R128). What streaming and broadcast normalise to. (Vekt uses it
+- **LUFS (Loudness Units relative to Full Scale)**: the standardized, frequency-weighted, gated measure
+  of perceived loudness (ITU-R BS.1770 / EBU R128). What streaming and broadcast normalize to. (Vekt uses it
   internally for PLR and PSR; it does not display a LUFS number.)
 - **LU (Loudness Unit)**: the unit of loudness *difference*; 1 LU = 1 dB.
 - **K-weighting**: the frequency filter applied before a LUFS measurement, approximating the ear's
   sensitivity so the reading tracks perceived loudness rather than raw energy.
 - **Momentary / Short-term / Integrated**: the three LUFS time windows: about 400 ms (instantaneous),
-  about 3 s (the current passage), and the whole programme (the single delivery number).
+  about 3 s (the current passage), and the whole program (the single delivery number).
 - **Crest**: peak minus average level. The core of every "dynamics" reading: wide crest = punchy, narrow
   crest = dense/limited. Unchanged by turning the whole signal up or down.
-- **PLR (Peak-to-Loudness Ratio)**: true peak minus overall (integrated) loudness. The whole programme's
+- **PLR (Peak-to-Loudness Ratio)**: true peak minus overall (integrated) loudness. The whole program's
   dynamic headroom; higher reads punchier.
 - **PSR (Peak-to-Short-term Ratio)**: true peak minus the current passage's loudness. How dynamic *this
   moment* is; it falls as a section is compressed or limited, so it's the live "am I over-compressing?"
   reading.
-- **DR (Dynamic Range, TT / Pleasurize)**: a robust, repeatable crest measure of a programme's dynamic
+- **DR (Dynamic Range, TT / Pleasurize)**: a robust, repeatable crest measure of a program's dynamic
   contrast. The "DR8 / DR14" figure.
 - **Correlation**: the phase relationship between left and right, from +1 (in phase / mono) through 0
-  (wide stereo) to −1 (anti-phase, at risk of cancelling in mono).
+  (wide stereo) to −1 (anti-phase, at risk of canceling in mono).
 - **K-System (K-20 / K-14 / K-12)**: Bob Katz's metering scales, which renumber the meter so "0" sits at a
   chosen monitoring reference (−20 / −14 / −12 dBFS) with that much headroom to full scale. A display
   reference for calibrated monitoring, not a change to the measurement.
@@ -930,7 +930,7 @@ mono or stereo tracks (§12). If it does not appear, rescan your plug-ins.
 
 ### Activating
 
-Vekt activates offline with a licence key file. There is no account, and the plugin needs no internet connection
+Vekt activates offline with a license key file. There is no account, and the plugin needs no internet connection
 to activate.
 
 1. Your key file comes with your purchase email.
@@ -943,6 +943,6 @@ to activate.
 *The unlock screen.*
 
 One activation unlocks every copy of Vekt on that Mac, in every format: VST3, AU and the standalone app. The
-licence is stored in **~/Library/Application Support/Alkaloid Audio/Vekt.license**, never in a project or
+license is stored in **~/Library/Application Support/Alkaloid Audio/Vekt.license**, never in a project or
 preset. (Your preferences live in a different folder; see §13.) Until Vekt is unlocked, audio passes through
 untouched and nothing is metered.

@@ -21,7 +21,7 @@ const DEMO_HOW_NOTE = true;
     <summary>More</summary>
     <p>The meter runs on your browser's audio thread and sends this page only its readings, 30 times a second. The page loads its files from this site and makes no other requests.</p>
     <p>The check runs test signals, real recordings and a scripted session through the browser build and a native build of the same code, then compares every reading, to the last bit. The browser build does the arithmetic exactly as written, with no shortcuts, so the two can match exactly.</p>
-    {pro && <p>The one exception is the spectrum curve: the browser computes two of the analyser's setup tables (its window shape and a few band edges) with its own maths library, so a few values in the last decimal places differ. The largest difference is a few ten-thousandths of a dB, far below the 0.1 dB the page shows.</p>}
+    {pro && <p>The one exception is the spectrum curve: the browser computes two of the analyzer's setup tables (its window shape and a few band edges) with its own math library, so a few values in the last decimal places differ. The largest difference is a few ten-thousandths of a dB, far below the 0.1 dB the page shows.</p>}
     {pro && <p>A few parts of the plugin depend on its audio framework and cannot run in a browser as they are: how it feeds the history and the stereo and spectrum views. Those are restated line for line, and a check fails if the plugin's version of any of those lines changes.</p>}
   </details>
 </aside>}

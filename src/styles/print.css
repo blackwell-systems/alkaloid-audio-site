@@ -111,7 +111,7 @@
   .aside a[href^="http"]::after { content: " (" attr(href) ")"; color: var(--muted); font-family: var(--mono); font-size: 0.9em; word-break: break-all; }
   .lamp, .lamp.off { background: none; box-shadow: inset 0 0 0 1px var(--muted); }
 
-  /* ---------- tables: the catalogue style, whole rows, header repeated on each page ---------- */
+  /* ---------- tables: the catalog style, whole rows, header repeated on each page ---------- */
   .prose-scroll { overflow: visible; }
   .cat { display: table !important; width: 100% !important; font-size: 8.5pt; }
   .cat thead { display: table-header-group !important; }

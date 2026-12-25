@@ -10,7 +10,7 @@ interface Props {
   refundHref: string;
   note?: string;
 }
-const { wrapper = 'buy', id, priceLabel = 'Perpetual licence', refundHref, note = '30-day money-back guarantee.' } = Astro.props;
+const { wrapper = 'buy', id, priceLabel = 'Perpetual license', refundHref, note = '30-day money-back guarantee.' } = Astro.props;
 import { proPricing, proCurrentPrice } from '../lib/pricing-pro';
 import { pro, proBuyable } from '../lib/pro-launch';
 const label = proPricing.launchActive ? `Launch price · ${priceLabel}` : priceLabel;

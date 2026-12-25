@@ -1,7 +1,7 @@
 ---
 /* Vekt Pro, live in the page, on its REAL face: stills of the plugin's own face (rendered by the plugin's face code),
    with Vekt Pro's measurements (WebAssembly, in an AudioWorklet) drawn onto them at the face's recorded positions, in
-   its fonts and colours. Everything is local: the demo clip is a static file, a dropped file is played from a local
+   its fonts and colors. Everything is local: the demo clip is a static file, a dropped file is played from a local
    object URL, and only the readings move between the audio thread and the page. No request leaves this site.
 
    Lazy by design: the HTML and CSS ship with the page; the controller (/vekt-pro-live/vektpro-live.js) and the face
@@ -31,11 +31,11 @@ const { demoName = 'Demo track' } = Astro.props;
 
   <figure class="vp-figure">
     <div class="vp-face" data-vp-face>
-      <canvas class="vp-c0" role="img" aria-label="Vekt Pro's face, live: Dynamics Fit and integrated loudness against the target, the TRIM fader, the left and right level ladders around the centre meter, the momentary, short-term, loudness range, true peak, PLR and PSR readouts, and the analysis pane with the loudness history, stereo or spectrum view."></canvas>
+      <canvas class="vp-c0" role="img" aria-label="Vekt Pro's face, live: Dynamics Fit and integrated loudness against the target, the TRIM fader, the left and right level ladders around the center meter, the momentary, short-term, loudness range, true peak, PLR and PSR readouts, and the analysis pane with the loudness history, stereo or spectrum view."></canvas>
       <canvas class="vp-c1" aria-hidden="true"></canvas>
       <input class="vp-sr" type="range" min="-60" max="12" step="0.1" value="0" aria-label="TRIM, in dB" aria-valuetext="0.0 dB" data-vp-trim>
     </div>
-    <figcaption class="vp-note label">Live on the face: the views, the history window, the target, RESET and TRIM. RUN, AUTO, SCALE, the units and the analyser settings are available in the plugin.</figcaption>
+    <figcaption class="vp-note label">Live on the face: the views, the history window, the target, RESET and TRIM. RUN, AUTO, SCALE, the units and the analyzer settings are available in the plugin.</figcaption>
   </figure>
   <p class="vp-sr" data-vp-sr>Press Play the demo, or choose an audio file, to start measuring.</p>
 
@@ -96,7 +96,7 @@ const { demoName = 'Demo track' } = Astro.props;
   .vp-drop-sub { color: var(--muted); font-size: var(--t-sm); }
   .vp-status { grid-column: 1 / -1; min-height: 1.45em; color: var(--value); }
 
-  /* the face: the plugin's own chassis colour around it, like the plugin window */
+  /* the face: the plugin's own chassis color around it, like the plugin window */
   .vp-figure { margin: 0; }
   .vp-face { position: relative; border-radius: 10px; overflow: hidden; background: #0b1015; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.85), 0 18px 40px -14px rgba(0, 0, 0, 0.85); }
   .vp-face canvas { display: block; width: 100%; height: auto; }

@@ -45,7 +45,7 @@ export const pro = {
   /** the public Vekt Pro manual and certificate pages, once they exist (they also join the product bar) */
   manualHref: '/vekt-pro/manual/' as string | null,   // the Pro manual page (pro-manual's site patch)
   certificateHref: '/vekt-pro/accuracy/' as string | null,   // the Pro certificate page (data/accuracy-certificate-pro.md)
-  /** Real stills of the Pro face (tools/gen/vekt-pro-shots.sh: the real face fed programme audio, never a mock-up).
+  /** Real stills of the Pro face (tools/gen/vekt-pro-shots.sh: the real face fed program audio, never a mock-up).
       `{slug}` is the theme slug: the hero follows the site's finish picker. Files: <base>-1x/-2x .avif/.webp.
       null = no image slot. */
   heroImage: {

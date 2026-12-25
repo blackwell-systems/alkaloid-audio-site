@@ -1,5 +1,5 @@
 /* The six Vekt themes, in the product's own order. The ONE place theme names, chassis finishes and faces
-   live; their colour tokens live in src/styles/global.css (:root = Deep Ocean, the default;
+   live; their color tokens live in src/styles/global.css (:root = Deep Ocean, the default;
    :root[data-vekt-theme="<slug>"] for the rest). The visitor's choice is stored under STORAGE_KEY and
    applied before first paint by the head script in src/layouts/Base.astro. */
 export interface VektTheme {

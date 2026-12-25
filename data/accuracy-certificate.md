@@ -22,8 +22,8 @@ Each **✅ PASS** row is a published test signal synthesized by the automated te
 expected value within the stated tolerance. **⏸ DEFERRED** rows are named cases that are NOT measured here —
 they are listed only so the certificate is complete against the full published table (never silently dropped),
 and are **never counted as passes**: 3341 #6 is N/A by design (Vekt is a stereo product; 5.0 surround is out
-of scope), and 3341 #7/#8 + 3342 #5/#6 need the official EBU authentic-programme WAVs, whose licence forbids commercial
-use and redistribution, so they are permanently deferred. Real-programme accuracy is covered instead by a cross-check
+of scope), and 3341 #7/#8 + 3342 #5/#6 need the official EBU authentic-programme WAVs, whose license forbids commercial
+use and redistribution, so they are permanently deferred. Real-program accuracy is covered instead by a cross-check
 against libebur128 (the MIT reference implementation): integrated loudness and LRA agree to 0.000 LU, true peak within
 0.11 dB.
 
@@ -37,8 +37,8 @@ against libebur128 (the MIT reference implementation): integrated loudness and L
 | EBU 3341 #4 | 10 s -72 / 10 s -36 / 60 s -23 / 10 s -36 / 10 s -72 dBFS | -23.0 LUFS | -23.014 | +/-0.1 LU | ✅ PASS |
 | EBU 3341 #5 | 20 s -26 / 20.1 s -20 / 20 s -26 dBFS | -23.0 LUFS | -22.979 | +/-0.1 LU | ✅ PASS |
 | EBU 3341 #6 | 5.0-channel 1 kHz (L/R -28, C -24, Ls/Rs -30) 20 s | -23.0 LUFS | n/a (stereo product — surround out of scope) | +/-0.1 LU | ⏸ DEFERRED |
-| EBU 3341 #7 | authentic programme, narrow LRA (commercial/promo) | -23.0 LUFS | n/a (EBU licence forbids commercial use) | +/-0.1 LU | ⏸ DEFERRED |
-| EBU 3341 #8 | authentic programme, wide LRA (movie/drama) | -23.0 LUFS | n/a (EBU licence forbids commercial use) | +/-0.1 LU | ⏸ DEFERRED |
+| EBU 3341 #7 | authentic programme, narrow LRA (commercial/promo) | -23.0 LUFS | n/a (EBU license forbids commercial use) | +/-0.1 LU | ⏸ DEFERRED |
+| EBU 3341 #8 | authentic programme, wide LRA (movie/drama) | -23.0 LUFS | n/a (EBU license forbids commercial use) | +/-0.1 LU | ⏸ DEFERRED |
 
 ### Momentary Loudness (M) — EBU Tech 3341
 
@@ -67,8 +67,8 @@ against libebur128 (the MIT reference implementation): integrated loudness and L
 | EBU 3342 #2 | -20.0 dBFS then -15.0 dBFS (10 dB apart at 5 LU) | 5 LU | 5.000 | +/-1 LU | ✅ PASS |
 | EBU 3342 #3 | -40.0 dBFS then -20.0 dBFS | 20 LU | 20.000 | +/-1 LU | ✅ PASS |
 | EBU 3342 #4 | 5 tones -50 / -35 / -20 / -35 / -50 dBFS, 20 s each | 15 LU | 15.000 | +/-1 LU | ✅ PASS |
-| EBU 3342 #5 | authentic programme, narrow LRA | 5 LU | n/a (EBU licence forbids commercial use) | +/-1 LU | ⏸ DEFERRED |
-| EBU 3342 #6 | authentic programme, wide LRA | 15 LU | n/a (EBU licence forbids commercial use) | +/-1 LU | ⏸ DEFERRED |
+| EBU 3342 #5 | authentic programme, narrow LRA | 5 LU | n/a (EBU license forbids commercial use) | +/-1 LU | ⏸ DEFERRED |
+| EBU 3342 #6 | authentic programme, wide LRA | 15 LU | n/a (EBU license forbids commercial use) | +/-1 LU | ⏸ DEFERRED |
 
 ### True-peak (dBTP) — EBU Tech 3341 #15-23 / ITU-R BS.2217
 
@@ -84,7 +84,7 @@ against libebur128 (the MIT reference implementation): integrated loudness and L
 | EBU 3341 #22 | as #20, 2-sample offset at 4*fs | +0.0 dBTP | -0.261 | +0.2/-0.4 dBTP | ✅ PASS |
 | EBU 3341 #23 | as #20, 3-sample offset at 4*fs | +0.0 dBTP | 0.033 | +0.2/-0.4 dBTP | ✅ PASS |
 | BS.2217 sweep | 0.50 FFS sine swept 500 Hz-fs/4 x 16 start-phases (worst-case inter-sample overshoot) | -6.02 dBTP | 384/384 in-tol (worst -0.172) | +0.2/-0.4 dBTP (every point) | ✅ PASS |
-| BS.2217 near-Nyquist | 0.50 FFS sine 15-23 kHz (above fs/4) | documented 4x under-read | worst under -0.675 dB | characterisation (not asserted) | ✅ PASS |
+| BS.2217 near-Nyquist | 0.50 FFS sine 15-23 kHz (above fs/4) | documented 4x under-read | worst under -0.675 dB | characterization (not asserted) | ✅ PASS |
 | EBU 3341 #15 @ 8x | fs/4 amp 0.50 FFS, 8x oversampling | -6.0 dBTP | -6.062 | +0.2/-0.4 dBTP | ✅ PASS |
 | EBU 3341 #18 @ 8x | fs/8 amp 0.50 FFS, 8x oversampling | -6.0 dBTP | -6.032 | +0.2/-0.4 dBTP | ✅ PASS |
 | EBU 3341 #19 @ 8x | fs/4 amp 1.41 FFS, 8x oversampling | +3.0 dBTP | 2.939 | +0.2/-0.4 dBTP | ✅ PASS |
@@ -140,14 +140,14 @@ against libebur128 (the MIT reference implementation): integrated loudness and L
   tested band (up to f_s/4) the BS.2217 frequency × phase sweep stays inside +0.2 / −0.4 dBTP at every
   point. Above f_s/4 a 4× meter's under-read grows toward Nyquist (up to ~0.68 dB at 23 kHz) — this is
   *inherent* to 4× oversampling (BS.1770 Appendix 1 to Annex 2), behaves the same as libebur128, and is
-  recorded above as a characterisation row, not asserted against the EBU band.
-- **EBU 3341 #20-23** are synthesized (f_s/6 tone + a single f_s/4 period, normalised so the reconstructed
+  recorded above as a characterization row, not asserted against the EBU band.
+- **EBU 3341 #20-23** are synthesized (f_s/6 tone + a single f_s/4 period, normalized so the reconstructed
   peak is exactly full scale) and asserted at each of the 4 sub-sample phases. The official EBU reference
-  WAVs would assert the same 0.0 dBTP sample-accurately, but their licence forbids commercial use.
+  WAVs would assert the same 0.0 dBTP sample-accurately, but their license forbids commercial use.
 - **Deferred (n/a) cases** — 3341 #6 (5.0 surround; Vekt is a stereo product, so a surround bus is out of
   scope) and 3341 #7/#8 + 3342 #5/#6 (authentic-programme WAVs). The EBU *Use of EBU Audio Test Sequences*
   terms restrict those files to internal R&D and forbid commercial use and redistribution, so they are
-  **permanently deferred**, never counted as passes. Real-programme accuracy is proven instead by the
+  **permanently deferred**, never counted as passes. Real-program accuracy is proven instead by the
   **libebur128 cross-check** on royalty-free program-like material: integrated loudness and LRA agree to
   0.000 LU, true peak within 0.11 dB.
 - **Determinism.** Every measured number here is a pure function of the meter DSP and the synthesized

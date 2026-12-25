@@ -63,7 +63,7 @@ const heroData = { resX: hero.resX, resY: hero.resY, themes: hero.themes, turn: 
       img.srcset = set('webp');
       img.src = url(slug, '2x.webp');
       img.alt = vh.alts[slug];
-      // the lit floor under the unit (a light map with its real shadow), filled with the finish's own light colour
+      // the lit floor under the unit (a light map with its real shadow), filled with the finish's own light color
       var fl = f.querySelector('.vh-floor'), m = vh.themes[slug] && vh.themes[slug].floor ? 'url(' + url(slug, 'floor.webp') + ')' : 'none';
       fl.style.webkitMaskImage = fl.style.maskImage = m;
       return img;

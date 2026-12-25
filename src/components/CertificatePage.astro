@@ -2,7 +2,7 @@
 /* A product's full accuracy certificate page (/vekt/accuracy/, /vekt-pro/accuracy/). Every number is read at build
    time from the public certificate the product's automated test generates (`src`), so a regenerated certificate
    updates the page with no hand edits. The build fails if the parsed rows disagree with the certificate's own stamp.
-   NOTE rows (characterisations with no pass/fail claim) are shown but never counted. */
+   NOTE rows (characterizations with no pass/fail claim) are shown but never counted. */
 import fs from 'node:fs';
 import Base from '../layouts/Base.astro';
 import Section from './Section.astro';
@@ -306,7 +306,7 @@ const notesIdx = pad(groups.length + 2);
   .v-deferred .verdict .label { color: var(--muted); }
   .v-note .verdict .label { color: var(--muted); }
   .acc-table tr.v-note td.r { color: var(--value); }
-  /* a NOTE row (a characterisation, never counted): an unlit ring at lamp size */
+  /* a NOTE row (a characterization, never counted): an unlit ring at lamp size */
   .ring { display: inline-block; flex: none; width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--muted); }
   /* the deferred cell from the ladder, at lamp size */
   .hatch {
