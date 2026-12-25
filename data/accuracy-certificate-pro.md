@@ -7,8 +7,8 @@
 |---|---|
 | Product | VEKT PRO (Alkaloid Audio) |
 | Build version | `1.0.0` |
-| Generated (UTC) | 2026-12-24 |
-| Certificate rows | 124 (117 pass / 0 fail / 7 deferred) |
+| Generated (UTC) | 2026-12-25 |
+| Certificate rows | 125 (120 pass / 0 fail / 5 deferred) |
 | Notes | 3 characterisation rows (no pass/fail claim; not counted above) |
 | **Overall** | **PASS** |
 
@@ -51,7 +51,8 @@ stating, with no pass/fail claim).
 | EBU 3341 #1 | stereo 1 kHz -23.0 dBFS in phase, 20 s | -23.0 LUFS | -22.993 (reads -23.0) | +/-0.1 LU | ✅ PASS |
 | EBU 3341 #2 | as #1 at -33.0 dBFS | -33.0 LUFS | -32.993 (reads -33.0) | +/-0.1 LU | ✅ PASS |
 | EBU 3341 #12 | (0.18 s -20 / 0.22 s -30 dBFS) x25; every reading after 1 s | -23.0 LUFS, constant | worst -22.960 (reads -23.0) | +/-0.1 LU | ✅ PASS |
-| EBU 3341 #13 | file-based: 20 separate files (i*20 ms silence; 400 ms at -23; 1 s silence) | -23.0 LUFS each | n/a (file-based meters; Vekt Pro is a live meter, so #14 applies) | +/-0.1 LU | ⏸ DEFERRED |
+| EBU 3341 #13 | file-based: 20 files (i*20 ms silence; 400 ms at -23.0 dBFS; 1 s silence), each after RESET; the MAX MOMENTARY readout | -23.0 LUFS each | 20/20 in tolerance, worst +0.006 LU (reads -23.0) | +/-0.1 LU each | ✅ PASS |
+| MAX MOMENTARY, short burst | after RESET: 100 ms 1 kHz at -10.0 dBFS, then 1 s silence (M at 100 ms reads -10.0) | -16.0 LUFS (-10 + 10*log10(100/400)) | -16.014 (reads -16.0) | +/-0.1 LU (mathematical) | ✅ PASS |
 | EBU 3341 #14 | live: one run, 20 x (i*20 ms silence; 400 ms at -38+i dBFS; 400-i*20 ms silence); the measured momentary | -38.0..-19.0 LUFS successive | 20/20 in tolerance, worst +0.006 LU | +/-0.1 LU each | ✅ PASS |
 | EBU 3341 #14, history graph | the #14 run as the loudness history graph shows it (each 1/30 s point = its max M); 44.1 / 48 / 96 kHz x host blocks 64 / 256 / 1024 / 4096 | -38.0..-19.0 LUFS successive | 12/12 configurations all 20 in tolerance, worst -0.011 LU | +/-0.1 LU each | ✅ PASS |
 | EBU 3341 #14, readout | the #14 run as the MOMENTARY readout shows it (max M since the last of 30 reads per second); 44.1 / 48 / 96 kHz x host blocks 64 / 256 / 1024 / 4096 | -38.0..-19.0 LUFS successive | 12/12 configurations all 20 in tolerance, worst -0.011 LU | +/-0.1 LU each | ✅ PASS |
@@ -63,7 +64,7 @@ stating, with no pass/fail claim).
 | EBU 3341 #1 | stereo 1 kHz -23.0 dBFS in phase, 20 s | -23.0 LUFS | -22.993 (reads -23.0) | +/-0.1 LU | ✅ PASS |
 | EBU 3341 #2 | as #1 at -33.0 dBFS | -33.0 LUFS | -32.993 (reads -33.0) | +/-0.1 LU | ✅ PASS |
 | EBU 3341 #9 | (1.34 s -20 / 1.66 s -30 dBFS) x5; every reading after 3 s | -23.0 LUFS, constant | worst -22.986 (reads -23.0) | +/-0.1 LU | ✅ PASS |
-| EBU 3341 #10 | file-based: 20 separate files (i*0.15 s silence; 3 s at -23; 1 s silence) | -23.0 LUFS each | n/a (file-based meters; Vekt Pro is a live meter, so #11 applies) | +/-0.1 LU | ⏸ DEFERRED |
+| EBU 3341 #10 | file-based: 20 files (i*0.15 s silence; 3 s at -23.0 dBFS; 1 s silence), each after RESET; the MAX SHORT TERM readout | -23.0 LUFS each | 20/20 in tolerance, worst -0.066 LU (reads -23.1) | +/-0.1 LU each | ✅ PASS |
 | EBU 3341 #11 | live: one run, 20 x (i*0.15 s silence; 3 s at -38+i dBFS; 3-i*0.15 s silence) | -38.0..-19.0 LUFS successive | 20/20 in tolerance, worst -0.066 LU | +/-0.1 LU each | ✅ PASS |
 
 ### Loudness range (LRA) — EBU Tech 3342
@@ -200,7 +201,7 @@ stating, with no pass/fail claim).
 |---|---|---|---|---|---|
 | Tilt: flat spectrum | impulse train, one impulse per FFT frame (identical power in every bin) | +0.0 dB/oct | 0.000 (reads +0.0 dB/oct) | +/-0.01 dB/oct (mathematical) | ✅ PASS |
 | Centroid: flat spectrum | as above | 2930.5 Hz (mean of the 480 grid frequencies) | 2930.5 Hz | +/-0.1% (mathematical) | ✅ PASS |
-| L.M.H: flat spectrum | as above; 0 / 192 / 113 points below 250 Hz / to 4 kHz / above | L-M -0.40 dB, M-H +2.30 dB | L-M -0.40, M-H +2.30 | +/-0.02 dB (mathematical) | ✅ PASS |
+| L.M.H: flat spectrum | as above; 175 / 192 / 113 points below 250 Hz / to 4 kHz / above | L-M -0.40 dB, M-H +2.30 dB | L-M -0.40, M-H +2.30 | +/-0.02 dB (mathematical) | ✅ PASS |
 | Tilt / L.M.H: level change | the flat spectrum at double amplitude | tilt unchanged; MID +6.02 dB | tilt +0.000, MID +6.021 dB | +/-0.02 dB (mathematical) | ✅ PASS |
 | Centroid: 117 Hz tone | full-scale 117.2 Hz sine (a bin centre), RAW | 117.2 Hz | 112.8 Hz | +/-23.4 Hz (one FFT bin; mathematical) | ✅ PASS |
 | L.M.H: 117 Hz tone | full-scale 117.2 Hz sine | LOW lit, the others "--" | L 8.6 / M -83.7 / H -86.5 dB | exact band assignment | ✅ PASS |
@@ -232,9 +233,13 @@ stating, with no pass/fail claim).
 
 ## Notes and caveats
 
-- **Live meter.** Vekt Pro measures audio as it plays, so EBU Tech 3341's live-meter cases #11 and #14 apply; the
-  file-based cases #10 and #13 (separate files, each measured from an exact start) are listed as not applicable.
-  Both live cases are played exactly as Table 1 specifies, as one continuous run.
+- **Live meter.** Vekt Pro measures audio as it plays, so EBU Tech 3341's live-meter cases #11 and #14 apply to the
+  MOMENTARY / SHORT TERM readings; both are played exactly as Table 1 specifies, as one continuous run. The file-based
+  cases #10 and #13 (separate files, each measured from an exact start) apply to the MAX SHORT TERM / MAX MOMENTARY
+  readouts: each of the 20 files is played after RESET, which is that exact start.
+- **MAX MOMENTARY** is the highest momentary loudness since RESET, taken at every 5 ms meter update over full
+  400 ms windows (a loud passage shorter than 400 ms just after RESET cannot read higher than any full window);
+  **MAX SHORT TERM** is the highest short-term loudness since RESET (shown once 3 s have been measured).
 - **Deferred cases.** 3341 #6 (5.0 surround; Vekt Pro is a stereo meter), and 3341 #7/#8 + 3342 #5/#6 (the EBU's
   authentic-programme recordings, whose licence restricts them to internal R&D and forbids commercial use).
 - **Dynamics Fit** is the highest true peak since the last reset (counted as 0 dBTP above 0) minus the short-term
