@@ -59,7 +59,8 @@ Installing and activating Vekt Pro are covered in §14.
 From top to bottom, the strip holds:
 
 1. **The header**: the METERING label, the VEKT wordmark, and the **UNITS** chip (LUFS or LU) at the right.
-2. **The headline display**: **DYNAMICS FIT** on the left, **INTEGRATED LOUDNESS** on the right (§4).
+2. **The headline display**: **DYNAMICS FIT** on the left; **INTEGRATED LOUDNESS** on the right, with
+   **MAX MOMENTARY** and **MAX SHORT TERM** under it (§4).
 3. **The TARGET strip**: the selected target's name, its **LOUDNESS** and its **CEILING** (§5).
 4. **The meter bay**: the TRIM fader, the L and R level ladders with their **L PEAK** / **R PEAK** readouts and
    clip lamps, and the adaptive centre meter between them (§6).
@@ -70,7 +71,8 @@ The **fold tab** on the strip's right edge opens and closes the analysis pane (�
 wide; folded, it is just the strip.
 
 Hover over a reading for about a second and a one-line explanation appears. Tips are on TRIM, DYNAMICS FIT,
-INTEGRATED LOUDNESS, the target's LOUDNESS and CEILING, MOMENTARY, SHORT TERM, LOUDNESS RANGE, TRUE PEAK, PLR, PSR
+INTEGRATED LOUDNESS, MAX MOMENTARY, MAX SHORT TERM, the target's LOUDNESS and CEILING, MOMENTARY, SHORT TERM,
+LOUDNESS RANGE, TRUE PEAK, PLR, PSR
 and the DYNAMIC RANGE meter. (While the pointer is over the Preferred DR zone, where you can drag it, the DR tip
 steps aside.)
 
@@ -87,6 +89,19 @@ against. It reads `--` until there is audio above the gate to measure, then sett
 
 With the **UNITS** chip set to **LU** (§5), the same readout shows the integrated loudness **relative to the
 target**, with a sign: `+2.0 LU` means 2 LU louder than the target, `−1.5 LU` means 1.5 LU quieter.
+
+### MAX MOMENTARY and MAX SHORT TERM
+
+Under INTEGRATED LOUDNESS, two readings hold the loudest moments since the last reset:
+
+- **MAX MOMENTARY**: the highest momentary (400 ms) loudness. It is taken from every 5 ms update of the meter, so
+  a single loud 400 ms passage is never missed. It reads `--` until the first full 400 ms has been measured; a loud
+  sound shorter than that, right after RESET, cannot read higher than any full 400 ms of audio.
+- **MAX SHORT TERM**: the highest short-term (3 second) loudness. It reads `--` until 3 seconds have been measured.
+
+Both follow the **UNITS** chip like INTEGRATED LOUDNESS: in LU they show the maximum relative to the target, with a
+sign. RESET clears them together with everything else (§8). They are the readings EBU Tech 3341 calls the maximum
+momentary and maximum short-term loudness (its cases 13 and 10, §11).
 
 ### DYNAMICS FIT
 
@@ -179,7 +194,8 @@ The **UNITS** chip in the header opens a small menu:
 - **LU (relative to target)**: loudness relative to the selected target, where 0 is on target. Only available while
   a target is selected (it is greyed out with **None**).
 
-LU affects the INTEGRATED LOUDNESS readout, the history graph's vertical axis and its RANGE caption, and the label on
+LU affects the INTEGRATED LOUDNESS, MAX MOMENTARY and MAX SHORT TERM readouts, the history graph's vertical axis and
+its RANGE caption, and the label on
 the target line (which reads `0`). The matrix and DYNAMICS FIT stay as they are. With **None** selected, everything
 reads in LUFS whichever option is chosen.
 
@@ -404,6 +420,44 @@ The footer shows the analyser settings. Click a value to change it:
 
 The analyser is a visual aid for tonal balance, not a calibrated measurement (§11).
 
+### Analyzing a file
+
+Vekt Pro can measure an audio file without playing it. **Drop a file anywhere on the Vekt Pro window**, or choose
+**Analyze file…** in the gear menu (§9). Vekt Pro reads it from disk, much faster than real time, and the whole
+window then shows that file. The live meter keeps running underneath: close the file and you are back exactly where
+you were.
+
+- **What it reads:** WAV, AIFF and FLAC, plus the formats macOS can decode (for example MP3, AAC / M4A, ALAC). Mono
+  and stereo files only. The file is measured at its own sample rate (never resampled) and at unity, as if TRIM were
+  at 0 dB. A mono file is metered as Vekt Pro meters a mono track: the same signal on both channels.
+- **The same meter:** the file goes through exactly the metering Vekt Pro uses for your session, so a file reads what
+  Vekt Pro reads when the same file plays through it (at a 512-sample buffer, from a fresh start). For lossy formats
+  the samples are whatever the macOS decoder produces, which your DAW's decoder may not match exactly.
+- **While it runs:** the label at the top left reads **FILE:** and the file's name, with a thin progress line under
+  it. Click **✕** (or **Cancel analysis** in the gear menu) to stop.
+- **The file view:** the top-left label stays **FILE: <name>** with a **✕** that closes the file and returns to the
+  live meter (**Close file** in the gear menu does the same). Hover the name for the file's length, sample rate and
+  channels. Readings that are realtime on a live meter show whole-file values instead:
+
+| Readout | For a file |
+|---|---|
+| INTEGRATED LOUDNESS, LRA, TRUE PEAK, L / R PEAK, PLR, DR | The whole file, exactly as at the end of playing it through. |
+| MAX MOMENTARY, MAX SHORT TERM | The loudest 400 ms and 3 s of the file. |
+| **LOUDEST 400 ms AT**, **LOUDEST 3 s AT** | Where in the file (minutes:seconds from the start) those two maxima occur. "--" for a file too short to fill the window. |
+| **DYNAMICS FIT · FILE** | The file's Dynamics Fit: (the max true peak, capped at 0 dBTP, minus the integrated loudness) minus the target's window. It follows the TARGET you choose. |
+| **PSR (MEDIAN)** | The file's typical PSR: the median while the music plays (moments within 10 LU of the integrated loudness), so intros, fades and gaps do not count. |
+| L and R ladders | Each channel's maximum sample peak, with the clip lamp lit if it reached the clip level. |
+
+- **LOUDNESS** shows the whole file from start to end (the window menu reads **WHOLE FILE**; times are from the start
+  of the file), with its events on the timeline. Click the timeline to pin a moment, as in a session.
+- **STEREO** shows the file's correlation, width and mid / side levels over the whole file, and a goniometer cloud of
+  points taken evenly through it.
+- **SPECTRUM** shows the file's long-term average spectrum (cyan) and each frequency's maximum (grey); SMOOTH and SLOPE
+  apply as usual.
+- **Export Loudness Report…** while a file is shown reports the file.
+- RESET, RUN, AUTO and clicking the clip lamps belong to the live meter and do nothing while a file is shown. TRIM still
+  moves your session's TRIM. A file is not saved with your project, and closing the Vekt Pro window closes it.
+
 ---
 
 ## 8. The transport row: RESET, RUN, AUTO and SCALE
@@ -411,7 +465,8 @@ The analyser is a visual aid for tonal balance, not a calibrated measurement (§
 The row at the bottom of the strip:
 
 - **RESET** starts a fresh measurement. It clears the L/R PEAK readouts, the true peaks, the peak-hold markers, the
-  clip lamps, the loudness measurements (momentary, short-term, integrated, loudness range), PLR, PSR, DR and
+  clip lamps, the loudness measurements (momentary, short-term, integrated, loudness range, MAX MOMENTARY and MAX
+  SHORT TERM), PLR, PSR, DR and
   DYNAMICS FIT, the history graph, the event timeline, and the pinned cursor. The readings that need time to build
   read `--` until enough new audio has been measured. (Vekt Pro's RESET always clears everything; there is no
   "latched stats only" option.)
@@ -456,12 +511,52 @@ and choose LOUDNESS to reach it). None of these settings change your audio.
   Black & White, Cyber Jade Circuit, Art Deco); the current one is ticked. Vekt Pro first opens on **Deep Ocean**. A
   theme sets the instrument's colours and accent; the warning colours keep their meaning in every theme (the level
   ramp, clip red, the ALIGNED green and DENSE red of Dynamics Fit, and the correlation colours stay fixed).
+- **FILE**
+  - **Analyze file…**: choose an audio file to measure (or drop one on the window): §7, "Analyzing a file".
+  - **Close file (back to live)** / **Cancel analysis**: shown while a file is open or being read.
 - **EVENTS**
   - **Clip**: tick to show clip events on the timeline, in the event list and in the EVENTS count (on by default).
     Hiding them does not delete them.
   - **True Peak**: the same for true-peak events (on by default).
   - **Correlation**: the same for correlation events (on by default).
   - **Clear Events**: removes every event from the timeline and the list.
+- **REPORT**
+  - **Export Loudness Report…**: saves a one-page PDF of the session so far. A save dialog asks where; the report is
+    made on your computer and nothing is uploaded. The page records the moment you choose the item, so the session
+    can keep playing while the dialog is open.
+  - **Also Save CSV**: tick to save a CSV file beside the PDF, with the same name (off by default). It holds the
+    session details, every reading, the two verdicts, the events and the loudness history (one row per 1/30 s), one
+    value per line under the columns `record, time_s, end_s, item, value, unit, note`.
+  - **Dark Report**: tick for a dark page (the default is a light, print-friendly page). Vekt Pro remembers this
+    choice, as it remembers the theme.
+
+  The page shows:
+  - the product and version, the date and time of the export, and the session length (audio played since the last
+    RESET);
+  - the target (its name, loudness and ceiling), with two verdicts, each with its rule printed beside it. **Loudness**
+    passes when the integrated loudness is within ±1.0 LU of the target loudness. **True peak** passes when the
+    maximum true peak is at or below the ceiling (−0.98 dBTP against a −1.0 dBTP ceiling fails; the page then prints
+    the value to two decimals). With **None** selected, both read NO TARGET;
+  - the readings as the face showed them, always in LUFS and dBTP whatever the UNITS and SCALE settings: integrated
+    loudness, loudness range, MAX MOMENTARY, MAX SHORT TERM, DR, the maximum true peak overall and for L and R, PLR,
+    and PSR (a reading at that moment). Everything else is measured since the last RESET. MAX MOMENTARY and MAX SHORT
+    TERM print `--` (and are left blank in the CSV) until 400 ms and 3 s of audio have been measured;
+  - the loudness history graph, as the face draws it: momentary and short-term loudness from 0 to −30 LUFS against
+    the dashed target line, over the span Vekt Pro holds (up to 6 minutes; the caption states the span);
+  - the event list (clips, true-peak overs and phase events, each with its time in the session and its worst value),
+    with the types you have chosen to show, over the span the timeline holds (the caption states it). When there are
+    more events than fit on the page, the rest are in the CSV.
+
+  The target names on the page are generic: Streaming −14, Streaming −16, Broadcast (EBU R128) and Club / CD.
+
+  **A report of a file.** Choose **Export Loudness Report…** while a file is shown (§7, "Analyzing a file") and the
+  report covers that file instead of the session:
+  - the readings cover the whole file: the Readings line and the note at the foot of the page name the file and its
+    length, and the session length is the file's length;
+  - PSR is the file's PSR (the median over the file, as the face shows it), labeled "median over the file";
+  - the loudness history covers the whole file at full detail (one point per 1/30 s, however long the file), and the
+    events are every event in the file, each at its time from the start of the file;
+  - the verdicts and their rules are the same as for a session. The CSV adds a `file` row with the file's name.
 - **CLIP LAMP**
   - **Lamp**: the character of the clip lamp: **Ruby** (the default), **Incandescent**, **Signal Red** or **White
     Hot**. Every option stays in red and orange warning territory.
@@ -482,7 +577,7 @@ at about 48 dB per second and the peak-hold marker at about 15 dB per second wit
 everything.
 
 **What is remembered.** Your theme choice is remembered for every copy of Vekt Pro, in every format, and Vekt Pro
-reopens on it. §13 lists what is saved with your project.
+reopens on it. The **Dark Report** choice is remembered the same way. §13 lists what is saved with your project.
 
 ---
 
