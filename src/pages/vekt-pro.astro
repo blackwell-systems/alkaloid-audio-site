@@ -59,7 +59,7 @@ const p = { lufs: pri('LUFS'), tp: pri('True peak'), dyn: pri('Dynamics'), stere
 ---
 <Base
   title="Vekt Pro, a loudness, dynamics and stereo analysis meter. Alkaloid Audio"
-  description="Vekt Pro is a loudness, dynamics and stereo analysis meter for mixing, mastering and delivery: LUFS against your delivery target, true peak, PLR, PSR and dynamic range, a loudness history, a goniometer and a spectrum analyser. A Vekt Pro licence includes Vekt."
+  description="Vekt Pro is a loudness, dynamics and stereo analysis meter for mixing, mastering and delivery: LUFS against your delivery target, true peak, PLR, PSR and dynamic range, a loudness history, a goniometer, a spectrum analyser, file analysis and a one-page loudness report. A Vekt Pro licence includes Vekt."
   current="vekt-pro"
   noindex={proNoindex()}
   ogImage={pro.ogImage}
@@ -73,7 +73,7 @@ const p = { lufs: pri('LUFS'), tp: pri('True peak'), dyn: pri('Dynamics'), stere
       <div class="hero-text">
         <h1 id="pro-title" class="pro-mark" aria-label="Vekt Pro"><VektLogo /><span class="pro-word" aria-hidden="true">Pro</span></h1>
         <p class="lede hero-lede">The meter you deliver with.</p>
-        <p class="body">Vekt Pro is a loudness, dynamics and stereo analysis meter for mixing, mastering and delivery. Integrated, short-term and momentary loudness, loudness range, true peak per channel, PLR, PSR and dynamic range, with loudness, true peak and Dynamics Fit read against the delivery target you choose. A loudness history with an event timeline, a goniometer and a spectrum analyser fold out beside the meter, and TRIM is a real gain stage. A Vekt Pro licence includes Vekt.</p>
+        <p class="body">Vekt Pro is a loudness, dynamics and stereo analysis meter for mixing, mastering and delivery. Integrated, short-term and momentary loudness, loudness range, true peak per channel, PLR, PSR and dynamic range, with loudness, true peak and Dynamics Fit read against the delivery target you choose. A loudness history with an event timeline, a goniometer and a spectrum analyser fold out beside the meter, and TRIM is a real gain stage. Analyze a whole file, and export a one-page loudness report. A Vekt Pro licence includes Vekt.</p>
 
         <Pending gate="Pro-stamped certificate from the Pro build (FACTS: Accuracy)" open={g.proCertificate}>
           <a class="cert-line" href={certHref}>
@@ -104,6 +104,7 @@ const p = { lufs: pri('LUFS'), tp: pri('True peak'), dyn: pri('Dynamics'), stere
         <tbody>
           <tr><th scope="row">Integrated loudness <span class="sub">LUFS or LU</span></th><td>The programme's loudness since the last reset, shown large. Read it in LUFS, or in LU from your target.<span class="read-more"><a href={p.lufs} aria-label="LUFS in the primer">Primer</a></span></td></tr>
           <tr><th scope="row">Momentary and short-term <span class="sub">400 ms / 3 s, LUFS</span></th><td>Loudness now, and over the last few seconds.<span class="read-more"><a href={p.lufs} aria-label="Momentary and short-term loudness in the primer">Primer</a></span></td></tr>
+          <tr><th scope="row">Max momentary and max short term <span class="sub">MAX MOMENTARY / MAX SHORT TERM</span></th><td>The loudest momentary (400 ms) and short-term (3 s) loudness since RESET, in LUFS or in LU relative to the target. Max momentary is taken from every 5 ms meter update, so a single loud 400 ms passage is never missed.</td></tr>
           <tr><th scope="row">Loudness range <span class="sub">LRA, LU</span></th><td>How much the programme's loudness varies across the measurement.</td></tr>
           <tr><th scope="row">Delivery targets</th><td>Target presets for common delivery specs, each with a loudness and a true-peak ceiling, or no target at all. It starts on <span class="u">Streaming −14</span>: <span class="u">−14 LUFS</span>, ceiling <span class="u">−1.0 dBTP</span>.</td></tr>
           <tr><th scope="row">Dynamics Fit</th><td>Whether your peaks and your loudness sit in the window the target leaves you, between its ceiling and its loudness: <span class="u">Aligned</span>, <span class="u">Dense</span> or <span class="u">Open</span>, with the value in LU.</td></tr>
@@ -218,7 +219,7 @@ const p = { lufs: pri('LUFS'), tp: pri('True peak'), dyn: pri('Dynamics'), stere
         <caption class="label">Over a pass</caption>
         <thead><tr><th scope="col">Control</th><th scope="col">What it does</th></tr></thead>
         <tbody>
-          <tr><th scope="row">RESET</th><td>Starts a fresh measurement. Integrated loudness, loudness range, PLR, dynamic range, the peaks, the history and the timeline all build from the last reset.</td></tr>
+          <tr><th scope="row">RESET</th><td>Starts a fresh measurement. Integrated loudness, max momentary and max short term, loudness range, PLR, dynamic range, the peaks, the history and the timeline all build from the last reset.</td></tr>
           <tr><th scope="row">RUN</th><td>Pauses the display, so you can read a moment that has passed. Measuring continues.</td></tr>
           <tr><th scope="row">Transport stopped</th><td>The loudness history and the timeline hold while the host transport is stopped, and resume on playback with no gap. Every readout keeps metering.</td></tr>
           <tr><th scope="row">History window</th><td>The last <span class="u">1</span>, <span class="u">2</span> or <span class="u">3</span> minutes on the loudness graph and timeline.</td></tr>
@@ -250,6 +251,34 @@ const p = { lufs: pri('LUFS'), tp: pri('True peak'), dyn: pri('Dynamics'), stere
         </tbody>
       </table>
     </Pending>
+  </Section>
+
+  <Section idx={idx()} title="Files and reports" headingId="h-files" id="files">
+    <p class="lede">Analyze a file. Export a one-page loudness report. <span class="dim">The report is generated on your computer; nothing is uploaded.</span></p>
+
+    <div class="tables session-tables">
+      <table class="cat measure-table">
+        <caption class="label">Analyze a file</caption>
+        <thead><tr><th scope="col">Step</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Drop or choose <span class="sub">Analyze file</span></th><td>Drop an audio file on Vekt Pro, or choose Analyze file, and it is measured faster than real time by the same meter that measures your session.</td></tr>
+          <tr><th scope="row">Formats</th><td><span class="u">WAV</span>, <span class="u">AIFF</span> and <span class="u">FLAC</span>, plus the formats macOS can decode, mono or stereo, measured at the file's own sample rate, never resampled.</td></tr>
+          <tr><th scope="row">For the whole file</th><td>Integrated loudness, loudness range, true peak, PLR, DR, Dynamics Fit and PSR, the loudness history and events, and where the loudest 400 ms and 3 s occur.</td></tr>
+          <tr><th scope="row">Report</th><td>Export a loudness report of the file.</td></tr>
+        </tbody>
+      </table>
+
+      <table class="cat measure-table">
+        <caption class="label">Export Loudness Report</caption>
+        <thead><tr><th scope="col">Item</th><th scope="col">What it holds</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">The page <span class="sub">PDF, optional CSV</span></th><td>Export a one-page loudness report as a PDF, with an optional CSV: the target with PASS or FAIL against its loudness and ceiling, the readings as shown at export (measured since RESET), the loudness history graph and the session's events.</td></tr>
+          <tr><th scope="row">PASS rules</th><td>Integrated loudness within ±1.0 LU of the target loudness; maximum true peak at or below the ceiling.</td></tr>
+          <tr><th scope="row">A report of a file</th><td>Export the same report for an analyzed file: the readings cover the whole file (the page names the file and its length), with the loudness history and the events of the whole file.</td></tr>
+          <tr><th scope="row">Light or dark</th><td>Light by default, with a <span class="u">Dark Report</span> option that is remembered like the theme.</td></tr>
+        </tbody>
+      </table>
+    </div>
   </Section>
 
   <Section idx={idx()} title="Design" headingId="h-design" id="design">
@@ -296,6 +325,9 @@ const p = { lufs: pri('LUFS'), tp: pri('True peak'), dyn: pri('Dynamics'), stere
         <tr><th scope="row">Momentary, short-term and integrated LUFS, loudness range</th><td data-l="Vekt">No</td><td data-l="Vekt Pro">Yes</td></tr>
         <tr><th scope="row">Delivery targets, Dynamics Fit, LU readout</th><td data-l="Vekt">No</td><td data-l="Vekt Pro">Yes</td></tr>
         <tr><th scope="row">Loudness history and event timeline</th><td data-l="Vekt">No</td><td data-l="Vekt Pro">Yes</td></tr>
+        <tr><th scope="row">Max momentary and max short term</th><td data-l="Vekt">No</td><td data-l="Vekt Pro">Yes</td></tr>
+        <tr><th scope="row">Loudness report (PDF, optional CSV)</th><td data-l="Vekt">No</td><td data-l="Vekt Pro">Yes</td></tr>
+        <tr><th scope="row">File analysis</th><td data-l="Vekt">No</td><td data-l="Vekt Pro">Yes</td></tr>
         <tr><th scope="row">Stereo correlation</th><td data-l="Vekt">Always on the face</td><td data-l="Vekt Pro">On the Stereo view, with a goniometer</td></tr>
         <tr><th scope="row">Mid / side, spectrum analyser, spectral tilt</th><td data-l="Vekt">No</td><td data-l="Vekt Pro">Yes</td></tr>
         <tr><th scope="row">TRIM gain stage, six themes</th><td data-l="Vekt">Yes</td><td data-l="Vekt Pro">Yes</td></tr>
@@ -348,12 +380,14 @@ const p = { lufs: pri('LUFS'), tp: pri('True peak'), dyn: pri('Dynamics'), stere
     {pro.formats && <ul class="formats">{pro.formats.map((f) => <li>{f}</li>)}</ul>}
     {pro.compat && <p class="compat">{pro.compat}</p>}
     <dl class="spec-rows">
-      <div><dt class="label">Loudness</dt><dd>Momentary (400 ms), short-term (3 s) and integrated, in LUFS or LU; loudness range in LU</dd></div>
+      <div><dt class="label">Loudness</dt><dd>Momentary (400 ms), short-term (3 s) and integrated, in LUFS or LU, with max momentary and max short term since RESET; loudness range in LU</dd></div>
       <div><dt class="label">Peaks</dt><dd>True peak in dBTP, overall and per channel</dd></div>
       <div><dt class="label">Dynamics</dt><dd>PLR, PSR, DR (TT / Pleasurize) per channel</dd></div>
       <div><dt class="label">Stereo</dt><dd>Goniometer, correlation (−1 to +1), mid / side levels, width</dd></div>
       <div><dt class="label">Spectrum</dt><dd>20 Hz to 20 kHz, with spectral tilt and low / mid / high balance</dd></div>
       <div><dt class="label">History</dt><dd>The last 1, 2 or 3 minutes</dd></div>
+      <div><dt class="label">Files</dt><dd>WAV, AIFF and FLAC, plus the formats macOS can decode, mono or stereo</dd></div>
+      <div><dt class="label">Report</dt><dd>One-page PDF, with an optional CSV</dd></div>
       <div><dt class="label">TRIM</dt><dd><span class="readout">−60</span> to <span class="readout">+12</span> dB</dd></div>
     </dl>
     <p class="doc-links">{pro.manualHref && <a class="more" href={pro.manualHref}>Read the manual</a>}<a class="more" href="/learn/level-loudness-dynamics/">Free primer: level, loudness and dynamics</a><a class="more" href="/vekt-pro/vekt-pro-spec-sheet.pdf">Spec sheet (PDF)</a></p>
