@@ -381,6 +381,15 @@ a.makers-plate:hover { filter: brightness(1.12); }
 /* ------------------------------------------------------------------
    Masthead
    ------------------------------------------------------------------ */
+/* Reveal-on-scroll-up header (owner 2026-12-26): it scrolls with the page at the top, hides as you scroll down, and
+   slides back the moment you scroll up (Base.astro sets .is-stuck / .is-hidden and --hdr, the height it covers).
+   The site's own sticky columns sit 32 px under whatever the header covers. */
+.masthead { position: sticky; top: 0; z-index: 60; transition: transform 0.28s cubic-bezier(0.3, 0, 0, 1), background-color 0.2s ease; }
+.masthead.is-stuck { background: color-mix(in srgb, var(--ground) 84%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
+.masthead.is-hidden { transform: translateY(-100%); }
+.masthead.is-hidden .finish-menu { display: none; }
+@media (prefers-reduced-motion: reduce) { .masthead { transition: none; } }
+html { scroll-padding-top: calc(var(--hdr, 0px) + 16px); }
 .masthead .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 84px; }
 .masthead .signature { width: 185px; }   /* 26 px tall (script signature, 1938:272) */
 .nav { display: flex; align-items: center; gap: clamp(16px, 3vw, 36px); }
@@ -435,7 +444,7 @@ a.makers-plate:hover { filter: brightness(1.12); }
 .sec { padding-top: var(--sec); }
 .sec-frame { row-gap: 0; }
 .sec-frame > .ticks { grid-column: 1 / -1; margin-bottom: 26px; }
-.sec-head { grid-column: 1 / span 3; align-self: start; position: sticky; top: 32px; display: flex; flex-direction: column; gap: 8px; padding-bottom: 24px; }
+.sec-head { grid-column: 1 / span 3; align-self: start; position: sticky; top: calc(var(--hdr, 0px) + 32px); transition: top 0.28s cubic-bezier(0.3, 0, 0, 1); display: flex; flex-direction: column; gap: 8px; padding-bottom: 24px; }
 .sec-head .idx { font: 500 var(--t-sm)/1 var(--mono); color: var(--gem); text-shadow: 0 0 6px var(--gem-glow); letter-spacing: 0.06em; }
 .sec-head h2 { font: 500 var(--t-xs)/1.45 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ice); }
 .sec-body { grid-column: 4 / span 9; min-width: 0; }
@@ -568,7 +577,7 @@ figcaption .cap { color: var(--value); font-size: var(--t-sm); text-align: right
 .finish-view img { width: 100%; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.9), 0 14px 32px -12px rgba(0, 0, 0, 0.9); }
 .finish-view figcaption { margin-top: 14px; }
 .finish-view .readout { font-size: var(--t-xs); }
-.selector-wrap { min-width: 0; position: sticky; top: 32px; }
+.selector-wrap { min-width: 0; position: sticky; top: calc(var(--hdr, 0px) + 32px); transition: top 0.28s cubic-bezier(0.3, 0, 0, 1); }
 .selector-wrap h3 { font-size: var(--t-lg); letter-spacing: -0.01em; line-height: 1.25; margin-bottom: 10px; }
 .selector-wrap > p { color: var(--value); max-width: 40ch; }
 .selector { margin-top: 26px; border-top: 1px solid var(--border); }
@@ -669,7 +678,7 @@ figcaption .cap { color: var(--value); font-size: var(--t-sm); text-align: right
 .trim-scale .t.z { left: calc(100% * 60 / 72); color: var(--gem); }
 .trim-scale .t.b { right: 0; transform: none; }
 .trim .lede { max-width: 24ch; }
-.trim > div:first-child { position: sticky; top: 32px; }
+.trim > div:first-child { position: sticky; top: calc(var(--hdr, 0px) + 32px); transition: top 0.28s cubic-bezier(0.3, 0, 0, 1); }
 .spec-rows { margin-top: 32px; border-top: 1px solid var(--border); max-width: 640px; }
 .spec-rows > div { display: grid; grid-template-columns: 12ch minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--divider); font-size: var(--t-sm); }
 .spec-rows dt { padding-top: 1px; }
@@ -986,7 +995,7 @@ html { background-color: var(--ground); scrollbar-color: var(--faint) var(--grou
 
 /* home: the product figure stays in view beside its (taller) text column, like the section index does */
 @media (min-width: 861px) {
-  .feature > figure { position: sticky; top: 32px; }
+  .feature > figure { position: sticky; top: calc(var(--hdr, 0px) + 32px); transition: top 0.28s cubic-bezier(0.3, 0, 0, 1); }
 }
 
 @media (max-width: 640px) {

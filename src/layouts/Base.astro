@@ -275,6 +275,39 @@ addEventListener('pageshow', function (e) {
     </nav>
   )}
 </header>
+<script is:inline>
+/* Reveal-on-scroll-up masthead (global.css "Masthead"). At the top it simply scrolls with the page; once past it,
+   scrolling down hides it and scrolling up brings it back, with a blurred ground behind it. --hdr is the height it
+   currently covers, so the site's sticky columns (and anchor jumps) sit clear of it. It stays shown while it holds
+   focus or its finish menu is open. */
+(function () {
+  var h = document.querySelector('.masthead'), root = document.documentElement;
+  if (!h) return;
+  var last = scrollY, hidden = false, stuck = false, ticking = false, H = h.offsetHeight;
+  function apply() {
+    var open = h.contains(document.activeElement) || h.querySelector('.finish-btn[aria-expanded="true"]');
+    if (open) hidden = false;
+    h.classList.toggle('is-hidden', hidden);
+    h.classList.toggle('is-stuck', stuck && !hidden);
+    root.style.setProperty('--hdr', (stuck && !hidden ? H : 0) + 'px');
+  }
+  function onScroll() {
+    ticking = false;
+    var y = Math.max(0, scrollY), d = y - last;
+    stuck = y > 1;
+    if (y <= H) hidden = false;                     /* near the top: always shown */
+    else if (d > 6) hidden = true;                  /* scrolling down */
+    else if (d < -6) hidden = false;                /* scrolling up */
+    if (Math.abs(d) > 6 || y <= H) last = y;
+    apply();
+  }
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener('resize', function () { H = h.offsetHeight; apply(); }, { passive: true });
+  h.addEventListener('focusin', apply);
+  h.addEventListener('click', function () { setTimeout(apply, 0); });
+  onScroll();
+})();
+</script>
 
 <main id="main">
 <slot />
