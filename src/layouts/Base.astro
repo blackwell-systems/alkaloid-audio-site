@@ -181,6 +181,25 @@ addEventListener('pageshow', function (e) {
     names(act && act.from && act.from.url);
   });
 })();
+/* Warm the glide. The new page's view-transition snapshot is taken at its first paint; on a cold cache the
+   destination unit's still (its 2x avif, and the floor shadow) had not arrived by then, so the first glide stalled
+   and cut while every later one was smooth. On a glide page, once it has loaded and the browser is idle, fetch both
+   units' first-paint layers in the visitor's current finish at low priority, so the first glide finds them cached. */
+(function () {
+  var here = location.pathname;
+  if (here !== '/' && here !== '/vekt/' && here !== '/vekt-pro/') return;
+  function warm() {
+    var slug = (window.vektTheme && window.vektTheme.get && window.vektTheme.get()) || '';
+    if (!/^[a-z-]+$/.test(slug)) return;
+    ['vekt', 'vektpro'].forEach(function (p) {
+      ['1x.avif', '2x.avif', 'floor.webp', 'sheen.webp', 'face-1x.webp', 'face.webp'].forEach(function (k) {
+        try { fetch('/img/hero/' + p + '-' + slug + '-' + k, { priority: 'low', credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+      });
+    });
+  }
+  function later() { ('requestIdleCallback' in window) ? requestIdleCallback(warm, { timeout: 3000 }) : setTimeout(warm, 1500); }
+  if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
+})();
 </script>
 <!-- PRE-LAUNCH: keep search engines from indexing placeholder content (price, Buy link, legal pages). Set PRELAUNCH_NOINDEX false at launch; a page passing noindex stays out. -->
 {(PRELAUNCH_NOINDEX || noindex) && <meta name="robots" content="noindex, nofollow">}
@@ -200,6 +219,13 @@ addEventListener('pageshow', function (e) {
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/GeistMono-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<!-- The unit glide (home <-> /vekt/, /vekt-pro/) is a cross-document view transition. On a first visit the
+     destination page and its hero images were not loaded when the click landed, so the transition stalled, then
+     cut. Prerender the three glide pages when a link to one is hovered or pressed ("moderate"), so the page
+     (images included) is ready before the click; browsers without speculation rules just navigate as before. -->
+<script type="speculationrules">
+{"prerender":[{"where":{"href_matches":["/","/vekt/","/vekt-pro/"]},"eagerness":"moderate"}]}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
