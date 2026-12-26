@@ -7,7 +7,7 @@
 |---|---|
 | Product | VEKT PRO (Alkaloid Audio) |
 | Build version | `1.0.0` |
-| Generated (UTC) | 2026-12-25 |
+| Generated (UTC) | 2026-12-26 |
 | Certificate rows | 125 (120 pass / 0 fail / 5 deferred) |
 | Notes | 3 characterization rows (no pass/fail claim; not counted above) |
 | **Overall** | **PASS** |
