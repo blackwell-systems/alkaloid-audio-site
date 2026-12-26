@@ -193,11 +193,39 @@ addEventListener('pageshow', function (e) {
     if (!/^[a-z-]+$/.test(slug)) return;
     ['vekt', 'vektpro'].forEach(function (p) {
       ['1x.avif', '2x.avif', 'floor.webp', 'sheen.webp', 'face-1x.webp', 'face.webp'].forEach(function (k) {
-        try { fetch('/img/hero/' + p + '-' + slug + '-' + k, { priority: 'low', credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+        get('/img/hero/' + p + '-' + slug + '-' + k);
+      });
+    });
+    /* The page itself: on a first visit the new page's HTML, its page stylesheet (render-blocking) and the fonts that
+       stylesheet uses all came from the network, so the old page froze, then cut. Fetch the other glide pages and
+       their stylesheets and fonts too; each is fetched once, at low priority. */
+    ['/', '/vekt/', '/vekt-pro/'].forEach(function (u) {
+      if (u === here) return;
+      get(u, function (html) {
+        try {
+          var doc = new DOMParser().parseFromString(html, 'text/html');
+          doc.querySelectorAll('link[rel="stylesheet"][href]').forEach(function (l) {
+            var css = new URL(l.getAttribute('href'), location.href).pathname;
+            get(css, function (txt) {
+              var re = /url\((['"]?)([^'")]+\.woff2)\1\)/g, m;
+              while ((m = re.exec(txt))) get(new URL(m[2], location.origin + css).pathname);
+            });
+          });
+        } catch (e) {}
       });
     });
   }
-  function later() { ('requestIdleCallback' in window) ? requestIdleCallback(warm, { timeout: 3000 }) : setTimeout(warm, 1500); }
+  var seen = {};
+  function get(u, then) {
+    if (seen[u]) return; seen[u] = 1;
+    try {
+      var r = fetch(u, { priority: 'low', credentials: 'same-origin' });
+      r.then(function (res) { return then && res.ok ? res.text().then(then) : null; }).catch(function () {});
+    } catch (e) {}
+  }
+  function later() { ('requestIdleCallback' in window) ? requestIdleCallback(warm, { timeout: 2000 }) : setTimeout(warm, 1200); }
+  /* a pointer on a unit or product link warms at once, in case the click beats the idle callback */
+  addEventListener('pointerover', function (e) { var a = e.target.closest && e.target.closest('a[href="/vekt/"], a[href="/vekt-pro/"], a[href="/"]'); if (a) warm(); }, { passive: true });
   if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
 })();
 </script>
