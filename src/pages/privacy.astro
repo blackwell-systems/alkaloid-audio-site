@@ -1,16 +1,65 @@
 ---
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
+import { CURRENT_RESELLER } from '../lib/reseller';
 
-const sections = [
-  'Information collected',
-  'How information is used',
-  'Payment processing',
-  'Cookies',
-  'Data retention',
-  'Your rights',
-  'Changes to this policy',
-  'Contact',
+/* DRAFT text (monorepo products/legal/PRIVACY.md, for owner review; not yet approved). Every data statement is taken
+   from the code: the plugins have no network access (tools/check-no-network.sh), the key-delivery tool's ledger columns,
+   and this site's own storage (src/lib/themes.ts STORAGE_KEY, Signature.astro). Placeholders stay visibly marked (.ph). */
+const ph = (s: string) => `<span class="ph">[${s}]</span>`;
+const mail = '<a href="mailto:support@alkaloidaudio.com">support@alkaloidaudio.com</a>';
+const code = (s: string) => `<span class="readout">${s}</span>`;
+
+const sections: { title: string; body: string[] }[] = [
+  { title: 'Information collected', body: [
+    `<strong>From your purchase.</strong> When you buy, the reseller that sells the license (see Payment processing) collects your payment and checkout details under its own privacy policy. From the reseller we receive, for each sale: your email address, your name if the reseller passes it on, the order number, the product, the price you paid, the date, and later whether the sale was refunded or charged back. We use them to deliver your key and to support you.`,
+    '<strong>In your license key file.</strong> Your key file is signed with the email address you bought with, and the plugin shows it as "Licensed to". It stays on your computer and is never sent anywhere by the plugin.',
+    `<strong>When you email us.</strong> If you write to ${mail}, we receive your email address and whatever your message contains.`,
+  ] },
+  { title: 'The plugins', body: [
+    'Vekt and Vekt Pro never connect to the internet. Activation is offline, by key file, with no account. The plugins collect no usage data, crash reports or analytics, and send nothing to us or anyone else.',
+    `Your license and settings are stored on your own Mac, in ${code('~/Library/Application Support/Alkaloid Audio/')}, and never in a project or preset.`,
+  ] },
+  { title: 'The website', body: [
+    'This site has no accounts, no forms, no analytics, no advertising and no tracking, and it sets no cookies. Its fonts, scripts and images are all served from this site itself; it loads nothing from other companies.',
+    '<strong>Hosting.</strong> This site is hosted on GitHub Pages. Like any web host, GitHub receives the technical information every web request carries, such as your IP address and browser details, and may keep it in server logs under GitHub\'s own privacy statement. We do not receive those logs.',
+    `<strong>Your browser's storage.</strong> If you pick a finish on this site, your choice is saved in your browser's local storage (${code('alkaloid.vekt-theme')}) so the next page shows the same finish. The site also notes in session storage (${code('aa-sig-drawn')}) that the signature animation has played, so it plays once per visit. Both stay in your browser and are never sent to us. You can clear them at any time in your browser's settings.`,
+    '<strong>The live demo and the in-browser accuracy test.</strong> These run entirely in your browser. A file you drop into the demo is decoded and measured on your own computer and never uploaded. The page loads files from this site only, and no audio, readings or results are sent anywhere.',
+  ] },
+  { title: 'How information is used', body: [
+    'We use the information above only to deliver your license (sign your key file with your email address and email it to you); to keep our own sales record (date, reseller, order number, email, product, price, the key\'s fingerprint, and any refund date and reason you chose to give), which lets us re-send a lost key, honor upgrade pricing such as the Vekt to Vekt Pro upgrade code sent to Vekt buyers, process refunds and keep our accounts; to handle refunds; to answer support email; and to meet legal obligations, such as tax and accounting records.',
+    'When a purchase is refunded or charged back, the key\'s fingerprint is added to the list that later versions of the plugins refuse. A fingerprint is a one-way code made from the key; the list contains no name or email address.',
+    'We do not sell, rent or share your personal information for advertising, and we do not build profiles. The only email we send you is about your purchase: your key, support replies, refund handling, and, for Vekt buyers, the Vekt Pro upgrade code.',
+    `<strong>Who else handles it.</strong> The reseller that sold your license: checkout, payment, tax, receipts and refunds. ${ph('email delivery service')}: sends the email that carries your key file. Cloudflare Email Routing: forwards mail sent to support@alkaloidaudio.com to our mailbox at ${ph('mailbox provider')}. GitHub: hosts this site.`,
+    '<strong>Legal basis (EEA and UK visitors).</strong> We use your information to perform our agreement with you (delivering and supporting your license), to meet legal obligations (tax and accounting records), and for our legitimate interests in preventing misuse of refunded keys and answering your messages.',
+    '<strong>Where it is processed.</strong> Alkaloid Audio is based in the United States, and the information above is processed there. The sales record and the key files we issue are kept in our own private storage, not on a hosted server or website.',
+  ] },
+  { title: 'Payment processing', body: [
+    'Purchases are made through an authorized reseller that acts as merchant of record. The reseller handles payment entirely, and its own privacy policy explains how it handles your information. We never see or store your card number or other payment details.',
+    `<strong>Current reseller:</strong> ${ph('store: ' + CURRENT_RESELLER)}.`,
+    `${ph('IF SELLING DIRECTLY: review tax, refund and payment-processor terms')} If you buy directly from us rather than through a reseller, we process the transaction and a payment processor handles your payment under its own privacy policy; we receive the same purchase details listed under Information collected.`,
+  ] },
+  { title: 'Cookies', body: [
+    'This site sets no cookies. The two browser-storage entries described above (your finish choice and the signature animation note) are the only things it stores, and they never leave your browser. When you go to the reseller\'s checkout, the reseller may use its own cookies under its own policy.',
+  ] },
+  { title: 'Data retention', body: [
+    `We keep the sales record and the key files we issue for ${ph('retention period')}, because a license is perpetual: the record is how we re-send a lost key, honor upgrade pricing, and refuse refunded keys. We keep support email for ${ph('retention period')}. Our delivery tool's logs record order numbers and key fingerprints only, never email addresses.`,
+    'The fingerprint of a refunded key stays in the list built into every later release of the plugins; it cannot be removed from versions already published.',
+  ] },
+  { title: 'Your rights', body: [
+    `You can ask us for a copy of the personal information we hold about you, or ask us to correct or delete it. Email ${mail} from the address you bought with, or with your order number, and we will respond within ${ph('response time: 30 days')}. Depending on where you live, you may have further rights, such as objecting to or restricting how we use your information, and complaining to your local data protection authority.`,
+    'Some limits apply. We may need to keep sales and tax records the law requires. Your key file is signed with your email address, so a correction means we issue you a new key file rather than editing the old one. A refunded key\'s fingerprint cannot be removed from releases already published.',
+  ] },
+  { title: 'Children', body: [
+    `This site and the Software are not directed at children under ${ph('minimum age: 13')}, and we do not knowingly collect personal information from them. If you believe a child has sent us personal information, email us and we will delete it.`,
+  ] },
+  { title: 'Changes to this policy', body: [
+    'If we change how we handle personal information, for example when we change resellers or add a product, we will update this policy and the date at the top. If a change is significant, we will say so on this site.',
+  ] },
+  { title: 'Contact', body: [
+    `Privacy questions and requests: ${mail}.`,
+    `${ph('entity: Alkaloid Audio LLC, an Arizona limited liability company (to be formed)')}<br />${ph('business address')}`,
+  ] },
 ];
 ---
 <Base
@@ -25,13 +74,13 @@ const sections = [
   </section>
 
   <Section idx="01" title="Privacy Policy" headingId="h-privacy">
-    <p class="body"><span class="ph">[Privacy Policy: to be written]</span></p>
+    <p class="body">This policy explains what personal information Alkaloid Audio (<span class="ph">[entity: Alkaloid Audio LLC, an Arizona limited liability company (to be formed)]</span>, "we", "us") handles, and why. In short: our plugins collect nothing and never connect to the internet, this site has no analytics and sets no cookies, and the only personal information we keep is what we need to deliver and support your license.</p>
     <p class="body"><span class="label">Last updated</span> <span class="ph">[date: to be set]</span></p>
     <dl class="terms" style="margin-top:clamp(32px,4vw,52px)">
       {sections.map((s, i) => (
         <div>
           <dt class="label">{String(i + 1).padStart(2, '0')}</dt>
-          <dd><h3>{s}</h3><p><span class="ph">[{s}: to be written]</span></p></dd>
+          <dd><h3>{s.title}</h3>{s.body.map((p) => <p set:html={p} />)}</dd>
         </div>
       ))}
     </dl>

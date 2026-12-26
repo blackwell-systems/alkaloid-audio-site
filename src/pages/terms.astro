@@ -1,21 +1,64 @@
 ---
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
+import { CURRENT_RESELLER } from '../lib/reseller';
 
-const sections = [
-  'License',
-  'Purchases and payment',
-  'Refunds',
-  'Acceptable use',
-  'Warranty disclaimer',
-  'Limitation of liability',
-  'Changes to these terms',
-  'Contact',
+/* DRAFT text (monorepo products/legal/TERMS.md, for owner review; not yet approved). Placeholders stay visibly marked
+   with .ph until the owner settles them: entity, address, date, EULA link, liability cap, governing law. */
+const ph = (s: string) => `<span class="ph">[${s}]</span>`;
+const mail = '<a href="mailto:support@alkaloidaudio.com">support@alkaloidaudio.com</a>';
+
+const sections: { title: string; body: string[] }[] = [
+  { title: 'License', body: [
+    'The Software is licensed, not sold. When you buy it, you receive a perpetual license under the EULA: one purchase, yours to keep, for personal and commercial use. A Vekt Pro license also unlocks Vekt.',
+    'Activation is offline, by a license key file, with no account. Vekt and Vekt Pro never connect to the internet. The EULA sets out what the license allows, including the restrictions, updates and upgrades, and what happens after a refund.',
+  ] },
+  { title: 'Purchases and payment', body: [
+    '<strong>The reseller.</strong> Purchases are made through an authorized reseller that acts as merchant of record. The reseller is the seller of record for the transaction: it takes your payment, calculates and collects any sales tax, VAT or GST, and issues your receipt. The reseller\'s own terms and privacy policy apply to the transaction. Alkaloid Audio is the maker of the Software and grants the license, whichever reseller you buy from.',
+    `<strong>Current reseller:</strong> ${ph('store: ' + CURRENT_RESELLER)}.`,
+    `<strong>If we sell directly.</strong> ${ph('IF SELLING DIRECTLY: review tax, refund and payment-processor terms')} If you buy directly from us rather than through a reseller, Alkaloid Audio processes the transaction, and the terms of the payment processor that handles your payment apply to the payment.`,
+    '<strong>Prices.</strong> Prices, including any launch price, are shown on this site and at checkout. The amount shown at checkout, including any tax, is the amount you pay.',
+    '<strong>From Vekt to Vekt Pro.</strong> Vekt buyers receive an upgrade code that lets them buy Vekt Pro for the difference in price. Your Vekt license stays yours.',
+    '<strong>Delivery.</strong> Your license key file is sent by email to the address you used at checkout. Keep that email: it is your copy of the key. The key file is issued to that email address, and the Software shows it as "Licensed to".',
+    `<strong>Lost key.</strong> Search your email for your purchase receipt: your key file comes with it. Bought from another store? It is also in your account there. Still can\'t find it? Email ${mail} from the address you bought with, or with your order number, and we\'ll send you a new key file.`,
+    '<strong>Links to other sites.</strong> This site links to the reseller\'s checkout and to other sites we do not control. Their terms and policies apply when you use them.',
+  ] },
+  { title: 'Refunds', body: [
+    'Every purchase of Vekt or Vekt Pro is covered by a 30-day money-back guarantee. The full policy is on the <a href="/refunds/">Refunds</a> page and is part of these Terms.',
+    `Email ${mail} within 30 days of your purchase, from the address you bought with or with your order number. You do not need to explain or prove anything. You receive the full amount you paid, including any sales tax or VAT charged at checkout. The refund is made through the reseller that sold your license.`,
+    'After a refund, your license ends. Please remove the plugin and its license key file. License keys from refunded purchases are not accepted by later versions of Vekt or Vekt Pro.',
+    'This guarantee is in addition to any rights you have under the law where you live.',
+  ] },
+  { title: 'Acceptable use', body: [
+    'The live demo code on this site is provided to run on this site only. It may not be copied, extracted or reused elsewhere.',
+    'When you use this site, please do not try to disrupt it, overload it, or get into any part of it that is not public; do not use it, or anything on it, for anything unlawful; and do not share, publish or sell a license key file, or offer the Software for download elsewhere (the EULA covers this in full).',
+  ] },
+  { title: 'Your files and the live demo', body: [
+    'The live demo and the in-browser accuracy test run entirely in your browser. A file you drop into the demo is decoded and measured on your own computer and never uploaded. The <a href="/privacy/">Privacy Policy</a> describes what this site does and does not collect.',
+  ] },
+  { title: 'Intellectual property and trademarks', body: [
+    'This site and the Software, including their text, images, renders, manuals, certificates and code, belong to Alkaloid Audio or its licensors and are protected by copyright and other laws. You may read, print and share links to this site\'s pages and documents for your own use.',
+    '"Alkaloid Audio", "Vekt", "Vekt Pro" and their logos are trademarks of Alkaloid Audio. Please do not use them in a way that suggests we made, sponsor or endorse something we did not. VST is a trademark of Steinberg Media Technologies GmbH. Audio Units, Mac and macOS are trademarks of Apple Inc. Other names belong to their owners.',
+  ] },
+  { title: 'Warranty disclaimer', body: [
+    'We work hard to make this site and the Software accurate and reliable, and the 30-day guarantee lets you get your money back if the Software is not right for you. Beyond that, and to the extent the law allows, this site and the Software are provided "as is" and "as available", without warranties of any kind, express or implied, including warranties of merchantability, fitness for a particular purpose, and non-infringement. We do not promise that this site or the Software will be uninterrupted or error-free, or that they will work with every host, system or configuration.',
+    'Some places do not allow these exclusions. If you live in one of them, some or all of this section may not apply to you, and nothing in these Terms affects rights you have as a consumer that cannot be waived.',
+  ] },
+  { title: 'Limitation of liability', body: [
+    `To the extent the law allows, Alkaloid Audio is not liable for any indirect, incidental, special, consequential or punitive damages, or for lost profits, revenue, data or work, arising from this site or the Software, even if we were told they were possible. Our total liability for any claim relating to this site or the Software is limited to ${ph('liability cap: the amount you paid for the Software')}.`,
+    'Nothing in these Terms limits liability that cannot be limited by law, such as liability for fraud, or for death or personal injury caused by negligence.',
+  ] },
+  { title: 'Governing law', body: [
+    `These Terms are governed by the laws of ${ph('governing law: the State of Arizona, USA')}, without regard to its conflict-of-laws rules. Any dispute will be heard in the courts of ${ph('venue: Maricopa County, Arizona')}, unless the law where you live gives you the right to bring it in your local courts. If you are a consumer, you keep the protection of the mandatory laws of the country where you live.`,
+  ] },
+  { title: 'Changes to these terms', body: [
+    'We may update these Terms from time to time, for example when we add a product or change resellers. The date at the top shows when they last changed. Changes apply from the date they are posted; they do not take away a license you have already bought, which stays under the EULA you accepted.',
+  ] },
+  { title: 'Contact', body: [
+    `Questions about these Terms: ${mail}.`,
+    `${ph('entity: Alkaloid Audio LLC, an Arizona limited liability company (to be formed)')}<br />${ph('business address')}`,
+  ] },
 ];
-/* owner-approved lines (FACTS, 2026-12-24), shown above the section's placeholder */
-const approved: Record<string, string> = {
-  'Acceptable use': 'The live demo code on this site is provided to run on this site only. It may not be copied, extracted or reused elsewhere.',
-};
 ---
 <Base
   title="Terms of Service. Alkaloid Audio"
@@ -29,13 +72,13 @@ const approved: Record<string, string> = {
   </section>
 
   <Section idx="01" title="Terms of Service" headingId="h-terms">
-    <p class="body"><span class="ph">[Terms of Service: to be written]</span></p>
+    <p class="body">These Terms of Service ("Terms") apply to this website, alkaloidaudio.com, and to buying Alkaloid Audio software, currently Vekt and Vekt Pro (the "Software"). Alkaloid Audio is <span class="ph">[entity: Alkaloid Audio LLC, an Arizona limited liability company (to be formed)]</span> ("we", "us"). By using this site or buying the Software, you agree to these Terms. Your use of the Software itself is governed by the Alkaloid Audio End User License Agreement (the "EULA"), which the installer shows before installing <span class="ph">[EULA link]</span>.</p>
     <p class="body"><span class="label">Last updated</span> <span class="ph">[date: to be set]</span></p>
     <dl class="terms" style="margin-top:clamp(32px,4vw,52px)">
       {sections.map((s, i) => (
         <div>
           <dt class="label">{String(i + 1).padStart(2, '0')}</dt>
-          <dd><h3>{s}</h3>{approved[s] && <p>{approved[s]}</p>}<p><span class="ph">[{s}: to be written]</span></p></dd>
+          <dd><h3>{s.title}</h3>{s.body.map((p) => <p set:html={p} />)}</dd>
         </div>
       ))}
     </dl>
