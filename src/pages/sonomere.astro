@@ -14,7 +14,7 @@ import slide from '../data/slide.json';
 // sampled every 10 ms. Zero means no estimate. The waterfall shows input spectra
 // from the same signal, earliest at the front. No audio or DSP runs in the browser.
 const { pitch, spectra } = slide;
-const initial = 82;
+const initial = 150;
 const path = (channel: number) => pitch.map((pair, i) =>
   pair[channel] ? ((i && pitch[i-1][channel] ? 'L' : 'M') + i + ' ' + (175 - pair[channel]).toFixed(1)) : ''
 ).join('');
@@ -89,20 +89,31 @@ const path = (channel: number) => pitch.map((pair, i) =>
 
   </Section>
 
-  <Section idx="02" title="The engine" headingId="engine">
+  <Section idx="02" title="First application" headingId="eq">
+    <p class="lede">An EQ that follows <span class="dim">the performance.</span></p>
+    <p class="body">In our equalizer prototype, we’re exploring three ways to put the same pitch information to work.</p>
+    <dl class="uses">
+      <div><dt>Follow a harmonic</dt><dd>Choose a harmonic and the band follows it through a run of notes, including the bends between them.</dd></div>
+      <div><dt>Shape a register</dt><dd>Set one correction for a low note and another for a high note. The EQ blends the frequency, gain and width between those two settings as you play.</dd></div>
+      <div><dt>Balance the harmonics</dt><dd>Bring out the second harmonic and soften the fourth. The adjustments follow those harmonics across the melody.</dd></div>
+    </dl>
+  </Section>
+
+  <Section idx="03" title="The engine" headingId="engine">
     <p class="lede">What’s playing, <span class="dim">and when did it change?</span></p>
-    <p class="body">Sonomere follows a single musical line, such as a voice, a bass or a lead synth. It estimates the sounding pitch and marks likely note starts. The plug-in receives those observations and decides how to change the sound. The analysis itself leaves the audio untouched.</p>
+    <p class="body">Sonomere follows one musical line at a time, on purpose: a voice, a bass, a lead synth. That focus is how we make the note dependable enough to build on. It estimates the sounding pitch and marks likely note starts. The plug-in receives those observations and decides how to change the sound. The analysis itself leaves the audio untouched.</p>
     <p class="body">We’re building Sonomere as a shared part of Alkaloid Audio. The same observation can drive different controls. A change in pitch might move a filter, ease off a cut or shift the balance between harmonics.</p>
   </Section>
 
-  <Section idx="03" title="Validation" headingId="accuracy">
-    <p class="lede">Accuracy you can hear.</p>
+  <Section idx="04" title="Validation" headingId="accuracy">
+    <p class="lede">Judged by <span class="dim">what you’d hear.</span></p>
     <p class="body">A tracker can get most of a performance right and still spoil a phrase. As a bass note fades, its second harmonic can outlast the fundamental. If the tracker jumps an octave, an EQ band following that note jumps with it.</p>
     <blockquote>How far did the EQ move from where it belonged? <span>How long did it stay there?</span></blockquote>
     <p class="body">We measure both. A wrong pitch during a quiet release and the same error on a sustained note can look identical in a count of mistakes. Measuring the EQ response tells us which passages deserve a closer listen.</p>
+    <p class="body">That fading bass note is a good example. It was one of the mistakes most likely to be heard, so we went after it. In our tests, many of those jumps are now gone.</p>
   </Section>
 
-  <Section idx="04" title="Inside Sonomere Lab" headingId="lab" id="lab">
+  <Section idx="05" title="Inside Sonomere Lab" headingId="lab" id="lab">
     <p class="lede">Slow a phrase down <span class="dim">to a single decision.</span></p>
     <p class="body">In our research workstation, we can select a run of notes, loop the recording and compare what the tracker reported with what the player did. A slide is a useful test. The pitch changes continuously, but the player may have struck the string only once.</p>
     <div class="trace">
@@ -125,26 +136,16 @@ const path = (channel: number) => pitch.map((pair, i) =>
         <span>3rd harmonic<b>{(pitch[initial][1]*3).toFixed(1)} Hz</b></span>
       </output>
     </div>
-    <p class="caption">Measured tracker output for the synthetic slide above. The third harmonic shows where an EQ following the estimated pitch would move.</p>
+    <p class="caption">Measured tracker output for the synthetic slide above. While the pitch is moving, the estimate trails slightly behind. The third harmonic shows where an EQ following it would sit.</p>
     <p class="body">A test tone gives us an exact reference. Real recordings give us the harder cases. We test across players, instruments and recording setups, keeping a separate set of performances out of tuning.</p>
   </Section>
 
-  <Section idx="05" title="Real-time audio" headingId="real-time">
+  <Section idx="06" title="Real-time audio" headingId="real-time">
     <p class="lede">Inside the plug-in. <span class="dim">On your computer.</span></p>
     <dl class="uses">
       <div><dt>While you play</dt><dd>Sonomere analyzes audio as it arrives. We measure its processing cost at sample rates from 44.1 to 192 kHz.</dd></div>
       <div><dt>When you bounce</dt><dd>We test for repeatable analysis across playback and offline rendering with the same input, settings and starting state.</dd></div>
-      <div><dt>Offline by design</dt><dd>The analysis needs no internet connection. Your audio stays on your machine.</dd></div>
-    </dl>
-  </Section>
-
-  <Section idx="06" title="First application" headingId="eq">
-    <p class="lede">An EQ that follows <span class="dim">the performance.</span></p>
-    <p class="body">In our equalizer prototype, we’re exploring three ways to put the same pitch information to work.</p>
-    <dl class="uses">
-      <div><dt>Follow a harmonic</dt><dd>Choose a harmonic and the band follows it through a run of notes, including the bends between them.</dd></div>
-      <div><dt>Shape a register</dt><dd>Set one correction for a low note and another for a high note. The EQ blends the frequency, gain and width between those two settings as you play.</dd></div>
-      <div><dt>Balance the harmonics</dt><dd>Bring out the second harmonic and soften the fourth. The adjustments follow those harmonics across the melody.</dd></div>
+      <div><dt>No internet needed</dt><dd>The analysis runs inside the plug-in. Your audio stays on your machine.</dd></div>
     </dl>
   </Section>
 
@@ -152,7 +153,13 @@ const path = (channel: number) => pitch.map((pair, i) =>
     <p class="lede">Did the player strike the string again, <span class="dim">or just let go?</span></p>
     <p class="body">Lifting a finger can leave a short, pitched sound. A softly played note can start under the ring of the previous one. In isolation the two can be hard to tell apart.</p>
     <p class="body">We’re investigating how much the preceding phrase can tell us about the next sound. The goal is an EQ that responds to a quiet entrance and leaves a release alone. Ghost notes, overlapping decays and octave errors remain active research questions.</p>
-    <a class="more" href="#lab">Return to the pitch trace ↑</a>
+  </Section>
+
+  <Section idx="08" title="Where it’s going" headingId="next">
+    <p class="lede">From single notes <span class="dim">to a whole performance.</span></p>
+    <p class="body">We want each new sound understood in relation to what was already ringing, the way a player hears it. Sonomere is in active development, and the equalizer is where it goes first.</p>
+    <p class="body">The habit of measuring everything is already in the meters we make today.</p>
+    <p class="next"><a class="more" href="/vekt/">See Vekt</a><a class="more" href="/vekt/accuracy/">Read its accuracy certificate</a></p>
   </Section>
 </Base>
 
@@ -165,7 +172,7 @@ const path = (channel: number) => pitch.map((pair, i) =>
     const index = time.valueAsNumber;
     const [source, detected] = samples[index];
     cursor.style.left = (100 * index / (samples.length - 1)) + '%';
-    const labels = [(index / 100).toFixed(2) + ' s', source.toFixed(1) + ' Hz', detected ? detected.toFixed(1) + ' Hz' : "Pending", detected ? (3 * detected).toFixed(1) + " Hz" : "Pending"];
+    const labels = [(index / 100).toFixed(2) + ' s', source.toFixed(1) + ' Hz', detected ? detected.toFixed(1) + ' Hz' : 'No pitch yet', detected ? (3 * detected).toFixed(1) + ' Hz' : 'No pitch yet'];
     values.forEach((value, i) => { value.textContent = labels[i]; });
     time.setAttribute('aria-valuetext', labels[0] + ', source ' + labels[1] + ', estimate ' + labels[2] + ", third harmonic " + labels[3]);
   }
@@ -230,6 +237,7 @@ const path = (channel: number) => pitch.map((pair, i) =>
   fieldset:has([value="follow"]:checked) .result .follow { visibility: visible; }
   .explanation { font-size: .95rem; line-height: 1.5; color: var(--ice); }
   .scope { margin-bottom: 22px; }
+  .next { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 26px; }
   .caption { font: 400 .75rem/1.6 var(--mono); color: var(--muted); margin-top: 12px; }
   .uses { margin-top: 32px; }
   .uses div { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; padding: 22px 0; border-top: 1px solid var(--border); }
