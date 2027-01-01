@@ -904,7 +904,7 @@ figcaption .cap { color: var(--value); font-size: var(--t-sm); text-align: right
   .masthead .signature { width: 116px; }
   .masthead .wrap { min-height: 68px; }
   .masthead .wrap { gap: 12px; }
-  /* two products + Support + the finish lamp fit a 390 px phone at this spacing */
+  /* Compact primary links and finish lamp */
   .nav { gap: 12px; }
   .nav a { letter-spacing: 0.1em; }
   .nav .opt { display: none; }
@@ -1008,15 +1008,19 @@ html { background-color: var(--ground); scrollbar-color: var(--faint) var(--grou
   /* the hero certificate line: the link sits under the tally and the stamp, on the left edge, not stranded right */
   .cert-line .more { margin-left: 0; order: 1; flex: 1 1 100%; }
 }
-@media (max-width: 350px) {
-  .masthead .wrap { gap: 6px; }
-  .masthead .wrap .signature { width: 82px; }
+@media (min-width: 641px) and (max-width: 860px) {
+  .masthead .signature { width: 144px; }
+  .nav { gap: 14px; }
+  .nav a { letter-spacing: .08em; }
+  .finish-btn .fp-label { display: none; }
 }
-@media (max-width: 380px) {
-  /* the narrowest phones: the masthead fits without a sideways scroll */
-  .masthead .signature { width: 96px; }
-  .nav { gap: 9px; }
-  .nav a { letter-spacing: 0.06em; }
+@media (max-width: 490px) {
+  /* Keep the finish picker alongside the brand and give the links a full row. */
+  .masthead > .wrap { position: relative; flex-direction: column; align-items: stretch; gap: 0; padding-top: 6px; }
+  .masthead > .wrap > a { align-self: flex-start; display: flex; align-items: center; min-height: 42px; }
+  .nav { justify-content: space-between; gap: 8px; min-height: 42px; }
+  .finish-pick { position: absolute; right: var(--gutter); top: 10px; }
+  .finish-menu { top: 54px; }
 }
 
 /* home: a product image links to its product page (a cover link over the figure; the image stays decorative-correct, the link carries the name) */

@@ -8,20 +8,55 @@ const notes = [
   { name: 'A1', hz: 55, levels: [84, 63, 73, 38, 49, 32, 27, 34, 18, 12] },
   { name: 'E3', hz: 440 * 2 ** (-17 / 12), levels: [88, 57, 47] },
 ];
+import slide from '../data/slide.json';
+
+// Two seconds of a synthetic A2–E3 slide. Each pair is [source, tracker] in Hz,
+// sampled every 10 ms. Zero means no estimate. The waterfall shows input spectra
+// from the same signal, earliest at the front. No audio or DSP runs in the browser.
+const { pitch, spectra } = slide;
+const initial = 82;
+const path = (channel: number) => pitch.map((pair, i) =>
+  pair[channel] ? ((i && pitch[i-1][channel] ? 'L' : 'M') + i + ' ' + (175 - pair[channel]).toFixed(1)) : ''
+).join('');
 ---
-<Base title="Sonomere. Alkaloid Audio" current="sonomere"
-  description="How Alkaloid Audio’s listening engine follows a single instrument or voice. See why an EQ cut at 165 Hz can help one bass note and thin out the next."
-  ogImage="/og-sonomere.png" ogImageAlt="Sonomere. A comparison of the harmonics of A1 and E3.">
+<Base title="Sonomere. Sound, understood. Alkaloid Audio" current="sonomere"
+  description="Explore Sonomere, the real-time acoustic analysis engine in development at Alkaloid Audio. Follow a bass note and see what a pitch error does to an EQ."
+  ogImage="/og-sonomere.png" ogImageAlt="Sound, understood. Sonomere and the changing harmonic spectrum of a sliding note.">
   <section class="opening" aria-labelledby="name">
     <HeroMark />
     <div class="wrap grid">
       <div class="story">
-        <p class="label">Acoustic research</p>
-        <h1 id="name">Sonomere</h1>
-        <p class="lede">The listening engine we’re building at Alkaloid Audio.</p>
-        <p class="body">Play a low A on a bass. You hear a resonance at 165 Hz, so you cut it. Then you play the E above it, and the note sounds thin.</p>
-        <p class="body"><strong>On the A, 165 Hz is the third harmonic. On the E, it’s almost exactly the fundamental.</strong></p>
+        <p class="wordmark">Sonomere</p>
+        <h1 id="name">Sound,<br />understood.</h1>
+        <p class="engine-intro">A real-time acoustic intelligence engine designed to give audio processors musical context.</p>
+        <p class="label credit">In development at Alkaloid Audio</p>
       </div>
+      <figure class="waterfall">
+        <svg viewBox="0 0 720 440" role="img" aria-label="Spectra of a test tone rising from A2 to E3. Each ridge follows one harmonic as the pitch rises.">
+          <defs>
+            <linearGradient id="ridge" x1="0" y1="0" x2="0" y2="1">
+              <stop stop-color="var(--gem)" stop-opacity=".23" />
+              <stop offset="1" stop-color="var(--ground)" />
+            </linearGradient>
+          </defs>
+          {spectra.slice().reverse().map((row, i) => {
+            const profile = 'M0 0' + row.map((v,j) => 'L'+(j*2)+' '+(-v)).join('') + 'V0';
+            return <g transform={`translate(${170-i*2.5} ${118+i*4.65})`}>
+              <defs><path id={`row-${i}`} d={profile} /></defs><use href={`#row-${i}`} fill="var(--ground)" />
+              <use href={`#row-${i}`} fill="url(#ridge)" stroke={i%10 === 0 ? 'var(--ice)' : 'var(--gem)'} stroke-opacity={.32+.65*i/60} stroke-width="1.2"/>
+            </g>;
+          })}
+        </svg>
+        <figcaption><span>Test signal / A2 to E3</span><a href="#lab">Inspect the slide ↓</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <Section idx="01" title="The problem" headingId="meaning">
+    <p class="lede">One frequency. <span class="dim">Two musical meanings.</span></p>
+    <p class="body">Play a low A on a bass. Its third harmonic rings out a little too strongly at 165 Hz. A narrow cut there brings it back into balance.</p>
+    <p class="body">Now play E3. Its fundamental is 164.8 Hz. The same cut takes the weight out of a note you wanted to keep.</p>
+    <p class="body">Switch the EQ below to follow the third harmonic. Watch where the cut lands on the second note.</p>
       <div class="example">
         <fieldset>
           <legend class="label">Where the EQ cuts</legend>
@@ -51,48 +86,128 @@ const notes = [
         </fieldset>
         <p class="caption">Illustration · Frequency in Hz · Example harmonic levels</p>
       </div>
-    </div>
-  </section>
 
-  <Section idx="01" title="Listening" headingId="listening">
-    <p class="lede">A bass string can ring twice. <span class="dim">Did you play two notes?</span></p>
-    <p class="body">Lift your finger from a string and you can hear a short, pitched sound. An EQ that follows every pitch it hears might move just as you finish the phrase.</p>
-    <p class="body">Sonomere follows one musical line at a time, such as a bass, a voice or a lead. It estimates the pitch and looks for the start of a new note. It checks whether the sound settles into a steady vibration or dies away after the attack.</p>
-    <p class="body">The analysis runs inside the plug-in on your computer. Your audio stays there. Sonomere reports what it hears. The plug-in decides how to respond.</p>
   </Section>
 
-  <Section idx="02" title="At the controls" headingId="controls">
-    <p class="lede">Three ways to use the note <span class="dim">in an equalizer.</span></p>
-    <p class="body">Our first test for Sonomere is an EQ for single instruments and voices.</p>
+  <Section idx="02" title="The engine" headingId="engine">
+    <p class="lede">What’s playing, <span class="dim">and when did it change?</span></p>
+    <p class="body">Sonomere follows a single musical line, such as a voice, a bass or a lead synth. It estimates the sounding pitch and marks likely note starts. The plug-in receives those observations and decides how to change the sound. The analysis itself leaves the audio untouched.</p>
+    <p class="body">We’re building Sonomere as a shared part of Alkaloid Audio. The same observation can drive different controls. A change in pitch might move a filter, ease off a cut or shift the balance between harmonics.</p>
+  </Section>
+
+  <Section idx="03" title="Validation" headingId="accuracy">
+    <p class="lede">Accuracy you can hear.</p>
+    <p class="body">A tracker can get most of a performance right and still spoil a phrase. As a bass note fades, its second harmonic can outlast the fundamental. If the tracker jumps an octave, an EQ band following that note jumps with it.</p>
+    <blockquote>How far did the EQ move from where it belonged? <span>How long did it stay there?</span></blockquote>
+    <p class="body">We measure both. A wrong pitch during a quiet release and the same error on a sustained note can look identical in a count of mistakes. Measuring the EQ response tells us which passages deserve a closer listen.</p>
+  </Section>
+
+  <Section idx="04" title="Inside Sonomere Lab" headingId="lab" id="lab">
+    <p class="lede">Slow a phrase down <span class="dim">to a single decision.</span></p>
+    <p class="body">In our research workstation, we can select a run of notes, loop the recording and compare what the tracker reported with what the player did. A slide is a useful test. The pitch changes continuously, but the player may have struck the string only once.</p>
+    <div class="trace">
+      <div class="keys"><span>Source pitch</span><span>Tracker estimate</span></div>
+      <div class="graph">
+        <svg viewBox="0 0 199 75" preserveAspectRatio="none" aria-hidden="true">
+          {[110, 137.5, 165].map(hz => <path d={`M0 ${175-hz}h199`} stroke="var(--border)" />)}
+          <path d={path(0)} stroke="var(--ice)" stroke-dasharray="4 4" />
+          <path d={path(1)} stroke="var(--gem)" stroke-width="2.5" />
+        </svg>
+        <i style={`left:${100*initial/(pitch.length-1)}%`}></i>
+      </div>
+      <div class="scale"><span>0 s</span><span>1 s</span><span>2 s</span></div>
+      <label for="time" class="label">Inspect the slide</label>
+      <input id="time" type="range" min="0" max={pitch.length-1} value={initial} data-pitch={JSON.stringify(pitch)} />
+      <output for="time">
+        <span>Time<b>{(initial/100).toFixed(2)} s</b></span>
+        <span>Source<b>{pitch[initial][0]} Hz</b></span>
+        <span>Estimate<b>{pitch[initial][1]} Hz</b></span>
+        <span>3rd harmonic<b>{(pitch[initial][1]*3).toFixed(1)} Hz</b></span>
+      </output>
+    </div>
+    <p class="caption">Measured tracker output for the synthetic slide above. The third harmonic shows where an EQ following the estimated pitch would move.</p>
+    <p class="body">A test tone gives us an exact reference. Real recordings give us the harder cases. We test across players, instruments and recording setups, keeping a separate set of performances out of tuning.</p>
+  </Section>
+
+  <Section idx="05" title="Real-time audio" headingId="real-time">
+    <p class="lede">Inside the plug-in. <span class="dim">On your computer.</span></p>
     <dl class="uses">
-      <div><dt>Follow a harmonic</dt><dd>Choose the third harmonic once. As the player moves up the neck or bends a string, the EQ band moves with it.</dd></div>
-      <div><dt>Shape a register</dt><dd>Set a cut for the lowest notes and a gentler one higher up. The EQ blends the frequency, gain and width of the band between those settings.</dd></div>
-      <div><dt>Balance the harmonics</dt><dd>Bring up the second harmonic and soften the fourth. The same adjustments follow each note through the phrase.</dd></div>
+      <div><dt>While you play</dt><dd>Sonomere analyzes audio as it arrives. We measure its processing cost at sample rates from 44.1 to 192 kHz.</dd></div>
+      <div><dt>When you bounce</dt><dd>We test for repeatable analysis across playback and offline rendering with the same input, settings and starting state.</dd></div>
+      <div><dt>Offline by design</dt><dd>The analysis needs no internet connection. Your audio stays on your machine.</dd></div>
     </dl>
   </Section>
 
-  <Section idx="03" title="Testing" headingId="testing">
-    <p class="lede">How long did the EQ spend <span class="dim">in the wrong place?</span></p>
-    <p class="body">As a bass note fades, its second harmonic can outlast the fundamental. A tracker can jump up an octave even though the player hasn’t moved. Resist that jump too strongly and the tracker can miss a real octave leap.</p>
-    <p class="body">We test both cases on recorded performances. Where we have a reliable note reference, we run the same EQ twice, once with the reference and once with the detected notes. We measure how far the curves diverge and how long the difference lasts.</p>
-    <p class="body">Sonomere is still in development. Slapped notes, natural harmonics and the noise of a string being released remain difficult cases. Chords and overlapping voices are outside the scope of this tracker.</p>
+  <Section idx="06" title="First application" headingId="eq">
+    <p class="lede">An EQ that follows <span class="dim">the performance.</span></p>
+    <p class="body">In our equalizer prototype, we’re exploring three ways to put the same pitch information to work.</p>
+    <dl class="uses">
+      <div><dt>Follow a harmonic</dt><dd>Choose a harmonic and the band follows it through a run of notes, including the bends between them.</dd></div>
+      <div><dt>Shape a register</dt><dd>Set one correction for a low note and another for a high note. The EQ blends the frequency, gain and width between those two settings as you play.</dd></div>
+      <div><dt>Balance the harmonics</dt><dd>Bring out the second harmonic and soften the fourth. The adjustments follow those harmonics across the melody.</dd></div>
+    </dl>
+  </Section>
+
+  <Section idx="07" title="Open research" headingId="research">
+    <p class="lede">Did the player strike the string again, <span class="dim">or just let go?</span></p>
+    <p class="body">Lifting a finger can leave a short, pitched sound. A softly played note can start under the ring of the previous one. In isolation the two can be hard to tell apart.</p>
+    <p class="body">We’re investigating how much the preceding phrase can tell us about the next sound. The goal is an EQ that responds to a quiet entrance and leaves a release alone. Ghost notes, overlapping decays and octave errors remain active research questions.</p>
+    <a class="more" href="#lab">Return to the pitch trace ↑</a>
   </Section>
 </Base>
 
+<script>
+  const time = document.querySelector<HTMLInputElement>('#time')!;
+  const samples: number[][] = JSON.parse(time.dataset.pitch!);
+  const values = document.querySelectorAll('.trace output b');
+  const cursor = document.querySelector<HTMLElement>('.graph i')!;
+  function inspect() {
+    const index = time.valueAsNumber;
+    const [source, detected] = samples[index];
+    cursor.style.left = (100 * index / (samples.length - 1)) + '%';
+    const labels = [(index / 100).toFixed(2) + ' s', source.toFixed(1) + ' Hz', detected ? detected.toFixed(1) + ' Hz' : "Pending", detected ? (3 * detected).toFixed(1) + " Hz" : "Pending"];
+    values.forEach((value, i) => { value.textContent = labels[i]; });
+    time.setAttribute('aria-valuetext', labels[0] + ', source ' + labels[1] + ', estimate ' + labels[2] + ", third harmonic " + labels[3]);
+  }
+  time.addEventListener('input', inspect);
+  inspect();
+</script>
 <style>
   .opening { padding-top: var(--page-top); }
-  .opening .grid { align-items: center; row-gap: 40px; }
-  .story { grid-column: 1 / span 5; }
-  .example { grid-column: 7 / -1; min-width: 0; }
-  h1 { font-size: clamp(2.8rem, 6vw, 5.6rem); letter-spacing: -.065em; line-height: 1.05; color: var(--ice); margin: 18px 0 30px; font-weight: 500; }
-  .story .lede { font-size: var(--t-lg); max-width: 28ch; line-height: 1.35; }
-  .lede + .body { margin-top: 26px; }
+  .opening .grid { align-items: center; row-gap: 24px; }
+  .story { grid-column: 1 / span 6; z-index: 1; }
+  .wordmark { color: var(--gem); font: 500 clamp(1rem,1.6vw,1.45rem)/1.2 var(--mono); letter-spacing: .42em; text-transform: uppercase; }
+  h1 { font-size: clamp(2.85rem,7.35vw,7.1rem); line-height: .98; letter-spacing: -.065em; margin: .35em 0; }
+  .engine-intro { font-size: var(--t-lg); max-width: 34ch; color: var(--value); line-height: 1.45; }
+  .credit { margin-top: 32px; }
+  .waterfall { grid-column: 7 / -1; min-width: 0; }
+  .waterfall svg { width: 111%; margin-left: -11%; }
+  .waterfall figcaption,.scale,.keys { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: var(--muted); font: 400 .78rem/1.5 var(--mono); }
+  .waterfall a { color: var(--gem); }
+  .lede + .body,.caption + .body { margin-top: 26px; }
+  .example, .trace { max-width: 735px; margin-top: 36px; }
+  .trace { border: 1px solid var(--border); background: var(--card); padding: clamp(14px,3vw,32px); }
+  .keys { justify-content: flex-start; gap: 18px; color: var(--ice); }
+  .keys span::before { content: ''; display: inline-block; vertical-align: middle; width: 22px; border-top: 2px dashed; margin-right: 8px; }
+  .keys span+span { color: var(--gem); }
+  .keys span+span::before { border-top-style: solid; }
+  .graph { position: relative; margin-top: 22px; }
+  .graph svg { display: block; width: 100%; height: clamp(155px,17vw,240px); }
+  .graph path { fill: none; vector-effect: non-scaling-stroke; }
+  .graph i { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--ice); }
+  .scale { margin: 5px 0 20px; }
+  #time { display: block; width: 100%; accent-color: var(--gem); min-height: 36px; margin: 0; cursor: ew-resize; }
+  output { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: .85rem; color: var(--muted); }
+  output b { display: block; font: 500 clamp(.8rem,1.6vw,1.25rem)/1.7 var(--mono); }
+  blockquote { margin: 36px 0; border-left: 2px solid var(--gem); padding-left: 5%; max-width: 32ch; font-size: var(--t-xl); line-height: 1.25; letter-spacing: -.03em; color: var(--ice); }
+  blockquote span { color: var(--gem); }
+  @media (max-width:860px) { .story,.waterfall { grid-column: 1 / -1; } .waterfall svg { margin: 0; width: 100%; } h1 { font-size: clamp(2.75rem,12vw,5rem); } }
   fieldset { min-width: 0; margin: 0; padding: clamp(14px, 2.1vw, 30px); border: 1px solid var(--border); background: var(--card); }
   legend { padding: 0 10px; }
   .choices, .readout, .axis { display: flex; align-items: center; font: 500 var(--t-sm)/1.4 var(--mono); }
   .choices { gap: 4px; font-size: clamp(.75rem, 1.1vw, .875rem); }
   .choices label { position: relative; flex: 1; padding: 12px 2px; text-align: center; color: var(--value); cursor: pointer; border: 1px solid var(--border); }
-  input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; margin: 0; }
+  .choices input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; margin: 0; }
   label:has(:checked) { border-color: var(--gem); color: var(--ice); background: var(--gem-deep); }
   label:has(:focus-visible) { outline: 2px solid var(--ice); outline-offset: 2px; }
   .scope { padding: 0 10px; }
@@ -120,6 +235,5 @@ const notes = [
   .uses div { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; padding: 22px 0; border-top: 1px solid var(--border); }
   dt { color: var(--ice); font-weight: 500; }
   dd { color: var(--value); max-width: 48ch; margin: 0; }
-  @media (max-width: 860px) { .story,.example { grid-column: 1 / -1; } }
-  @media (max-width: 580px) { .uses div { grid-template-columns: 1fr; gap: 6px; } }
+  @media (max-width:580px) { output span { width: 46%; } .uses div { grid-template-columns: 1fr; gap: 6px; } }
 </style>
