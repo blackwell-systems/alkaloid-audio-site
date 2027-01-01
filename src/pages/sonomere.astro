@@ -1,4 +1,5 @@
 ---
+import SonomereSpectrum from '../components/SonomereSpectrum.astro';
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
 import HeroMark from '../components/HeroMark.astro';
@@ -13,7 +14,7 @@ import slide from '../data/slide.json';
 // Two seconds of a synthetic A2–E3 slide. Each pair is [source, tracker] in Hz,
 // sampled every 10 ms. Zero means no estimate. The waterfall shows input spectra
 // from the same signal, earliest at the front. No audio or DSP runs in the browser.
-const { pitch, spectra } = slide;
+const { pitch } = slide;
 const initial = 150;
 const path = (channel: number) => pitch.map((pair, i) =>
   pair[channel] ? ((i && pitch[i-1][channel] ? 'L' : 'M') + i + ' ' + (175 - pair[channel]).toFixed(1)) : ''
@@ -28,26 +29,12 @@ const path = (channel: number) => pitch.map((pair, i) =>
       <div class="story">
         <p class="wordmark">Sonomere</p>
         <h1 id="name">Sound,<br />understood.</h1>
-        <p class="engine-intro">A real-time acoustic intelligence engine designed to give audio processors musical context.</p>
-        <p class="label credit">In development at Alkaloid Audio</p>
+        <p class="engine-intro">A real-time acoustic intelligence engine developed by Alkaloid Audio.</p>
+        <p class="body context">Our research in digital signal processing and machine learning explores how audio processors can respond to individual notes, their harmonics and the relationships between successive sounds.</p>
         <a class="more" href="/sonomere/research/">Inside the research</a>
       </div>
       <figure class="waterfall">
-        <svg viewBox="0 0 720 440" role="img" aria-label="Spectra of a test tone rising from A2 to E3. Each ridge follows one harmonic as the pitch rises.">
-          <defs>
-            <linearGradient id="ridge" x1="0" y1="0" x2="0" y2="1">
-              <stop stop-color="var(--gem)" stop-opacity=".23" />
-              <stop offset="1" stop-color="var(--ground)" />
-            </linearGradient>
-          </defs>
-          {spectra.slice().reverse().map((row, i) => {
-            const profile = 'M0 0' + row.map((v,j) => 'L'+(j*2)+' '+(-v)).join('') + 'V0';
-            return <g transform={`translate(${170-i*2.5} ${118+i*4.65})`}>
-              <defs><path id={`row-${i}`} d={profile} /></defs><use href={`#row-${i}`} fill="var(--ground)" />
-              <use href={`#row-${i}`} fill="url(#ridge)" stroke={i%10 === 0 ? 'var(--ice)' : 'var(--gem)'} stroke-opacity={.32+.65*i/60} stroke-width="1.2"/>
-            </g>;
-          })}
-        </svg>
+        <SonomereSpectrum />
         <figcaption><span>Test signal / A2 to E3</span><a href="#lab">Inspect the slide ↓</a></figcaption>
       </figure>
     </div>
@@ -103,6 +90,7 @@ const path = (channel: number) => pitch.map((pair, i) =>
   <Section idx="03" title="The engine" headingId="engine">
     <p class="lede">What’s playing, <span class="dim">and when did it change?</span></p>
     <p class="body">Sonomere follows one musical line at a time, on purpose: a voice, a bass, a lead synth. That focus is how we make the note dependable enough to build on. It estimates the sounding pitch and marks likely note starts. The plug-in receives those observations and decides how to change the sound. The analysis itself leaves the audio untouched.</p>
+    <p class="body">The pitch tracker in our equalizer prototype uses conventional digital signal processing. Alongside it, we’ve trained experimental models offline to study how the preceding phrase helps distinguish a new note from a release.</p>
     <p class="body">We’re building Sonomere as a shared part of Alkaloid Audio. The same observation can drive different controls. A change in pitch might move a filter, ease off a cut or shift the balance between harmonics.</p>
   </Section>
 
@@ -154,7 +142,7 @@ const path = (channel: number) => pitch.map((pair, i) =>
   <Section idx="07" title="Open research" headingId="research">
     <p class="lede">Did the player strike the string again, <span class="dim">or just let go?</span></p>
     <p class="body">Lifting a finger can leave a short, pitched sound. A softly played note can start under the ring of the previous one. In isolation the two can be hard to tell apart.</p>
-    <p class="body">We’ve trained experimental models offline to investigate whether the preceding phrase helps distinguish a new note from a release. Our equalizer prototype still uses conventional digital signal processing for pitch tracking.</p>
+    <p class="body">One challenge in training a model is finding out what it learned. Can it recognize the gesture when the player, instrument and recording environment all change?</p>
     <a class="more" href="/sonomere/research/">What did the models learn?</a>
   </Section>
 
@@ -189,9 +177,9 @@ const path = (channel: number) => pitch.map((pair, i) =>
   .wordmark { color: var(--gem); font: 500 clamp(1rem,1.6vw,1.45rem)/1.2 var(--mono); letter-spacing: .42em; text-transform: uppercase; }
   h1 { font-size: clamp(2.85rem,7.35vw,7.1rem); line-height: .98; letter-spacing: -.065em; margin: .35em 0; }
   .engine-intro { font-size: var(--t-lg); max-width: 34ch; color: var(--value); line-height: 1.45; }
-  .credit { margin-top: 32px; }
+  .context { margin-top: 20px; max-width: 48ch; }
   .waterfall { grid-column: 7 / -1; min-width: 0; }
-  .waterfall svg { width: 111%; margin-left: -11%; }
+  .waterfall :global(svg) { width: 111%; margin-left: -11%; }
   .waterfall figcaption,.scale,.keys { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: var(--muted); font: 400 .78rem/1.5 var(--mono); }
   .waterfall a { color: var(--gem); }
   .lede + .body,.caption + .body { margin-top: 26px; }
@@ -211,7 +199,7 @@ const path = (channel: number) => pitch.map((pair, i) =>
   output b { display: block; font: 500 clamp(.8rem,1.6vw,1.25rem)/1.7 var(--mono); }
   blockquote { margin: 36px 0; border-left: 2px solid var(--gem); padding-left: 5%; max-width: 32ch; font-size: var(--t-xl); line-height: 1.25; letter-spacing: -.03em; color: var(--ice); }
   blockquote span { color: var(--gem); }
-  @media (max-width:860px) { .story,.waterfall { grid-column: 1 / -1; } .waterfall svg { margin: 0; width: 100%; } h1 { font-size: clamp(2.75rem,12vw,5rem); } }
+  @media (max-width:860px) { .story,.waterfall { grid-column: 1 / -1; } .waterfall :global(svg) { margin: 0; width: 100%; } h1 { font-size: clamp(2.75rem,12vw,5rem); } }
   fieldset { min-width: 0; margin: 0; padding: clamp(14px, 2.1vw, 30px); border: 1px solid var(--border); background: var(--card); }
   legend { padding: 0 10px; }
   .choices, .readout, .axis { display: flex; align-items: center; font: 500 var(--t-sm)/1.4 var(--mono); }
