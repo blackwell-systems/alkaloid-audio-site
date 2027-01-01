@@ -1,0 +1,19 @@
+---
+import { spectra } from '../data/slide.json';
+// Input spectra for the synthetic A2–E3 slide, earliest at the front.
+---
+<svg viewBox="0 0 720 440" role="img" aria-label="Spectra of a test tone rising from A2 to E3. Each ridge follows one harmonic as the pitch rises.">
+  <defs>
+    <linearGradient id="ridge" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="var(--gem)" stop-opacity=".23" />
+      <stop offset="1" stop-color="var(--ground)" />
+    </linearGradient>
+  </defs>
+  {spectra.slice().reverse().map((row, i) => {
+    const profile = 'M0 0' + row.map((v,j) => 'L'+(j*2)+' '+(-v)).join('') + 'V0';
+    return <g transform={`translate(${170-i*2.5} ${118+i*4.65})`}>
+      <defs><path id={`row-${i}`} d={profile} /></defs><use href={`#row-${i}`} fill="var(--ground)" />
+      <use href={`#row-${i}`} fill="url(#ridge)" stroke={i%10 === 0 ? 'var(--ice)' : 'var(--gem)'} stroke-opacity={.32+.65*i/60} stroke-width="1.2"/>
+    </g>;
+  })}
+</svg>

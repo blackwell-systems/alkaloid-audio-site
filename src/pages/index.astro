@@ -1,4 +1,5 @@
 ---
+import SonomereSpectrum from '../components/SonomereSpectrum.astro';
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
 import Signature from '../components/Signature.astro';
@@ -22,7 +23,7 @@ const idx = () => String(++n).padStart(2, '0');
 ---
 <Base
   title="Alkaloid Audio"
-  description="Alkaloid Audio is a boutique audio software house. Vekt is a precision level and dynamics meter for mixing and mastering, verified against the published standard test vectors on every build. Vekt Pro is a loudness, dynamics and stereo analysis meter for mixing, mastering and delivery. Both are finished like hardware."
+  description="Alkaloid Audio develops technology for understanding, measuring and shaping sound. Explore Vekt and Vekt Pro metering and our research into real-time acoustic analysis with Sonomere."
   masthead="emblem"
   current="home"
 >
@@ -31,7 +32,7 @@ const idx = () => String(++n).padStart(2, '0');
     <div class="wrap grid">
       <Signature as="p" draw />
       <EmblemMoment />
-      <h1 class="statement">Alkaloid Audio is a boutique audio software house <span class="dim">building deeply-modeled instruments, and the engines and effects behind them.</span></h1>
+      <h1 class="statement">We develop technology for understanding, measuring and shaping sound. <span class="dim">From precision metering to intelligent audio processing and deeply modeled instruments.</span></h1>
     </div>
   </section>
 
@@ -90,14 +91,36 @@ const idx = () => String(++n).padStart(2, '0');
     <a class="more" href="/vekt/accuracy/">Read the certificate</a>
   </Section>
 
-  <Section idx={idx()} title="Research" headingId="h-research">
-    <p class="lede">Sonomere. <span class="dim">Sound, understood.</span></p>
-    <a class="more" href="/sonomere/">Inside the listening engine</a>
+  <Section idx={idx()} title="Research & technology" headingId="h-research">
+    <div class="feature research">
+      <figure class="spectrum">
+        <SonomereSpectrum />
+        <figcaption class="label">Test signal / A2 to E3</figcaption>
+      </figure>
+      <div class="feature-text">
+        <p class="lede">Sonomere. <span class="dim">Sound, understood.</span></p>
+        <p class="body">A real-time acoustic intelligence engine in development at Alkaloid Audio.</p>
+        <p class="body">Our research brings together digital signal processing, machine learning and the study of musical performances. How can an EQ follow a bass line through a slide? How can it tell a new note from the ringing string a player just released?</p>
+        <div class="research-links">
+          <a class="more" href="/sonomere/">Explore Sonomere</a>
+          <a class="more" href="/sonomere/research/">Inside our research</a>
+        </div>
+      </div>
+    </div>
   </Section>
 
 </Base>
 
 <style>
+  .spectrum { grid-column: 1 / span 5; margin: 0; align-self: center; }
+  .spectrum :global(svg) { width: 100%; display: block; }
+  .research .body { margin-bottom: 18px; }
+  .research-links { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+  .research-links .more { margin-top: 0; }
+  @media (max-width: 860px) {
+    .spectrum { grid-column: 1 / -1; width: min(100%, 520px); margin-inline: auto; }
+    .research { row-gap: 20px; }
+  }
   /* Vekt Pro: the real Pro face, framed like the Pro page's hero; the VEKT logotype with PRO beside it */
   /* the Pro face is landscape (meter + analysis pane): it takes the gutter column too, so it reads at the weight of Vekt's portrait unit */
   .pro-fig { margin: 0; grid-column: 1 / span 5; }
