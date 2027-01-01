@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro';
+import HeroMark from '../../components/HeroMark.astro';
+import Section from '../../components/Section.astro';
+---
+<Base title="What did the models learn? Sonomere research. Alkaloid Audio" current="sonomere"
+  description="Inside Alkaloid Audio’s experiments with machine learning, recording fingerprints and the difference between a new note and a ringing string."
+  ogImage="/og-sonomere.png" ogImageAlt="Sonomere. Sound, understood. The harmonic spectrum of a sliding note.">
+  <section class="doc-intro" aria-labelledby="page-title">
+    <HeroMark />
+    <div class="wrap grid">
+      <div class="doc-intro-body">
+        <p class="label doc-eyebrow"><a href="/sonomere/">Sonomere</a> / Research</p>
+        <h1 id="page-title">What did the<br />models learn?</h1>
+        <p class="lede">We set out to recognize the gesture a musician made. <span class="dim">Could a model take a shortcut by recognizing the recording?</span></p>
+        <p class="body">At Alkaloid Audio, we’ve trained experimental models offline to study how notes begin, overlap and end. Our equalizer prototype uses conventional digital signal processing for pitch tracking. The machine learning work is still experimental.</p>
+      </div>
+    </div>
+  </section>
+
+  <Section idx="01" title="Training" headingId="training">
+    <p class="lede">One string. <span class="dim">Two reasons for it to ring.</span></p>
+    <p class="body">A bassist plays a short note and stops it with a fingertip. A moment later, lifting that finger sets the string vibrating again. Both sounds can have a pitch. Should the EQ follow the second one?</p>
+    <p class="body">We used labeled recordings to train models to distinguish events such as a new note, a continuing note and a release. Then we changed the question we asked of the models. Could they make that distinction on recordings from an unfamiliar source?</p>
+  </Section>
+
+  <Section idx="02" title="Recording fingerprints" headingId="fingerprints">
+    <p class="lede">The sound of the session <span class="dim">can give the game away.</span></p>
+    <p class="body">Imagine a collection where every muted note comes from one studio and every sustained note comes from another. A model could score well simply by recognizing the room. Give it a muted note from the second studio and the shortcut fails.</p>
+    <p class="body">We tested whether the acoustic information we use to describe a sound could also identify its recording source. Even when we matched the instrument family and the kind of event, the source was often recognizable.</p>
+    <p class="body">That leaves an important question open. Which clues did the event classifier actually use? It’s one reason we judge our experiments on unfamiliar recording sources and keep a separate set of performances out of tuning.</p>
+  </Section>
+
+  <Section idx="03" title="Musical context" headingId="context">
+    <p class="lede">What was still ringing <span class="dim">when the next note began?</span></p>
+    <p class="body">Pick a guitar string. Let it ring as you pick another. The second attack arrives on top of a sound that’s already changing.</p>
+    <p class="body">We trained small neural networks that could use information from earlier in the phrase. On some guitar recordings, that context helped the models distinguish what happened at the next event.</p>
+    <aside aria-label="Limits of the experiment">
+      <p class="label">What the model already knew</p>
+      <p>We supplied the event times for that comparison. During playback, the engine also has to find those moments on its own. A soft entrance under a ringing string is easy to miss.</p>
+    </aside>
+    <p class="body">That distinction matters to a player. Even a perfect description of a note comes too late if the processor missed its attack.</p>
+  </Section>
+
+  <Section idx="04" title="Sonomere Lab" headingId="lab">
+    <p class="lede">Where two versions disagree.</p>
+    <p class="body">Sonomere Lab is the workstation we built to investigate individual decisions. Training runs separately. In the Lab we can take the same few seconds of a performance and compare two analyses against the recording.</p>
+    <dl>
+      <div><dt>The recording</dt><dd>Loop the phrase and inspect the waveform alongside the spectrogram. Where does the next attack become audible?</dd></div>
+      <div><dt>The interpretation</dt><dd>Follow the pitch estimate and the events the engine marked. Did the pitch change because the player moved, or because a harmonic grew louder than the fundamental?</dd></div>
+      <div><dt>The comparison</dt><dd>Line up both runs on the same timeline. Select the notes around a disagreement and listen to the lead-in as well as the moment itself.</dd></div>
+    </dl>
+    <a class="more" href="/sonomere/#lab">Inspect a measured pitch trace</a>
+  </Section>
+
+  <Section idx="05" title="Evaluation" headingId="evaluation">
+    <p class="lede">What would the EQ do?</p>
+    <p class="body">On a fading bass note, a tracker can jump up an octave as the fundamental dies away. An engineer can make the tracker more reluctant to move. Now play a real octave leap. Does the EQ hang on to the old note?</p>
+    <p class="body">We check both passages and measure how far the EQ strays from the intended correction and how long it stays there. We also go back to recordings that worked before the change. A fix for one player can make things worse for another.</p>
+    <p class="body">That’s the test facing our machine learning experiments. Can they help the processor move at the right moment on a performance it has never heard?</p>
+    <a class="more" href="/sonomere/#meaning">See how a note moves the EQ</a>
+  </Section>
+</Base>
+
+<style>
+  h1 { font-size: clamp(2.55rem, 6.4vw, 6rem); line-height: 1; letter-spacing: -.06em; margin-bottom: 32px; }
+  .lede + .body { margin-top: 26px; }
+  aside { margin: 32px 0; padding: 4px 0 4px 24px; max-width: 56ch; border-left: 2px solid var(--gem); color: var(--ice); }
+  aside .label { color: var(--gem); margin-bottom: 12px; }
+  dl { margin-top: 32px; }
+  dl div { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; padding: 22px 0; border-top: 1px solid var(--border); }
+  dt { color: var(--ice); font-weight: 500; }
+  dd { color: var(--value); max-width: 48ch; }
+  @media (max-width: 580px) { dl div { grid-template-columns: 1fr; gap: 6px; } }
+</style>

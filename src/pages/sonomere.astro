@@ -30,6 +30,7 @@ const path = (channel: number) => pitch.map((pair, i) =>
         <h1 id="name">Sound,<br />understood.</h1>
         <p class="engine-intro">A real-time acoustic intelligence engine designed to give audio processors musical context.</p>
         <p class="label credit">In development at Alkaloid Audio</p>
+        <a class="more" href="/sonomere/research/">Inside the research</a>
       </div>
       <figure class="waterfall">
         <svg viewBox="0 0 720 440" role="img" aria-label="Spectra of a test tone rising from A2 to E3. Each ridge follows one harmonic as the pitch rises.">
@@ -110,12 +111,13 @@ const path = (channel: number) => pitch.map((pair, i) =>
     <p class="body">A tracker can get most of a performance right and still spoil a phrase. As a bass note fades, its second harmonic can outlast the fundamental. If the tracker jumps an octave, an EQ band following that note jumps with it.</p>
     <blockquote>How far did the EQ move from where it belonged? <span>How long did it stay there?</span></blockquote>
     <p class="body">We measure both. A wrong pitch during a quiet release and the same error on a sustained note can look identical in a count of mistakes. Measuring the EQ response tells us which passages deserve a closer listen.</p>
-    <p class="body">That fading bass note is a good example. It was one of the mistakes most likely to be heard, so we went after it. In our tests, many of those jumps are now gone.</p>
+    <p class="body">In tests on recorded performances, we reduced octave jumps during sustained notes. Getting the octave right at the very start of a note remains a separate problem.</p>
   </Section>
 
-  <Section idx="05" title="Inside Sonomere Lab" headingId="lab" id="lab">
+  <Section idx="05" title="Inside Sonomere Lab" headingId="lab-heading" id="lab">
     <p class="lede">Slow a phrase down <span class="dim">to a single decision.</span></p>
-    <p class="body">In our research workstation, we can select a run of notes, loop the recording and compare what the tracker reported with what the player did. A slide is a useful test. The pitch changes continuously, but the player may have struck the string only once.</p>
+    <p class="body">A slide can cross several notes with a single pluck. In Sonomere Lab, our internal research workstation, we can loop that gesture and line up the waveform, the spectrum and the pitch estimate. Did the tracker follow the bend? Did it report another attack halfway up the neck?</p>
+    <p class="body">We can compare two versions of the analysis on the same recording, then zoom in on the instant they disagree. The trace below shows a controlled test. How closely does the tracker follow a slide when we know the exact pitch?</p>
     <div class="trace">
       <div class="keys"><span>Source pitch</span><span>Tracker estimate</span></div>
       <div class="graph">
@@ -152,7 +154,8 @@ const path = (channel: number) => pitch.map((pair, i) =>
   <Section idx="07" title="Open research" headingId="research">
     <p class="lede">Did the player strike the string again, <span class="dim">or just let go?</span></p>
     <p class="body">Lifting a finger can leave a short, pitched sound. A softly played note can start under the ring of the previous one. In isolation the two can be hard to tell apart.</p>
-    <p class="body">We’re investigating how much the preceding phrase can tell us about the next sound. The goal is an EQ that responds to a quiet entrance and leaves a release alone. Ghost notes, overlapping decays and octave errors remain active research questions.</p>
+    <p class="body">We’ve trained experimental models offline to investigate whether the preceding phrase helps distinguish a new note from a release. Our equalizer prototype still uses conventional digital signal processing for pitch tracking.</p>
+    <a class="more" href="/sonomere/research/">What did the models learn?</a>
   </Section>
 
   <Section idx="08" title="Where it’s going" headingId="next">
