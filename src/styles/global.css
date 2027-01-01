@@ -1008,6 +1008,10 @@ html { background-color: var(--ground); scrollbar-color: var(--faint) var(--grou
   /* the hero certificate line: the link sits under the tally and the stamp, on the left edge, not stranded right */
   .cert-line .more { margin-left: 0; order: 1; flex: 1 1 100%; }
 }
+@media (max-width: 350px) {
+  .masthead .wrap { gap: 6px; }
+  .masthead .wrap .signature { width: 82px; }
+}
 @media (max-width: 380px) {
   /* the narrowest phones: the masthead fits without a sideways scroll */
   .masthead .signature { width: 96px; }

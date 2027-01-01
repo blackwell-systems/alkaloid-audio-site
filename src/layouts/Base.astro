@@ -17,7 +17,7 @@ interface Props {
   title: string;
   description: string;
   masthead?: 'emblem' | 'signature';
-  current?: 'home' | 'vekt' | 'accuracy' | 'manual' | 'learn' | 'support' | 'vekt-pro' | 'vekt-pro-manual' | 'vekt-pro-accuracy';
+  current?: 'home' | 'vekt' | 'accuracy' | 'manual' | 'learn' | 'sonomere' | 'support' | 'vekt-pro' | 'vekt-pro-manual' | 'vekt-pro-accuracy';
   ogImage?: string;
   ogImageAlt?: string;
   /* false on a page that closes with its own large maker's plate, so the footer doesn't repeat it */
@@ -350,6 +350,7 @@ addEventListener('pageshow', function (e) {
       </div>
       <nav aria-label="Footer">
         <ul>
+          <li><a href="/sonomere/" aria-current={current === 'sonomere' ? 'page' : undefined}>Sonomere</a></li>
           <li><a href="/support/">Support</a></li>
           <li><a href="/refunds/">Refunds</a></li>
           <li><a href="/terms/">Terms</a></li>
