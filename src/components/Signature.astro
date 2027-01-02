@@ -1,10 +1,11 @@
 ---
+import SignatureDraw from './SignatureDraw.astro';
 /* The company signature: engraved shadow + locked silver wordmark.
    as="a" links home (masthead, footer); as="p" is the static intro signature. */
 interface Props {
   as?: 'a' | 'p';
   lazy?: boolean;
-  /* a one-time draw-on (left-to-right wipe) the first time it is seen in a tab session; never under reduced motion */
+  /* it writes itself the first time it is seen in a tab session (SignatureDraw.astro); never under reduced motion */
   draw?: boolean;
 }
 const { as = 'a', lazy = false, draw = false } = Astro.props;
@@ -27,6 +28,6 @@ const loading = lazy ? 'lazy' : undefined;
     <img class="engrave" src="/brand/wordmark_alkaloid_audio_script_black.svg" width="1938" height="272" alt="" aria-hidden="true" loading={loading}>
     <img class="silver" src="/brand/wordmark_alkaloid_audio_script.svg" width="1938" height="272" alt="Alkaloid Audio" loading={loading}>
   </p>
-  {draw && <script is:inline>(function () { var el = document.currentScript.previousElementSibling; try { if (matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('aa-sig-drawn')) return; sessionStorage.setItem('aa-sig-drawn', '1'); } catch (e) { return; } el.classList.add('drawing'); })();</script>}
+  {draw && <SignatureDraw />}
   </>
 )}

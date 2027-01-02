@@ -1,0 +1,12 @@
+---
+/* The home signature writes itself once per tab session (owner 2027-01-02): the pen follows the script's true writing
+   order, the fresh line is bright and cools to silver, the i's are dotted last, one glint crosses the metal, and the
+   static images take over. It follows Signature.astro's <p>. Never under reduced motion; without script, or if the
+   module does not load, the finished signature simply stands there. Motion and path: src/lib/signature-draw.ts. */
+---
+<script is:inline>(function () { var el = document.currentScript.previousElementSibling; try { if (matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('aa-sig-drawn')) return; sessionStorage.setItem('aa-sig-drawn', '1'); } catch (e) { return; } el.classList.add('drawing'); setTimeout(function () { if (!el.querySelector('canvas')) el.classList.remove('drawing'); }, 2500); })();</script>
+<script>
+  import { drawSignature } from '../lib/signature-draw';
+  const el = document.querySelector<HTMLElement>('.signature.drawing');
+  if (el) drawSignature(el);
+</script>
